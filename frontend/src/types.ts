@@ -81,6 +81,7 @@ export interface BacklogData {
   statuses: Status[];
   story_points: number[];
   velocity: number | null;
+  new_story_position: 'top' | 'bottom';
   can: { create_stories: boolean; update_stories: boolean; create_sprints: boolean; update_sprints: boolean; close_completed: boolean };
   settings: { show_priority: boolean; show_project_name: boolean; autorefresh_wait: number };
   labels: Labels;
@@ -101,6 +102,7 @@ export interface TaskboardData {
   statuses: Status[];
   default_status_id: number;
   stories: StoryRow[];
+  user_id: number;
   users: User[];
   can: {
     create_tasks: boolean;

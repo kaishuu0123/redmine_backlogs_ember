@@ -6,7 +6,7 @@
 .rbx-velocity { margin-left: auto; }
 .rbx-error { background: #fdd; border: 1px solid #c33; padding: 6px 10px; }
 /* 配置は作り直す前の画面に合わせ、装飾は平らにする */
-.rbx { --line: #e4e7ec; --muted: #667085; --ink: #1d2939; --bg: #f7f8fa; --accent: #2e6fdb; --shadow: 0 1px 2px rgba(16, 24, 40, 0.08); color: var(--ink); font-size: 13px; }
+.rbx-tooltip, .rbx { --line: #e4e7ec; --muted: #667085; --ink: #1d2939; --bg: #f7f8fa; --accent: #2e6fdb; --shadow: 0 1px 2px rgba(16, 24, 40, 0.08); color: var(--ink); font-size: 13px; }
 .rbx button:not(.rbx-title, .rbx-menu-toggle, .rbx-add), .rbx-toolbar input, .rbx-toolbar select { padding: 5px 12px; border: 1px solid #d0d5dd; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; }
 .rbx button { cursor: pointer; }
 .rbx-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; align-items: start; }
@@ -92,3 +92,31 @@
 .rbx-toolbar button[aria-pressed='true'] { background: var(--line); }
 .rbx-story .rbx-subject { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rbx-multiline .rbx-story .rbx-subject { white-space: normal; }
+
+/* その場編集 */
+.rbx-editing.rbx-story { cursor: default; }
+.rbx-inline { display: flex; flex: 1; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+.rbx-inline input, .rbx-inline select { padding: 4px 6px; border: 1px solid #d0d5dd; border-radius: 6px; background: #fff; font: inherit; }
+.rbx-inline input[type='text'] { flex: 1; min-width: 12em; }
+.rbx-inline .rbx-field-story_points { width: 5em; }
+.rbx-backlog header.rbx-editing { height: auto; min-height: 42px; padding-top: 6px; padding-bottom: 6px; }
+.rbx-backlog header input[type='text'] { font-weight: 600; }
+.rbx-subject, .rbx-meta [data-field], .rbx-dates span { cursor: text; }
+
+/* 表示の選択と絞り込み */
+.rbx-check-menu { position: relative; }
+.rbx-check-menu summary { padding: 5px 12px; border: 1px solid #d0d5dd; border-radius: 6px; background: #fff; cursor: pointer; }
+.rbx-check-menu > div { position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; min-width: 240px; max-height: 60vh; overflow: auto; padding: 8px 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(16, 24, 40, 0.14); }
+.rbx-check-menu fieldset { margin: 0 0 6px; padding: 0; border: 0; }
+.rbx-check-menu legend { font-size: 11px; color: var(--muted); }
+.rbx-check-menu label { display: flex; gap: 6px; align-items: center; padding: 3px 0; white-space: nowrap; }
+.rbx-check-menu p { display: flex; gap: 6px; margin: 0 0 8px; }
+.rbx-toolbar .rbx-check-menu:first-of-type:nth-child(2) > div { left: 0; right: auto; }
+.rbx-columns.rbx-single { grid-template-columns: 1fr; }
+
+/* チケット番号の詳細 */
+.rbx-tooltip { position: fixed; z-index: 2000; width: 380px; max-height: 45vh; overflow: auto; padding: 10px 12px; font-size: 12px; line-height: 1.6; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(16, 24, 40, 0.18); cursor: auto; }
+
+/* 自動更新で変わったカード */
+.rbx-flash { animation: rbx-flash 4s ease-in; }
+@keyframes rbx-flash { 0%, 40% { box-shadow: inset 0 0 0 100px rgba(255, 214, 10, 0.55); } 100% { box-shadow: inset 0 0 0 100px rgba(255, 214, 10, 0); } }

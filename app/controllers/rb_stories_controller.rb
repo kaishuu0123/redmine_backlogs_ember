@@ -28,6 +28,15 @@ class RbStoriesController < RbApplicationController
     end
   end
 
+  # チケット番号にマウスを乗せたときの詳細
+  def tooltip
+    issue = Issue.visible.find_by(:id => params[:id])
+    return render_404 unless issue
+
+    item = issue.becomes(RbStory.trackers_include?(issue.tracker_id) ? RbStory : RbTask)
+    render :partial => 'tooltip', :object => item
+  end
+
   def create
     attribs = story_attributes
     target = params[:story_project_id].presence || @project.id

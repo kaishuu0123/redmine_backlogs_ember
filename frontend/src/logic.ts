@@ -95,3 +95,39 @@ export function taskMoveParams(task: Item, key: string, list: Item[]): Params {
 
 /** 種別の色を CSS 変数 --tracker として渡す */
 export const trackerStyle = (item: { tracker_color: string }) => ({ '--tracker': item.tracker_color }) as Record<string, string>;
+
+/** 画面データ内のチケットを id ごとの内容にする (変化の検出用) */
+export function itemSignatures(data: unknown, found = new Map<number, string>()): Map<number, string> {
+  if (Array.isArray(data)) data.forEach((v) => itemSignatures(v, found));
+  else if (data && typeof data === 'object') {
+    const o = data as Record<string, unknown>;
+    if (typeof o.id === 'number' && typeof o.subject === 'string') {
+      const { tasks, ...own } = o;
+      found.set(o.id, JSON.stringify(own));
+    }
+    Object.values(o).forEach((v) => itemSignatures(v, found));
+  }
+  return found;
+}
+
+/** 追加されたか内容が変わったチケット */
+export function changedIds(before: Map<number, string>, after: Map<number, string>): Set<number> {
+  return new Set([...after].filter(([id, value]) => before.get(id) !== value).map(([id]) => id));
+}
+
+export interface TaskFilter {
+  hiddenUsers: number[];
+  emptyStories: boolean;
+  closedStories: boolean;
+}
+
+export const showAll: TaskFilter = { hiddenUsers: [], emptyStories: true, closedStories: true };
+
+/** 担当者のいないタスクは常に表示する */
+export const taskVisible = (task: { assigned_to_id: number | null }, filter: TaskFilter) =>
+  task.assigned_to_id === null || !filter.hiddenUsers.includes(task.assigned_to_id);
+
+/** 表示するタスクがあるか、タスクがなく空のストーリーを表示する設定の行を残す */
+export const storyVisible = (story: { closed: boolean; tasks: { assigned_to_id: number | null }[] }, filter: TaskFilter) =>
+  (filter.closedStories || !story.closed) &&
+  (story.tasks.some((t) => taskVisible(t, filter)) || (filter.emptyStories && story.tasks.length === 0));

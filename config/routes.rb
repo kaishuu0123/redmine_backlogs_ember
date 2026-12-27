@@ -37,6 +37,7 @@ scope '/rb', :as => 'rb' do
 
   get   'stories/:project_id/:sprint_id.pdf', :to => 'rb_stories#index', :format => 'pdf'
   get   'stories/:project_id.pdf',            :to => 'rb_stories#index', :format => 'pdf'
+  get   'story/tooltip/:id',                  :to => 'rb_stories#tooltip'
   match 'story/create',                       :to => 'rb_stories#create', :via => [:post, :put]
   match 'story/update/:id',                   :to => 'rb_stories#update', :via => [:post, :put]
 

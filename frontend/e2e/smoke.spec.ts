@@ -47,14 +47,43 @@ test('master backlog: reorder, move to sprint, create and edit', async ({ page }
 
   await page.locator('[data-backlog="product"] .rbx-menu').hover();
   await page.locator('[data-backlog="product"]').getByRole('button', { name: 'New Story' }).click();
-  await page.getByRole('dialog').getByLabel('Subject').fill('Epsilon');
-  await page.getByRole('button', { name: 'Save' }).click();
-  await expect(product.getByText('Epsilon')).toBeVisible();
+  await product.getByRole('textbox', { name: 'Subject' }).fill('Epsilon');
+  await product.getByRole('textbox', { name: 'Subject' }).press('Enter');
+  const epsilon = product.locator('.rbx-story', { hasText: 'Epsilon' });
+  await expect(epsilon).toBeVisible();
 
-  await product.getByText('Epsilon').click();
-  await page.getByRole('dialog').getByLabel('Story points').selectOption('8');
-  await page.getByRole('button', { name: 'Save' }).click();
-  await expect(product.locator('.rbx-story', { hasText: 'Epsilon' }).locator('b')).toHaveText('8');
+  // その場編集: ポイントをクリックして変更する
+  await epsilon.locator('b').click();
+  await product.getByRole('combobox', { name: 'Story points' }).selectOption('8');
+  await product.getByRole('button', { name: 'Save' }).click();
+  await expect(epsilon.locator('b')).toHaveText('8');
+
+  // Esc で取り消す
+  await epsilon.locator('.rbx-subject').click();
+  await product.getByRole('textbox', { name: 'Subject' }).fill('discarded');
+  await product.getByRole('textbox', { name: 'Subject' }).press('Escape');
+  await expect(epsilon).toBeVisible();
+
+  // スプリント見出しのその場編集
+  await page.getByRole('button', { name: 'Sprint 1', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Name' }).fill('Sprint One');
+  await page.getByRole('textbox', { name: 'Name' }).press('Enter');
+  await expect(page.getByRole('button', { name: 'Sprint One', exact: true })).toBeVisible();
+
+  // チケット番号の詳細
+  await epsilon.locator('a.rbx-id').hover();
+  await expect(page.getByRole('tooltip')).toContainText('Epsilon');
+  await page.mouse.move(0, 0);
+  await expect(page.getByRole('tooltip')).toHaveCount(0);
+
+  // 表示するバックログの選択 (再読み込みしても保たれる)
+  await page.locator('.rbx-check-menu summary').click();
+  await page.getByRole('checkbox', { name: 'Product backlog' }).uncheck();
+  await page.reload();
+  await expect(page.locator('[data-backlog="product"]')).toHaveCount(0);
+  await page.locator('.rbx-check-menu summary').click();
+  await page.getByRole('checkbox', { name: 'Product backlog' }).check();
+  await expect(page.locator('[data-backlog="product"]')).toHaveCount(1);
 });
 
 test('taskboard: add a task and drag it to another status', async ({ page }) => {
@@ -72,4 +101,13 @@ test('taskboard: add a task and drag it to another status', async ({ page }) => 
   await page.getByRole('dialog').getByLabel('Subject').fill('Task two');
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(cells.first().getByText('Task two')).toBeVisible();
+
+  // 絞り込み: タスクのないストーリーの行を隠す
+  const rows = page.locator('tr[data-story]');
+  const before = await rows.count();
+  await page.locator('.rbx-check-menu summary').click();
+  await page.getByRole('button', { name: 'My tasks' }).click();
+  await expect.poll(() => rows.count()).toBeLessThanOrEqual(before);
+  await page.getByRole('button', { name: 'All tasks' }).click();
+  await expect(rows).toHaveCount(before);
 });

@@ -119,6 +119,9 @@ en:
   label_burndown: Burndown
   label_chart_options: "Chart Options"
   label_rb_confirm_close_completed: "Close all sprints whose end date has passed and that have no open issues?"
+  label_rb_sprints_group: "Sprints"
+  label_rb_show_empty_stories: "Show empty stories"
+  label_rb_show_closed_stories: "Show closed stories"
   label_rb_multiline: "Multiline"
   label_rb_enable_autorefresh: "Enable auto-refresh"
   label_rb_disable_autorefresh: "Disable auto-refresh"

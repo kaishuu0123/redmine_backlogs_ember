@@ -32,7 +32,7 @@ Redmine::Plugin.register :redmine_backlogs do
     permission :view_master_backlog,  {
                                         :rb_master_backlogs => [:show, :data, :closed_sprints],
                                         :rb_wikis           => :show,
-                                        :rb_stories         => :index,
+                                        :rb_stories         => [:index, :tooltip],
                                         :rb_queries         => [:show, :impediments]
                                       }
 
@@ -44,6 +44,7 @@ Redmine::Plugin.register :redmine_backlogs do
     permission :view_taskboards,      {
                                         :rb_taskboards => [:current, :show, :data],
                                         :rb_queries    => :impediments,
+                                        :rb_stories    => :tooltip,
                                         :rb_wikis      => :show
                                       }
 

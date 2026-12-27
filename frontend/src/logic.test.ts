@@ -4,6 +4,7 @@ import {
   backlogKey, canDropTask, cellKey, matches, moveItem, parseCellKey, positionParams, storyMoveParams, sumPoints,
   taskLists, taskMoveParams,
 } from './logic';
+import { changedIds, itemSignatures, showAll, storyVisible } from './logic';
 import type { Backlog, Item, StoryRow } from './types';
 
 const item = (id: number, extra: Partial<Item> = {}) =>
@@ -82,4 +83,20 @@ describe('helpers', () => {
     expect(matches(item(12), '#12')).toBe(true);
     expect(matches(item(12), 'nothing')).toBe(false);
   });
+});
+
+it('filters taskboard rows by assignee, empty and closed stories', () => {
+  const mine = { closed: false, tasks: [{ assigned_to_id: 1 }] };
+  const theirs = { closed: false, tasks: [{ assigned_to_id: 2 }] };
+  const empty = { closed: false, tasks: [] };
+  const done = { closed: true, tasks: [{ assigned_to_id: null }] };
+  const onlyMe = { hiddenUsers: [2], emptyStories: false, closedStories: false };
+  expect([mine, theirs, empty, done].map((s) => storyVisible(s, onlyMe))).toEqual([true, false, false, false]);
+  expect([mine, theirs, empty, done].map((s) => storyVisible(s, showAll))).toEqual([true, true, true, true]);
+});
+
+it('detects added and changed tickets', () => {
+  const before = itemSignatures({ a: [{ id: 1, subject: 'x' }, { id: 2, subject: 'y' }] });
+  const after = itemSignatures({ a: [{ id: 1, subject: 'x' }, { id: 2, subject: 'z' }, { id: 3, subject: 'n' }] });
+  expect([...changedIds(before, after)]).toEqual([2, 3]);
 });

@@ -1,7 +1,10 @@
 import { DndContext, type DragEndEvent, DragOverlay } from '@dnd-kit/core';
 import { useState } from 'react';
-import { type Params, getJson, send } from './api';
-import { Dialog, type DialogSpec, type Field } from './Dialog';
+import { getJson, send } from './api';
+import { CheckMenu } from './CheckMenu';
+import type { Field } from './Dialog';
+import { IdLink } from './IdLink';
+import { InlineForm } from './Inline';
 import { DropList, SortableCard, collision, dropTarget, useDragSensors } from './dnd';
 import { readFlag, useBoard, writeFlag } from './hooks';
 import { type Lists, backlogKey, findContainer, matches, moveItem, storyMoveParams, sumPoints, trackerStyle } from './logic';
@@ -13,15 +16,30 @@ const isoDate = (offset = 0) => {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 };
 
+type Editing =
+  | { type: 'story'; id: number; field: string | null }
+  | { type: 'new-story'; key: string }
+  | { type: 'header'; key: string; field: string | null }
+  | { type: 'new-sprint' };
+
+const readList = (key: string): string[] => {
+  try {
+    return JSON.parse(window.localStorage.getItem(key) ?? '[]') as string[];
+  } catch {
+    return [];
+  }
+};
+
 export function BacklogApp({ url, base }: { url: string; base: string }) {
-  const [dialog, setDialog] = useState<DialogSpec | null>(null);
+  const [editing, setEditing] = useState<Editing | null>(null);
+  const [hidden, setHidden] = useState<string[] | null>(null);
   const [dragging, setDragging] = useState<number | null>(null);
   const [query, setQuery] = useState('');
   const [multiline, setMultiline] = useState(() => readFlag('rbx-multiline'));
   const [closed, setClosed] = useState<Backlog[] | null>(null);
-  const { data, setData, error, setError, reload, mutate, auto, toggleAuto } = useBoard<BacklogData>(
+  const { data, setData, error, setError, reload, mutate, auto, toggleAuto, flashed } = useBoard<BacklogData>(
     `${url}/data`,
-    dialog !== null || dragging !== null,
+    editing !== null || dragging !== null,
   );
   const sensors = useDragSensors();
 
@@ -33,6 +51,22 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   const byKey = new Map(all.map((b) => [backlogKey(b), b]));
   const items = all.flatMap((b) => b.stories);
   const active = items.find((i) => i.id === dragging);
+
+  // 非表示にしたバックログはプロジェクトごとにブラウザへ保存する
+  const hiddenKey = `rbx-hidden-${data.project.id}`;
+  const hiddenKeys = hidden ?? readList(hiddenKey);
+  const shown = (b: Backlog) => !hiddenKeys.includes(backlogKey(b));
+  function toggleShown(key: string) {
+    const next = hiddenKeys.includes(key) ? hiddenKeys.filter((k) => k !== key) : [...hiddenKeys, key];
+    try {
+      window.localStorage.setItem(hiddenKey, JSON.stringify(next));
+    } catch {
+      /* 保存できなくても画面には反映する */
+    }
+    setHidden(next);
+  }
+  const nameOf = (b: Backlog) => b.sprint?.name ?? b.release?.name ?? labels.product_backlog;
+  const close = () => setEditing(null);
 
   async function loadClosed() {
     try {
@@ -80,33 +114,46 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
       ? { name: 'story_points', label: labels.story_points, type: 'select', value: current === null ? '' : String(current), options: pointOptions(current) }
       : { name: 'story_points', label: labels.story_points, type: 'number', value: current === null ? '' : String(current) };
 
-  function newStory(backlog: Backlog) {
-    const projects = data!.projects.filter((p) => backlog.create_project_ids.includes(p.id) && p.tracker_ids.length);
-    if (!projects.length) return;
-    const trackers = data!.trackers.filter((t) => projects[0].tracker_ids.includes(t.id));
-    const fields: Field[] = [
-      { name: 'subject', label: labels.subject, type: 'text', value: '', required: true },
-      { name: 'tracker_id', label: labels.tracker, type: 'select', value: String(trackers[0].id), options: trackers.map((t) => ({ value: String(t.id), label: t.name })) },
-      pointsField(null),
-      { name: 'description', label: labels.description, type: 'textarea', value: '' },
-    ];
-    if (projects.length > 1) {
-      fields.unshift({ name: 'story_project_id', label: labels.project, type: 'select', value: String(projects[0].id), options: projects.map((p) => ({ value: String(p.id), label: p.name })) });
-    }
-    setDialog({
-      title: labels.new_story,
-      fields,
-      submit: (_, values) =>
-        mutate(() =>
-          send('POST', `${base}/story/create`, {
-            story_project_id: projects[0].id,
-            ...values,
-            project_id: data!.project.id,
-            fixed_version_id: backlog.kind === 'sprint' ? backlog.id : undefined,
-            release_id: backlog.kind === 'release' ? backlog.id : undefined,
-          }),
-        ),
-    });
+  const creatableProjects = (backlog: Backlog) =>
+    data!.projects.filter((p) => backlog.create_project_ids.includes(p.id) && p.tracker_ids.length);
+
+  function newStoryForm(backlog: Backlog) {
+    const projects = creatableProjects(backlog);
+    const fields = (values: Record<string, string>): Field[] => {
+      const project = projects.find((p) => String(p.id) === values.story_project_id) ?? projects[0];
+      const trackers = data!.trackers.filter((t) => project.tracker_ids.includes(t.id));
+      const list: Field[] = [
+        { name: 'tracker_id', label: labels.tracker, type: 'select', value: String(trackers[0].id), options: trackers.map((t) => ({ value: String(t.id), label: t.name })) },
+        { name: 'subject', label: labels.subject, type: 'text', value: '', required: true },
+        pointsField(null),
+      ];
+      if (projects.length > 1) {
+        list.unshift({ name: 'story_project_id', label: labels.project, type: 'select', value: String(projects[0].id), options: projects.map((p) => ({ value: String(p.id), label: p.name })) });
+      }
+      return list;
+    };
+    return (
+      <li key="new" className="rbx-story rbx-editing">
+        <InlineForm
+          className="rbx-inline-story"
+          fields={fields}
+          focus="subject"
+          labels={labels}
+          onClose={close}
+          onSave={(_, values) =>
+            mutate(() =>
+              send('POST', `${base}/story/create`, {
+                story_project_id: projects[0].id,
+                ...values,
+                project_id: data!.project.id,
+                fixed_version_id: backlog.kind === 'sprint' ? backlog.id : undefined,
+                release_id: backlog.kind === 'release' ? backlog.id : undefined,
+              }),
+            )
+          }
+        />
+      </li>
+    );
   }
 
   // そのプロジェクトで使える種別。現在の種別は必ず含める
@@ -117,61 +164,56 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
     return options;
   }
 
-  function editStory(story: Item) {
-    const editable = can.update_stories && story.editable;
+  function storyForm(story: Item, field: string | null) {
     const statuses = data!.statuses.filter((s) => story.allowed_status_ids.includes(s.id));
-    setDialog({
-      title: `${story.tracker} #${story.id}`,
-      link: { url: story.url, label: labels.open_issue },
-      fields: [
-        { name: 'subject', label: labels.subject, type: 'text', value: story.subject, required: true },
-        { name: 'tracker_id', label: labels.tracker, type: 'select', value: String(story.tracker_id), options: trackerOptions(story) },
-        { name: 'status_id', label: labels.status, type: 'select', value: String(story.status_id), options: statuses.map((s) => ({ value: String(s.id), label: s.name })) },
-        pointsField(story.story_points),
-        { name: 'description', label: labels.description, type: 'textarea', value: story.description },
-        ...story.custom_fields.map((f, i): Field => ({ name: `custom_${i}`, label: f.name, type: 'static', value: f.value })),
-      ],
-      submit: editable
-        ? (changed) => mutate(() => send('PUT', `${base}/story/update/${story.id}`, { ...changed, project_id: data!.project.id }))
-        : undefined,
-    });
+    return (
+      <li key={story.id} className="rbx-story rbx-editing" style={trackerStyle(story)} data-id={story.id}>
+        <span className="rbx-id">#{story.id}</span>
+        <InlineForm
+          className="rbx-inline-story"
+          focus={field ?? 'subject'}
+          labels={labels}
+          onClose={close}
+          fields={[
+            { name: 'tracker_id', label: labels.tracker, type: 'select', value: String(story.tracker_id), options: trackerOptions(story) },
+            { name: 'subject', label: labels.subject, type: 'text', value: story.subject, required: true },
+            { name: 'status_id', label: labels.status, type: 'select', value: String(story.status_id), options: statuses.map((s) => ({ value: String(s.id), label: s.name })) },
+            pointsField(story.story_points),
+          ]}
+          onSave={(changed) => mutate(() => send('PUT', `${base}/story/update/${story.id}`, { ...changed, project_id: data!.project.id }))}
+        />
+      </li>
+    );
   }
 
-  function editSprint(backlog?: Backlog) {
-    const sprint = backlog?.sprint;
-    const fields: Field[] = [
+  function sprintFields(sprint?: Backlog['sprint']): Field[] {
+    return [
       { name: 'name', label: labels.name, type: 'text', value: sprint?.name ?? '', required: true },
       { name: 'sprint_start_date', label: labels.start_date, type: 'date', value: sprint ? (sprint.sprint_start_date ?? '') : isoDate() },
       { name: 'effective_date', label: labels.end_date, type: 'date', value: sprint ? (sprint.effective_date ?? '') : isoDate(14) },
-      { name: 'description', label: labels.description, type: 'textarea', value: sprint?.description ?? '' },
     ];
-    setDialog({
-      title: sprint ? sprint.name : labels.new_sprint,
-      fields,
-      submit: (changed, values) =>
-        mutate(() =>
-          sprint
-            ? send('PUT', `${base}/sprint/${sprint.id}/update`, changed)
-            : send('POST', `${base}/sprint/create`, { ...values, project_id: data!.project.identifier }),
-        ),
-    });
   }
 
-  function editRelease(backlog: Backlog) {
-    const release = backlog.release!;
-    setDialog({
-      title: release.name,
-      link: { url: release.url, label: labels.release },
-      fields: [
-        { name: 'name', label: labels.name, type: 'text', value: release.name, required: true },
-        { name: 'release_start_date', label: labels.release_start_date, type: 'date', value: release.release_start_date ?? '', required: true },
-        { name: 'release_end_date', label: labels.release_end_date, type: 'date', value: release.release_end_date ?? '', required: true },
-        { name: 'description', label: labels.description, type: 'textarea', value: release.description },
-      ],
-      submit: backlog.editable
-        ? (changed: Params) => mutate(() => send('PUT', `${base}/release/${release.id}/update`, changed))
-        : undefined,
-    });
+  function headerForm(backlog: Backlog, field: string | null) {
+    const { sprint, release } = backlog;
+    const fields: Field[] = release
+      ? [
+          { name: 'name', label: labels.name, type: 'text', value: release.name, required: true },
+          { name: 'release_start_date', label: labels.release_start_date, type: 'date', value: release.release_start_date ?? '', required: true },
+          { name: 'release_end_date', label: labels.release_end_date, type: 'date', value: release.release_end_date ?? '', required: true },
+        ]
+      : sprintFields(sprint);
+    const path = release ? `release/${release.id}` : `sprint/${backlog.id}`;
+    return (
+      <InlineForm
+        className="rbx-inline-header"
+        fields={fields}
+        focus={field ?? 'name'}
+        labels={labels}
+        onClose={close}
+        onSave={(changed) => mutate(() => send('PUT', `${base}/${path}/update`, changed))}
+      />
+    );
   }
 
   function closeSprint(backlog: Backlog) {
@@ -190,7 +232,11 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
 
   function renderBacklog(backlog: Backlog) {
     const key = backlogKey(backlog);
-    const name = backlog.sprint?.name ?? backlog.release?.name ?? labels.product_backlog;
+    const name = nameOf(backlog);
+    const canEditHeader = backlog.kind === 'sprint' ? can.update_sprints : backlog.kind === 'release' && !!backlog.editable;
+    const editHeader = (field: string | null) => canEditHeader && setEditing({ type: 'header', key, field });
+    const editingHeader = editing?.type === 'header' && editing.key === key ? editing : null;
+    const newStoryHere = editing?.type === 'new-story' && editing.key === key;
     const dates = backlog.sprint
       ? [backlog.sprint.sprint_start_date, backlog.sprint.effective_date]
       : backlog.release
@@ -201,14 +247,14 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
       !!dragged && findContainer(lists, dragged.id) !== key && !backlog.accepts_project_ids.includes(dragged.project_id);
     return (
       <section key={key} className={`rbx-backlog rbx-${backlog.kind}`} data-backlog={key} aria-label={name}>
-        <header>
+        <header className={editingHeader ? 'rbx-editing' : ''}>
           <div className="rbx-menu">
             <button type="button" className="rbx-menu-toggle" aria-label={`${name} menu`} aria-haspopup="true">
               ≡
             </button>
             <nav className="rbx-menu-items">
               {can.create_stories && backlog.create_project_ids.length > 0 && (
-                <button type="button" onClick={() => newStory(backlog)}>
+                <button type="button" onClick={() => setEditing({ type: 'new-story', key })}>
                   {labels.new_story}
                 </button>
               )}
@@ -229,40 +275,54 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
               )}
             </nav>
           </div>
-          <h3>
-            {backlog.kind === 'product' || !can.update_sprints && backlog.kind === 'sprint' ? (
-              name
-            ) : (
-              <button type="button" className="rbx-title" onClick={() => (backlog.kind === 'sprint' ? editSprint(backlog) : editRelease(backlog))}>
-                {name}
-              </button>
-            )}
-          </h3>
-          {dates && (
-            <span className="rbx-dates">
-              {dates[0] ?? ''} - {dates[1] ?? ''}
-            </span>
+          {editingHeader ? (
+            headerForm(backlog, editingHeader.field)
+          ) : (
+            <>
+              <h3>
+                {canEditHeader ? (
+                  <button type="button" className="rbx-title" onClick={() => editHeader('name')}>
+                    {name}
+                  </button>
+                ) : (
+                  name
+                )}
+              </h3>
+              {dates && (
+                <span className="rbx-dates">
+                  <span onClick={() => editHeader(backlog.release ? 'release_start_date' : 'sprint_start_date')}>{dates[0] ?? ''}</span>
+                  {' - '}
+                  <span onClick={() => editHeader(backlog.release ? 'release_end_date' : 'effective_date')}>{dates[1] ?? ''}</span>
+                </span>
+              )}
+            </>
           )}
           <span className="rbx-points" title={labels.story_points}>
             {sumPoints(backlog.stories)}
           </span>
         </header>
         <DropList id={key} ids={backlog.stories.map((s) => s.id)} className="rbx-stories" disabled={refused}>
+          {newStoryHere && data!.new_story_position === 'top' && newStoryForm(backlog)}
           {backlog.stories
             .filter((s) => matches(s, query))
-            .map((story) => (
-              <SortableCard
-                key={story.id}
-                id={story.id}
-                className={`rbx-story ${story.closed ? 'rbx-closed' : ''}`}
-                style={trackerStyle(story)}
-                title={story.tracker}
-                disabled={!can.update_stories || !story.editable}
-                onOpen={() => editStory(story)}
-              >
-                {storyBody(story)}
-              </SortableCard>
-            ))}
+            .map((story) =>
+              editing?.type === 'story' && editing.id === story.id ? (
+                storyForm(story, editing.field)
+              ) : (
+                <SortableCard
+                  key={story.id}
+                  id={story.id}
+                  className={`rbx-story ${story.closed ? 'rbx-closed' : ''} ${flashed.has(story.id) ? 'rbx-flash' : ''}`}
+                  style={trackerStyle(story)}
+                  title={story.tracker}
+                  disabled={!can.update_stories || !story.editable}
+                  onOpen={(field) => can.update_stories && story.editable && setEditing({ type: 'story', id: story.id, field })}
+                >
+                  {storyBody(story)}
+                </SortableCard>
+              ),
+            )}
+          {newStoryHere && data!.new_story_position !== 'top' && newStoryForm(backlog)}
         </DropList>
       </section>
     );
@@ -271,25 +331,32 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   function storyBody(story: Item) {
     return (
       <>
-        <a href={story.url} className="rbx-id">
-          #{story.id}
-        </a>
-        <span className="rbx-subject">{story.subject}</span>
+        <IdLink id={story.id} url={story.url} tooltipUrl={`${base}/story/tooltip/${story.id}?project_id=${data!.project.id}`} />
+        <span className="rbx-subject" data-field="subject">
+          {story.subject}
+        </span>
         <span className="rbx-meta">
           {data!.settings.show_project_name && <em>{story.project}</em>}
           {data!.settings.show_priority && <em>{story.priority}</em>}
-          <em>{story.status}</em>
-          <b>{story.story_points ?? '-'}</b>
+          <em data-field="status_id">{story.status}</em>
+          <b data-field="story_points">{story.story_points ?? '-'}</b>
         </span>
       </>
     );
   }
 
+  const leftAll = [...data.backlogs.sprints, ...data.backlogs.releases];
+  const left = leftAll.filter(shown);
+  const newSprint = editing?.type === 'new-sprint';
+  const showLeft = newSprint || left.length > 0 || leftAll.length === 0;
+  const showRight = shown(data.backlogs.product);
+  const option = (b: Backlog) => ({ key: backlogKey(b), label: nameOf(b), checked: shown(b) });
+
   return (
     <>
       <div className="rbx-toolbar">
         {can.create_sprints && (
-          <button type="button" onClick={() => editSprint()}>
+          <button type="button" onClick={() => setEditing({ type: 'new-sprint' })}>
             {labels.new_sprint}
           </button>
         )}
@@ -304,7 +371,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
             {auto ? labels.disable_autorefresh : labels.enable_autorefresh}
           </button>
         )}
-        <button type="button" onClick={() => void reload()}>
+        <button type="button" onClick={() => void reload(true)}>
           {labels.refresh}
         </button>
         <button
@@ -317,6 +384,14 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
         >
           {labels.multiline}
         </button>
+        <CheckMenu
+          label={labels.view_options}
+          onToggle={toggleShown}
+          groups={[
+            { label: labels.sprints, items: data.backlogs.sprints.map(option) },
+            { label: labels.backlogs, items: [...data.backlogs.releases, data.backlogs.product].map(option) },
+          ]}
+        />
         {data.velocity !== null && (
           <span className="rbx-velocity">
             {labels.velocity}: <b>{data.velocity}</b>
@@ -335,23 +410,36 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
         onDragCancel={() => setDragging(null)}
         onDragEnd={onDragEnd}
       >
-        <div className={`rbx-columns ${multiline ? 'rbx-multiline' : ''}`}>
-          <div>
-            {data.backlogs.sprints.map(renderBacklog)}
-            {data.backlogs.releases.map(renderBacklog)}
-            {closed ? (
-              closed.map(renderBacklog)
-            ) : (
-              <button type="button" onClick={() => void loadClosed()}>
-                {labels.show_closed_sprints}
-              </button>
-            )}
-          </div>
-          <div>{renderBacklog(data.backlogs.product)}</div>
+        <div className={`rbx-columns ${multiline ? 'rbx-multiline' : ''} ${showLeft && showRight ? '' : 'rbx-single'}`}>
+          {showLeft && (
+            <div>
+              {newSprint && (
+                <section className="rbx-backlog">
+                  <header className="rbx-editing">
+                    <InlineForm
+                      className="rbx-inline-header"
+                      fields={sprintFields()}
+                      labels={labels}
+                      onClose={close}
+                      onSave={(_, values) => mutate(() => send('POST', `${base}/sprint/create`, { ...values, project_id: data.project.identifier }))}
+                    />
+                  </header>
+                </section>
+              )}
+              {left.map(renderBacklog)}
+              {closed ? (
+                closed.map(renderBacklog)
+              ) : (
+                <button type="button" onClick={() => void loadClosed()}>
+                  {labels.show_closed_sprints}
+                </button>
+              )}
+            </div>
+          )}
+          {showRight && <div>{renderBacklog(data.backlogs.product)}</div>}
         </div>
         <DragOverlay>{active && <div className="rbx-story rbx-overlay" style={trackerStyle(active)}>{storyBody(active)}</div>}</DragOverlay>
       </DndContext>
-      {dialog && <Dialog spec={dialog} labels={labels} onClose={() => setDialog(null)} />}
     </>
   );
 }

@@ -76,7 +76,7 @@ export function SortableCard(props: {
   color?: string | null;
   style?: CSSProperties;
   title?: string;
-  onOpen: () => void;
+  onOpen: (field: string | null) => void;
   children: ReactNode;
 }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
@@ -98,10 +98,11 @@ export function SortableCard(props: {
       {...attributes}
       {...listeners}
       onClick={(e) => {
-        if (!(e.target as HTMLElement).closest('a')) props.onOpen();
+        const target = e.target as HTMLElement;
+        if (!target.closest('a, .rbx-tooltip')) props.onOpen(target.closest<HTMLElement>('[data-field]')?.dataset.field ?? null);
       }}
       onKeyDown={(e) => {
-        if (e.key === 'Enter' && e.target === e.currentTarget) props.onOpen();
+        if (e.key === 'Enter' && e.target === e.currentTarget) props.onOpen(null);
         else listeners?.onKeyDown?.(e);
       }}
     >

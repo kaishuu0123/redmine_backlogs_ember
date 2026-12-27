@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getJson } from './api';
+import { changedIds, itemSignatures } from './logic';
 
 // localStorage が使えない環境では保存しない
 export const readFlag = (key: string) => {
@@ -22,13 +23,28 @@ export function useBoard<T extends { settings: { autorefresh_wait: number } }>(u
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
   const latest = useRef(0);
+  const known = useRef<Map<number, string> | null>(null);
+  const [flashed, setFlashed] = useState<Set<number>>(new Set());
+  const flashTimer = useRef(0);
 
-  const reload = useCallback(async () => {
+  // flash: 前回から追加・変更されたカードを点滅させる (自分の操作の直後は不要)
+  const reload = useCallback(async (flash = false) => {
     const request = ++latest.current;
     try {
       const next = await getJson<T>(url);
       // 後から出したリクエストがあれば古い応答は捨てる
-      if (request === latest.current) setData(next);
+      if (request !== latest.current) return;
+      const signatures = itemSignatures(next);
+      if (flash && known.current) {
+        const changed = changedIds(known.current, signatures);
+        if (changed.size) {
+          setFlashed(changed);
+          window.clearTimeout(flashTimer.current);
+          flashTimer.current = window.setTimeout(() => setFlashed(new Set()), 4000);
+        }
+      }
+      known.current = signatures;
+      setData(next);
     } catch (e) {
       if (request === latest.current) setError((e as Error).message);
     }
@@ -48,7 +64,7 @@ export function useBoard<T extends { settings: { autorefresh_wait: number } }>(u
   useEffect(() => {
     if (!auto || !wait || paused) return;
     // 設定値が小さすぎてもサーバーに負荷をかけないようにする
-    const timer = window.setInterval(() => void reload(), Math.max(wait, 10000));
+    const timer = window.setInterval(() => void reload(true), Math.max(wait, 10000));
     return () => window.clearInterval(timer);
   }, [auto, wait, paused, reload]);
 
@@ -70,5 +86,5 @@ export function useBoard<T extends { settings: { autorefresh_wait: number } }>(u
     [reload],
   );
 
-  return { data, setData, error, setError, reload, mutate, auto, toggleAuto };
+  return { data, setData, error, setError, reload, mutate, auto, toggleAuto, flashed };
 }

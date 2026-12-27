@@ -1,17 +1,19 @@
 import { DndContext, type DragEndEvent, DragOverlay } from '@dnd-kit/core';
 import { useState } from 'react';
 import { send } from './api';
+import { CheckMenu } from './CheckMenu';
 import { Dialog, type DialogSpec, type Field } from './Dialog';
+import { IdLink } from './IdLink';
 import { DropList, SortableCard, collision, dropTarget, useDragSensors } from './dnd';
 import { useBoard } from './hooks';
-import { canDropTask, cellKey, findContainer, moveItem, parseCellKey, sumPoints, taskLists, taskMoveParams, trackerStyle } from './logic';
+import { canDropTask, cellKey, findContainer, moveItem, parseCellKey, sumPoints, taskLists, taskMoveParams, trackerStyle, type TaskFilter, showAll, storyVisible, taskVisible } from './logic';
 import type { Item, StoryRow, TaskboardData } from './types';
 
 export function TaskboardApp({ url, base }: { url: string; base: string }) {
   const [dialog, setDialog] = useState<DialogSpec | null>(null);
   const [dragging, setDragging] = useState<number | null>(null);
-  const [assignee, setAssignee] = useState('');
-  const { data, setData, error, reload, mutate, auto, toggleAuto } = useBoard<TaskboardData>(`${url}/data`, dialog !== null || dragging !== null);
+  const [filter, setFilter] = useState<TaskFilter>(showAll);
+  const { data, setData, error, reload, mutate, auto, toggleAuto, flashed } = useBoard<TaskboardData>(`${url}/data`, dialog !== null || dragging !== null);
   const sensors = useDragSensors();
 
   if (!data) return <p className={error ? 'rbx-error' : 'rbx-loading'}>{error ?? '...'}</p>;
@@ -20,7 +22,16 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
   const tasks = stories.flatMap((s) => s.tasks);
   const active = tasks.find((t) => t.id === dragging);
   const me = data.users.find((u) => u.me);
-  const visible = (item: Item) => assignee === '' || String(item.assigned_to_id ?? '') === assignee;
+  const tooltipUrl = (id: number) => `${base}/story/tooltip/${id}?project_id=${data.project.id}`;
+  function toggleFilter(key: string) {
+    if (key === 'empty') setFilter({ ...filter, emptyStories: !filter.emptyStories });
+    else if (key === 'closed') setFilter({ ...filter, closedStories: !filter.closedStories });
+    else {
+      const id = Number(key);
+      const hiddenUsers = filter.hiddenUsers.includes(id) ? filter.hiddenUsers.filter((u) => u !== id) : [...filter.hiddenUsers, id];
+      setFilter({ ...filter, hiddenUsers });
+    }
+  }
 
   function onDragEnd(event: DragEndEvent) {
     setDragging(null);
@@ -115,9 +126,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
   const card = (task: Item) => (
     <>
       <span className="rbx-idbar">
-        <a href={task.url} className="rbx-id">
-          #{task.id}
-        </a>
+        <IdLink id={task.id} url={task.url} tooltipUrl={tooltipUrl(task.id)} />
       </span>
       <span className="rbx-subject">{task.subject}</span>
       <span className="rbx-assignee" title={labels.assignee}>
@@ -142,26 +151,37 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
             </a>
           ))}
         </nav>
-        <label>
-          {labels.assignee}{' '}
-          <select value={assignee} onChange={(e) => setAssignee(e.target.value)}>
-            <option value="">{labels.all}</option>
-            {me && <option value={String(me.id)}>{labels.my_items}</option>}
-            {data.users
-              .filter((u) => !u.me)
-              .map((u) => (
-                <option key={u.id} value={String(u.id)}>
-                  {u.name}
-                </option>
-              ))}
-          </select>
-        </label>
+        <CheckMenu
+          label={labels.filter_tasks}
+          onToggle={toggleFilter}
+          groups={[
+            {
+              items: [
+                { key: 'empty', label: labels.empty_stories, checked: filter.emptyStories },
+                { key: 'closed', label: labels.closed_stories, checked: filter.closedStories },
+              ],
+            },
+            { label: labels.users, items: data.users.map((u) => ({ key: String(u.id), label: u.name, checked: !filter.hiddenUsers.includes(u.id) })) },
+          ]}
+        >
+          <p>
+            <button type="button" onClick={() => setFilter(showAll)}>
+              {labels.all_tasks}
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilter({ hiddenUsers: data.users.filter((u) => u.id !== data.user_id).map((u) => u.id), emptyStories: false, closedStories: false })}
+            >
+              {labels.my_tasks}
+            </button>
+          </p>
+        </CheckMenu>
         {data.settings.autorefresh_wait > 0 && (
           <button type="button" onClick={toggleAuto}>
             {auto ? labels.disable_autorefresh : labels.enable_autorefresh}
           </button>
         )}
-        <button type="button" onClick={() => void reload()}>
+        <button type="button" onClick={() => void reload(true)}>
           {labels.refresh}
         </button>
       </div>
@@ -191,13 +211,13 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
               </tr>
             </thead>
             <tbody>
-              {stories.map((story) => (
+              {stories.filter((story) => storyVisible(story, filter)).map((story) => (
                 <tr key={story.id} data-story={story.id}>
                   <th className={`rbx-story-cell ${story.closed ? 'rbx-closed' : ''}`}>
-                    <div className="rbx-note" style={trackerStyle(story)} title={story.tracker}>
+                    <div className={`rbx-note ${flashed.has(story.id) ? 'rbx-flash' : ''}`} style={trackerStyle(story)} title={story.tracker}>
                       <span className="rbx-idbar">
                         {story.remaining_hours !== null && <span title={labels.remaining_hours}>({story.remaining_hours}h)</span>}
-                        <a href={story.url}>#{story.id}</a>
+                        <IdLink id={story.id} url={story.url} tooltipUrl={tooltipUrl(story.id)} />
                       </span>
                       <span className="rbx-subject">{story.subject}</span>
                       <span className="rbx-status">{story.status}</span>
@@ -220,11 +240,11 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
                           grid
                           disabled={!!active && !canDropTask(active, key, stories)}
                         >
-                          {lists[key].filter(visible).map((task) => (
+                          {lists[key].filter((task) => taskVisible(task, filter)).map((task) => (
                             <SortableCard
                               key={task.id}
                               id={task.id}
-                              className={`rbx-task ${task.closed ? 'rbx-closed' : ''}`}
+                              className={`rbx-task ${task.closed ? 'rbx-closed' : ''} ${flashed.has(task.id) ? 'rbx-flash' : ''}`}
                               color={task.color}
                               disabled={!can.update_tasks || !task.editable}
                               onOpen={() => editTask(task)}

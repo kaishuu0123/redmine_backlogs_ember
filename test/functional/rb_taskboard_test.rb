@@ -108,6 +108,17 @@ class RbTaskboardTest < Redmine::IntegrationTest
     assert_equal Backlogs::TRACKER_COLORS[@story.tracker_id % 8], Backlogs.tracker_color(@story.tracker_id)
   end
 
+  test 'ticket tooltip shows details only for visible issues' do
+    [@story, @task].each do |issue|
+      get "/rb/story/tooltip/#{issue.id}", :params => { :project_id => @project.id }
+      assert_response :success
+      assert_includes response.body, ERB::Util.html_escape(issue.subject)
+    end
+
+    get '/rb/story/tooltip/999999', :params => { :project_id => @project.id }
+    assert_response :not_found
+  end
+
   test 'create and update impediment' do
     post '/rb/impediment/create', :params => { :project_id => @project.id, :subject => 'Blocked', :blocks => @task.id.to_s,
                                                :fixed_version_id => @sprint.id }

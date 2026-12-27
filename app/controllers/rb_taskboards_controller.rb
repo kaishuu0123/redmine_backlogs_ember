@@ -22,6 +22,7 @@ class RbTaskboardsController < RbApplicationController
           :can_add_task => User.current.allowed_to?(:create_tasks, story.project)
         )
       },
+      :user_id => User.current.id,
       :users => rb_users_json(@project),
       :can => {
         :create_tasks => User.current.allowed_to?(:create_tasks, @project),

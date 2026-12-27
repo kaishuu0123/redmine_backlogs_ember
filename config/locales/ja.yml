@@ -123,6 +123,9 @@ ja:
   label_burndown: バーンダウン
   label_chart_options: チャートオプション
   label_rb_confirm_close_completed: "終了日を過ぎていて、未完了のチケットがないスプリントをすべてクローズします。よろしいですか？"
+  label_rb_sprints_group: "スプリント"
+  label_rb_show_empty_stories: "タスクのないストーリーを表示"
+  label_rb_show_closed_stories: "完了したストーリーを表示"
   label_rb_multiline: "題名を折り返す"
   label_rb_enable_autorefresh: "自動更新を有効にする"
   label_rb_disable_autorefresh: "自動更新を無効にする"
