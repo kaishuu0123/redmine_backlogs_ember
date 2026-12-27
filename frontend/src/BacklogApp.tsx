@@ -353,6 +353,11 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
 
   return (
     <>
+      {error && (
+        <div className="flash error rbx-error" role="alert">
+          {labels.error}: {error}
+        </div>
+      )}
       <div className="rbx-toolbar">
         {can.create_sprints && (
           <button type="button" onClick={() => setEditing({ type: 'new-sprint' })}>
@@ -365,11 +370,9 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
           </button>
         )}
         <input type="search" value={query} placeholder={labels.filter} aria-label={labels.filter} onChange={(e) => setQuery(e.target.value)} />
-        {data.settings.autorefresh_wait > 0 && (
-          <button type="button" onClick={toggleAuto}>
-            {auto ? labels.disable_autorefresh : labels.enable_autorefresh}
-          </button>
-        )}
+        <button type="button" onClick={toggleAuto}>
+          {auto ? labels.disable_autorefresh : labels.enable_autorefresh}
+        </button>
         <button type="button" onClick={() => void reload(true)}>
           {labels.refresh}
         </button>
@@ -391,17 +394,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
             { label: labels.backlogs, items: [...data.backlogs.releases, data.backlogs.product].map(option) },
           ]}
         />
-        {data.velocity !== null && (
-          <span className="rbx-velocity">
-            {labels.velocity}: <b>{data.velocity}</b>
-          </span>
-        )}
       </div>
-      {error && (
-        <p className="rbx-error" role="alert">
-          {labels.error}: {error}
-        </p>
-      )}
       <DndContext
         sensors={sensors}
         collisionDetection={collision}

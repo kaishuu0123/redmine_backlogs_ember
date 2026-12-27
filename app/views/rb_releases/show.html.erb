@@ -42,6 +42,7 @@
   <p><b><%= l(:field_release_end_date) %>:</b>     <%= @release.release_end_date     %></p>
   <p><b><%= l(:remaining_story_points) %>:</b>     <%= @remaining_story_points       %></p>
   <p><b><%= l(:field_planned_velocity) %>:</b>     <%= @release.planned_velocity     %></p>
+  <p class="rb-actual-velocity"><b><%= l(:label_rb_actual_velocity) %>:</b> <%= @velocity || '-' %></p>
   <p><br/></p>
 <% end %>
 

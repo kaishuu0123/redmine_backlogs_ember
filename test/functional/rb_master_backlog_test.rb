@@ -141,7 +141,7 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
     assert_equal Tracker.find(3).default_status_id, story.reload.status_id
   end
 
-  test 'velocity comes from past sprints' do
+  test 'the release page shows the velocity of past sprints' do
     past = create_sprint(:name => 'Past', :start => Date.today - 20, :finish => Date.today - 10)
     story = create_story(:sprint => past, :points => 5)
     story.update_columns(:created_on => 25.days.ago)
@@ -152,7 +152,11 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
     history.history = [history.history.last.merge(:date => Date.today - 15, :sprint => past.id)]
     history.save!
     RbSprintBurndown.where(:version_id => past.id).update_all(:burndown => nil)
-    assert_equal 5.0, data['velocity']
+    release = RbRelease.create!(:project => @project, :name => 'R1', :release_start_date => Date.today,
+                                :release_end_date => Date.today + 30)
+    get "/rb/release/#{release.id}"
+    assert_response :success
+    assert_select '.rb-actual-velocity', :text => /5\.0/
   end
 
   test 'release backlog, inline release update and story release' do

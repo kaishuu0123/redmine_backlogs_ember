@@ -88,7 +88,7 @@ ja:
   error_no_workflow_for_task_tracker: タスクトラッカーのアクセス権がありません。エラーだと思う場合は、管理者にワークフローの更新を依頼してください
   error_outro: 送信する前に、上記のエラーを訂正してください
   error_release_end_after_start: "リリース終了日は開始日より後に設定してください"
-  error_sprint_end_before_start: 開始していないスプリントは終了できません
+  error_sprint_end_before_start: 終了日は開始日より後にしてください
   error_subject: ""
   error_taken: は既に利用されています
   event_sprint_summary: "%{project}: %{summary}"
@@ -125,6 +125,7 @@ ja:
   label_rb_confirm_close_completed: "終了日を過ぎていて、未完了のチケットがないスプリントをすべてクローズします。よろしいですか？"
   label_rb_sprints_group: "スプリント"
   label_rb_show_empty_stories: "タスクのないストーリーを表示"
+  label_rb_actual_velocity: "実績ベロシティ (直近スプリントの平均)"
   label_rb_work_date: "作業日"
   label_rb_show_closed_stories: "完了したストーリーを表示"
   error_rb_task_tracker_no_workflow: "タスク用トラッカー「%{tracker}」にワークフローがないため、ステータス列を表示できません。管理 > ワークフローで設定してください。"

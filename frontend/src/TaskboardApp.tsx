@@ -149,6 +149,16 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
 
   return (
     <>
+      {error && (
+        <div className="flash error rbx-error" role="alert">
+          {labels.error}: {error}
+        </div>
+      )}
+      {data.warnings.map((w) => (
+        <div key={w} className="flash warning rbx-error" role="alert">
+          {w}
+        </div>
+      ))}
       <div className="rbx-toolbar">
         <nav className="rbx-links">
           {data.links.map((l) => (
@@ -182,25 +192,13 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
             </button>
           </p>
         </CheckMenu>
-        {data.settings.autorefresh_wait > 0 && (
-          <button type="button" onClick={toggleAuto}>
-            {auto ? labels.disable_autorefresh : labels.enable_autorefresh}
-          </button>
-        )}
+        <button type="button" onClick={toggleAuto}>
+          {auto ? labels.disable_autorefresh : labels.enable_autorefresh}
+        </button>
         <button type="button" onClick={() => void reload(true)}>
           {labels.refresh}
         </button>
       </div>
-      {error && (
-        <p className="rbx-error" role="alert">
-          {labels.error}: {error}
-        </p>
-      )}
-      {data.warnings.map((w) => (
-        <p key={w} className="rbx-error" role="alert">
-          {w}
-        </p>
-      ))}
 
       {stories.length === 0 && <p className="nodata">{labels.no_data}</p>}
 

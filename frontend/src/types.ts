@@ -80,7 +80,6 @@ export interface BacklogData {
   trackers: { id: number; name: string }[];
   statuses: Status[];
   story_points: number[];
-  velocity: number | null;
   new_story_position: 'top' | 'bottom';
   can: { create_stories: boolean; update_stories: boolean; create_sprints: boolean; update_sprints: boolean; close_completed: boolean };
   settings: { show_priority: boolean; show_project_name: boolean; autorefresh_wait: number };

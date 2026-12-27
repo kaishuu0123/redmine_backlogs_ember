@@ -11,10 +11,10 @@ const data = {
   },
   projects: [{ id: 1, name: 'P', tracker_ids: [2] }],
   trackers: [{ id: 2, name: 'Story' }],
-  statuses: [], story_points: [1, 2], velocity: 4.5,
+  statuses: [], story_points: [1, 2],
   can: { create_stories: true, update_stories: true, create_sprints: false, update_sprints: false },
   settings: { show_priority: false, show_project_name: false, autorefresh_wait: 0 },
-  labels: { new_story: 'New Story', save: 'Save', velocity: 'Velocity', subject: 'Subject' },
+  labels: { new_story: 'New Story', save: 'Save', subject: 'Subject' },
 };
 
 afterEach(() => {
@@ -22,7 +22,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it('shows velocity and creates a story with the CSRF token', async () => {
+it('creates a story with the CSRF token', async () => {
   document.head.innerHTML = '<meta name="csrf-token" content="tok">';
   const fetch = vi.fn(async (_url: string, init?: RequestInit) =>
     new Response(JSON.stringify(init?.method ? { item: {} } : data), { headers: { 'content-type': 'application/json' } }),
@@ -30,8 +30,7 @@ it('shows velocity and creates a story with the CSRF token', async () => {
   vi.stubGlobal('fetch', fetch);
   render(<BacklogApp url="/rb/master_backlog/p" base="/rb" />);
 
-  expect(await screen.findByText('4.5')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'New Story' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'New Story' }));
   fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'hello' } });
   fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 

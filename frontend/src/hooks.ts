@@ -19,6 +19,9 @@ export const writeFlag = (key: string, value: boolean) => {
 };
 
 /** 画面データの取得と再取得。paused の間は自動更新しない。 */
+/** 間隔が未設定のときの自動更新の間隔 (ミリ秒) */
+const DEFAULT_WAIT = 60000;
+
 export function useBoard<T extends { settings: { autorefresh_wait: number } }>(url: string, paused: boolean) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -62,9 +65,9 @@ export function useBoard<T extends { settings: { autorefresh_wait: number } }>(u
 
   const wait = data?.settings.autorefresh_wait ?? 0;
   useEffect(() => {
-    if (!auto || !wait || paused) return;
+    if (!auto || paused) return;
     // 設定値が小さすぎてもサーバーに負荷をかけないようにする
-    const timer = window.setInterval(() => void reload(true), Math.max(wait, 10000));
+    const timer = window.setInterval(() => void reload(true), wait > 0 ? Math.max(wait, 10000) : DEFAULT_WAIT);
     return () => window.clearInterval(timer);
   }, [auto, wait, paused, reload]);
 

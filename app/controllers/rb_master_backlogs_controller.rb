@@ -46,7 +46,6 @@ class RbMasterBacklogsController < RbApplicationController
       :trackers => story_trackers.map { |t| { :id => t.id, :name => t.name } },
       :statuses => rb_statuses_json(story_trackers),
       :story_points => rb_story_points_options,
-      :velocity => @project.scrum_statistics.statistics[:values]['velocity']&.round(1),
       :can => {
         :create_stories => User.current.allowed_to?(:create_stories, @project),
         :update_stories => User.current.allowed_to?(:update_stories, @project),
