@@ -152,6 +152,7 @@ en:
   label_no_end: "no end"
   label_no_start: "no start"
   label_not_prioritized: "not prioritized"
+  label_total_points: "Total points"
   label_points: points
   label_points_accepted: "points accepted"
   label_points_added: "points added"

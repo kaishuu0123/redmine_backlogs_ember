@@ -45,7 +45,7 @@ test('master backlog: reorder, move to sprint, create and edit', async ({ page }
   await expect(sprint.getByText('Alpha')).toBeVisible();
   await expect.poll(() => subjects(product)).toEqual(['Gamma', 'Beta']);
 
-  await page.locator('[data-backlog="product"] .rbx-menu').hover();
+  await page.locator('[data-backlog="product"] .rbx-menu-toggle').click();
   await page.locator('[data-backlog="product"]').getByRole('button', { name: 'New Story' }).click();
   await product.getByRole('textbox', { name: 'Subject' }).fill('Epsilon');
   await product.getByRole('textbox', { name: 'Subject' }).press('Enter');

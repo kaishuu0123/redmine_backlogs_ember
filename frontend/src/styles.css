@@ -4,34 +4,40 @@
 .rbx-toolbar, .rbx-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
 .rbx-toolbar .rbx-links { margin: 0; }
 /* 配置は作り直す前の画面に合わせ、装飾は平らにする */
-.rbx-tooltip, .rbx { --line: #e4e7ec; --muted: #667085; --ink: #1d2939; --bg: #f7f8fa; --accent: #2e6fdb; --shadow: 0 1px 2px rgba(16, 24, 40, 0.08); color: var(--ink); font-size: 13px; }
-.rbx button:not(.rbx-title, .rbx-menu-toggle, .rbx-add), .rbx-toolbar input, .rbx-toolbar select { padding: 5px 12px; border: 1px solid #d0d5dd; border-radius: 6px; background-color: #fff; color: var(--ink); font: inherit; }
+.rbx-tooltip, .rbx { --line: #e4e7ec; --muted: #667085; --ink: #1d2939; --bg: #f7f8fa; --accent: #2e6fdb; --shadow: 0 1px 2px rgba(16, 24, 40, 0.08); color: var(--ink); font-size: 0.875rem; }
+.rbx button:not(.rbx-title, .rbx-icon, .rbx-add), .rbx-toolbar input, .rbx-toolbar select { padding: 5px 12px; border: 1px solid #d0d5dd; border-radius: 6px; background-color: #fff; color: var(--ink); font: inherit; }
 .rbx button { cursor: pointer; }
-.rbx-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; align-items: start; }
-.rbx-backlog { margin-bottom: 16px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
-.rbx-backlog header { display: flex; gap: 10px; align-items: center; height: 42px; padding: 0 12px 0 6px; background: var(--bg); border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
-.rbx-backlog header h3 { margin: 0; flex: 1; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rbx-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; align-items: start; }
+.rbx-backlog { margin-bottom: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+.rbx-backlog header { display: flex; gap: 10px; align-items: center; height: 36px; padding: 0 10px 0 10px; background: var(--bg); border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
+.rbx-backlog header h3 { margin: 0; flex: 1; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rbx button.rbx-title { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; }
-.rbx-menu { position: relative; align-self: stretch; display: flex; align-items: center; }
-.rbx button.rbx-menu-toggle { width: 30px; height: 30px; border: 0; border-radius: 6px; background: none; font-size: 16px; color: var(--muted); }
-.rbx button.rbx-menu-toggle:hover { background: var(--line); }
-.rbx-menu-items { display: none; position: absolute; left: 0; top: 100%; z-index: 30; min-width: 180px; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(16, 24, 40, 0.14); }
-.rbx-menu:hover .rbx-menu-items, .rbx-menu:focus-within .rbx-menu-items { display: block; }
-.rbx .rbx-menu-items > * { display: block; width: 100%; padding: 7px 10px; border: 0; border-radius: 4px; background: none; font: inherit; color: var(--ink); text-align: left; white-space: nowrap; }
-.rbx .rbx-menu-items > *:hover { background: #f2f4f7; text-decoration: none; }
-.rbx-dates { color: var(--muted); font-size: 12px; }
-.rbx-points { min-width: 28px; padding: 1px 8px; text-align: center; font-weight: 600; background: var(--line); border-radius: 10px; }
-.rbx-stories { min-height: 32px; }
-.rbx-story { display: flex; gap: 10px; align-items: center; padding: 8px 12px 8px 9px; background: color-mix(in srgb, var(--tracker) 12%, white); border-left: 4px solid var(--tracker); border-bottom: 1px solid #fff; }
-.rbx-story:last-child { border-bottom: 0; border-radius: 0 0 10px 10px; }
+.rbx-menu { position: relative; display: flex; }
+.rbx button.rbx-icon { flex: none; width: 32px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 6px; background: var(--line); font: inherit; font-size: 18px; line-height: 24px; color: var(--ink); cursor: pointer; }
+.rbx a.rbx-primary-link { flex: none; height: 24px; margin-right: -4px; padding: 0 10px; font-size: 13px; line-height: 24px; white-space: nowrap; color: var(--ink); background: var(--line); border-radius: 6px; }
+.rbx a.rbx-primary-link:hover { background: #d0d5dd; text-decoration: none; }
+.rbx button.rbx-icon:hover, .rbx .rbx-open > button.rbx-icon { background: #d0d5dd; }
+.rbx-menu-items { display: none; position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; min-width: 180px; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(16, 24, 40, 0.14); }
+.rbx-kind { margin-left: 8px; padding: 1px 6px; font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid #d0d5dd; border-radius: 4px; }
+.rbx-menu-header { margin-bottom: 4px; padding: 6px 10px 8px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; white-space: nowrap; }
+.rbx-menu-header b { color: var(--ink); font-size: 15px; }
+.rbx-menu.rbx-open .rbx-menu-items { display: block; }
+.rbx .rbx-menu-items > a, .rbx .rbx-menu-items > button { margin: 0; display: block; width: 100%; padding: 7px 10px; border: 0; border-radius: 4px; background: none; font: inherit; color: var(--ink); text-align: left; white-space: nowrap; }
+.rbx .rbx-menu-items > button.rbx-danger { color: #b42318; border-top: 1px solid var(--line); border-radius: 0 0 4px 4px; }
+.rbx .rbx-menu-items > a:hover, .rbx .rbx-menu-items > button:hover { background: #f2f4f7; text-decoration: none; }
+.rbx-dates { color: var(--muted); font-size: 13px; }
+.rbx-points { min-width: 32px; padding: 1px 6px; text-align: center; font-weight: 600; background: var(--line); border-radius: 10px; }
+.rbx-stories { min-height: 28px; }
+.rbx-story { display: flex; gap: 10px; align-items: center; padding: 6px 10px 6px 6px; background: color-mix(in srgb, var(--tracker) 12%, white); border-left: 4px solid var(--tracker); border-bottom: 1px solid #fff; }
+.rbx-story:last-child { border-bottom: 0; }
 .rbx-story:hover { background: color-mix(in srgb, var(--tracker) 20%, white); }
 .rbx-id { color: var(--muted); font-variant-numeric: tabular-nums; }
 .rbx-subject { overflow-wrap: anywhere; }
 .rbx-story .rbx-subject { flex: 1; }
 .rbx-assignee { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rbx-meta { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); }
-.rbx-meta em { font-style: normal; font-size: 12px; }
-.rbx-meta b { min-width: 24px; text-align: center; color: var(--ink); background: #f2f4f7; border-radius: 10px; }
+.rbx-meta em { font-style: normal; font-size: 13px; }
+.rbx-meta b { color: var(--ink); }
 .rbx-draggable { cursor: grab; touch-action: none; }
 /* ドラッグ中の元の位置は、入る場所を示す点線の枠にする */
 .rbx li.rbx-dragging.rbx-draggable { border: 2px dashed var(--accent); background: color-mix(in srgb, var(--accent) 12%, white); box-shadow: none; }
@@ -43,15 +49,15 @@
 .rbx-disabled { opacity: 0.5; background: var(--line); }
 
 /* 付箋 (タスク・ストーリー)。タスクは担当者の色 (--user) */
-.rbx-task, .rbx-note { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 8px; font-size: 12px; line-height: 16px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+.rbx-task, .rbx-note { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 8px; font-size: 13px; line-height: 16px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
 .rbx-task { width: 112px; min-height: 112px; border-top: 4px solid var(--user, #98a2b3); background: color-mix(in srgb, var(--user, #98a2b3) 16%, white); }
 .rbx-note { width: 200px; background: color-mix(in srgb, var(--tracker) 14%, white); border-color: color-mix(in srgb, var(--tracker) 30%, white); border-left: 4px solid var(--tracker); }
-.rbx-idbar { display: flex; gap: 6px; align-items: center; font-size: 11px; color: var(--muted); }
+.rbx-idbar { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
 .rbx-note .rbx-idbar { justify-content: flex-end; }
 .rbx-task .rbx-subject, .rbx-note .rbx-subject { flex: 1; }
-.rbx-task .rbx-assignee { max-width: 72px; font-size: 11px; font-weight: 600; }
-.rbx-status, .rbx-priority { font-size: 11px; color: var(--muted); }
-.rbx-hours, .rbx-badge { position: absolute; right: 6px; bottom: 6px; min-width: 22px; padding: 0 6px; font-size: 11px; line-height: 18px; text-align: center; border-radius: 9px; }
+.rbx-task .rbx-assignee { max-width: 72px; font-size: 12px; font-weight: 600; }
+.rbx-status, .rbx-priority { font-size: 12px; color: var(--muted); }
+.rbx-hours, .rbx-badge { position: absolute; right: 6px; bottom: 6px; min-width: 22px; padding: 0 6px; font-size: 12px; line-height: 18px; text-align: center; border-radius: 9px; }
 .rbx-hours { color: #b42318; background: #fee4e2; }
 .rbx-badge { color: #fff; background: var(--ink); }
 .rbx button.rbx-add { align-self: flex-start; width: 24px; height: 22px; padding: 0; color: var(--muted); background: #fff; border: 1px dashed #d0d5dd; border-radius: 6px; }
@@ -63,7 +69,7 @@
 .rbx-board th, .rbx-board td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); vertical-align: top; padding: 8px; }
 .rbx-board tr > :last-child { border-right: 0; }
 .rbx-board tbody tr:last-child > * { border-bottom: 0; }
-.rbx-board thead th { position: sticky; top: 0; vertical-align: middle; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--bg); z-index: 1; }
+.rbx-board thead th { position: sticky; top: 0; vertical-align: middle; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--bg); z-index: 1; }
 .rbx-board td { height: 1px; }
 .rbx-story-cell { font-weight: normal; background: var(--bg); }
 /* 付箋は常に2列。列が狭いときは付箋のほうを縮める */
@@ -96,7 +102,7 @@
 .sprint { margin-bottom: 2em; }
 
 /* ツールバー: 左に作成、右に絞り込みと表示の操作 (元の画面の配置) */
-.rbx-toolbar { padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.rbx-toolbar { padding: 6px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
 .rbx-toolbar input[type='search'] { margin-left: auto; min-width: 220px; }
 .rbx-toolbar button[aria-pressed='true'] { background: var(--line); }
 .rbx-story .rbx-subject { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -112,8 +118,8 @@
 .rbx-inline-actions { display: flex; flex-basis: 100%; justify-content: flex-end; gap: 6px; }
 /* Redmine は submit ボタンだけ別の装飾をするので、大きさを揃える */
 .rbx .rbx-inline-actions button, .rbx .rbx-actions button { appearance: none; height: 30px; min-width: 6.5em; margin: 0; padding: 0 12px; line-height: 28px; }
-.rbx .rbx-inline-actions button { height: 24px; min-width: 7em; padding: 0 10px; font-size: 12px; line-height: 22px; }
-.rbx-backlog header.rbx-editing { height: auto; min-height: 42px; padding-top: 6px; padding-bottom: 6px; }
+.rbx .rbx-inline-actions button { height: 24px; min-width: 7em; padding: 0 10px; font-size: 13px; line-height: 22px; }
+.rbx-backlog header.rbx-editing { height: auto; min-height: 36px; padding-top: 5px; padding-bottom: 5px; }
 .rbx-backlog header input[type='text'] { font-weight: 600; }
 .rbx-subject, .rbx-meta [data-field], .rbx-dates span { cursor: text; }
 
@@ -122,14 +128,14 @@
 .rbx-check-menu summary { padding: 5px 12px; border: 1px solid #d0d5dd; border-radius: 6px; background: #fff; cursor: pointer; }
 .rbx-check-menu > div { position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; min-width: 240px; max-height: 60vh; overflow: auto; padding: 8px 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(16, 24, 40, 0.14); }
 .rbx-check-menu fieldset { margin: 0 0 6px; padding: 0; border: 0; }
-.rbx-check-menu legend { font-size: 11px; color: var(--muted); }
+.rbx-check-menu legend { font-size: 12px; color: var(--muted); }
 .rbx-check-menu label { display: flex; gap: 6px; align-items: center; padding: 3px 0; white-space: nowrap; }
 .rbx-check-menu p { display: flex; gap: 6px; margin: 0 0 8px; }
 .rbx-toolbar .rbx-check-menu:first-of-type:nth-child(2) > div { left: 0; right: auto; }
 .rbx-columns.rbx-single { grid-template-columns: 1fr; }
 
 /* チケット番号の詳細 */
-.rbx-tooltip { position: fixed; z-index: 2000; width: 380px; max-height: 45vh; overflow: auto; padding: 10px 12px; font-size: 12px; line-height: 1.6; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(16, 24, 40, 0.18); cursor: auto; }
+.rbx-tooltip { position: fixed; z-index: 2000; width: 380px; max-height: 45vh; overflow: auto; padding: 10px 12px; font-size: 13px; line-height: 1.6; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(16, 24, 40, 0.18); cursor: auto; }
 
 /* 自動更新で変わったカード */
 .rbx-flash { animation: rbx-flash 4s ease-in; }

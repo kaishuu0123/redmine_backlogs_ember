@@ -118,7 +118,8 @@ class RbMasterBacklogsController < RbApplicationController
   def sprint_links(sprint, stories)
     links = []
     if User.current.allowed_to?(:view_taskboards, @project)
-      links << link(:label_task_board, rbx_path('taskboards', sprint.id))
+      # よく使うのでメニューに隠さず、見出しに出す
+      links << link(:label_task_board, rbx_path('taskboards', sprint.id)).merge(:primary => true)
     end
     if stories.any?
       links << link(:label_stories_tasks, url_for(:controller => 'rb_queries', :action => 'show', :project_id => @project.id, :sprint_id => sprint, :only_path => true))

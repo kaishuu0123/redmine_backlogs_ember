@@ -12,7 +12,7 @@ module RbJsonHelper
     :new_impediment => :label_new_impediment, :impediments => :label_impediments,
     :subject => :field_subject, :description => :field_description, :tracker => :field_tracker,
     :status => :field_status, :priority => :field_priority, :assignee => :field_assigned_to,
-    :project => :field_project, :category => :field_category, :story_points => :field_story_points,
+    :project => :field_project, :category => :field_category, :story_points => :field_story_points, :total_points => :label_total_points,
     :remaining_hours => :field_remaining_hours, :name => :field_name,
     :start_date => :field_start_date, :end_date => :field_effective_date,
     :release_start_date => :field_release_start_date, :release_end_date => :field_release_end_date,

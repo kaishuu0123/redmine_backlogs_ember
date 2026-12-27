@@ -4,6 +4,7 @@ import { getJson, send } from './api';
 import { CheckMenu } from './CheckMenu';
 import type { Field } from './Dialog';
 import { IdLink } from './IdLink';
+import { Menu } from './Menu';
 import { InlineForm } from './Inline';
 import { DropList, SortableCard, collision, useDragPreview, useDragSensors } from './dnd';
 import { readFlag, useBoard, writeFlag } from './hooks';
@@ -247,33 +248,6 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
     return (
       <section key={key} className={`rbx-backlog rbx-${backlog.kind}`} data-backlog={key} aria-label={name}>
         <header className={editingHeader ? 'rbx-editing' : ''}>
-          <div className="rbx-menu">
-            <button type="button" className="rbx-menu-toggle" aria-label={`${name} menu`} aria-haspopup="true">
-              ≡
-            </button>
-            <nav className="rbx-menu-items">
-              {can.create_stories && backlog.create_project_ids.length > 0 && (
-                <button type="button" onClick={() => setEditing({ type: 'new-story', key })}>
-                  {labels.new_story}
-                </button>
-              )}
-              {backlog.links.map((l) => (
-                <a key={l.url} href={l.url}>
-                  {l.label}
-                </a>
-              ))}
-              {backlog.can_close && (
-                <button type="button" onClick={() => closeSprint(backlog)}>
-                  {labels.close}
-                </button>
-              )}
-              {backlog.can_reset && (
-                <button type="button" onClick={() => resetSprint(backlog)}>
-                  {labels.reset}
-                </button>
-              )}
-            </nav>
-          </div>
           {editingHeader ? (
             headerForm(backlog, editingHeader.field)
           ) : (
@@ -286,6 +260,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
                 ) : (
                   name
                 )}
+                {backlog.release && <small className="rbx-kind">{labels.release}</small>}
               </h3>
               {dates && (
                 <span className="rbx-dates">
@@ -296,9 +271,42 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
               )}
             </>
           )}
-          <span className="rbx-points" title={labels.story_points}>
-            {sumPoints(backlog.stories)}
-          </span>
+          {!editingHeader &&
+            backlog.links
+              .filter((l) => l.primary)
+              .map((l) => (
+                <a key={l.url} className="rbx-primary-link" href={l.url}>
+                  {l.label}
+                </a>
+              ))}
+          {/* 危険な操作は区切って一番下に置く */}
+          <Menu label={`${name} menu`} title={labels.menu}>
+            <div className="rbx-menu-header">
+              {labels.total_points}: <b>{sumPoints(backlog.stories)}</b>
+            </div>
+            {can.create_stories && backlog.create_project_ids.length > 0 && (
+              <button type="button" onClick={() => setEditing({ type: 'new-story', key })}>
+                {labels.new_story}
+              </button>
+            )}
+            {backlog.links
+              .filter((l) => !l.primary)
+              .map((l) => (
+                <a key={l.url} href={l.url}>
+                  {l.label}
+                </a>
+              ))}
+            {backlog.can_close && (
+              <button type="button" onClick={() => closeSprint(backlog)}>
+                {labels.close}
+              </button>
+            )}
+            {backlog.can_reset && (
+              <button type="button" className="rbx-danger" onClick={() => resetSprint(backlog)}>
+                {labels.reset}
+              </button>
+            )}
+          </Menu>
         </header>
         <DropList id={key} ids={(drag.view(lists)[key] ?? backlog.stories).map((s) => s.id)} className="rbx-stories" disabled={refused}>
           {newStoryHere && data!.new_story_position === 'top' && newStoryForm(backlog)}
@@ -338,7 +346,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
           {data!.settings.show_project_name && <em>{story.project}</em>}
           {data!.settings.show_priority && <em>{story.priority}</em>}
           <em data-field="status_id">{story.status}</em>
-          <b data-field="story_points">{story.story_points ?? '-'}</b>
+          <b className="rbx-points" data-field="story_points">{story.story_points ?? '-'}</b>
         </span>
       </>
     );

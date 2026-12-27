@@ -47,6 +47,8 @@ export interface Release {
 }
 
 export interface Link {
+  /** 見出しに直接出すリンク */
+  primary?: boolean;
   label: string;
   url: string;
 }
