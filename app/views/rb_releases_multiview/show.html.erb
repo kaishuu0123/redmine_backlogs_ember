@@ -8,5 +8,5 @@
 <h2><%= @release_multiview.name %></h2>
 <p><%= textilizable @release_multiview, :description %></p>
 
-<h3>Releases</h3>
+<h3><%= l(:label_release_plural) %></h3>
 <%= render :partial => 'releases', :locals => { :releases => @release_multiview.releases } %>

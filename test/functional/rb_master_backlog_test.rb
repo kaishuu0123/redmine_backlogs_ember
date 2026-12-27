@@ -157,6 +157,9 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
     get "/rb/release/#{release.id}"
     assert_response :success
     assert_select '.rb-actual-velocity', :text => /5\.0/
+    assert_select 'th', :text => 'Subject'
+    assert_select 'h3', :text => 'Release backlog'
+    assert_no_match(/translation[_ ]missing/i, response.body)
   end
 
   test 'release backlog, inline release update and story release' do

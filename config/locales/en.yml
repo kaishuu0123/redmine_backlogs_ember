@@ -119,6 +119,9 @@ en:
   label_burndown: Burndown
   label_chart_options: "Chart Options"
   label_rb_confirm_close_completed: "Close all sprints whose end date has passed and that have no open issues?"
+  label_rb_release_backlog: "Release backlog"
+  label_rb_closed_sprints: "Closed sprints"
+  label_rb_release_count: "Open releases: %{count}"
   label_rb_sprints_group: "Sprints"
   label_rb_show_empty_stories: "Show empty stories"
   label_rb_actual_velocity: "Actual velocity (recent sprints)"

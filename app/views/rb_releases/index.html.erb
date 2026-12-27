@@ -27,13 +27,7 @@
 
 <% content_for :sidebar do %>
     <h3><%= l(:label_release_plural) %></h3>
-    <% if @releases_open.empty? %>
-        no releases
-    <% elsif @releases_open.size == 1 %>
-        one release
-    <% else %>
-        <%= @releases_open.size %> releases
-    <% end %>
+    <%= l(:label_rb_release_count, :count => @releases_open.size) %>
 <% end %>
 
 <% html_title(l(:label_release_plural)) -%>

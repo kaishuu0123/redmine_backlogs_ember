@@ -9,7 +9,7 @@
 
 <!--Visualization of related sprints -->
 <!--TODO: i18n-->
-<br><h3>Sprints</h3>
+<br><h3><%= l(:label_rb_sprints_group) %></h3>
 
 <div id="sprints">
   <% @release.stories_by_sprint.each do |v,list|
@@ -21,11 +21,11 @@
 </div>
 
 <div id="releasebacklog">
-  <h3>Release Backlog</h3>
+  <h3><%= l(:label_rb_release_backlog) %></h3>
   <%= render :partial => 'sprint', :locals => { :version=>nil, :issues=>RbStory.release_backlog(@release)} %>
 </div>
 
-<br><h3>Closed Sprints</h3>
+<br><h3><%= l(:label_rb_closed_sprints) %></h3>
 <div id="closed_sprints">
   <% @release.stories_by_sprint.each do |v,list|
     version = Version.find(v)
