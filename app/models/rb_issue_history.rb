@@ -163,8 +163,8 @@ class RbIssueHistory < ActiveRecord::Base
     }
 
     if ActiveRecord::Base.connection.tables.include?('rb_journals')
-      RbJournal.all(:conditions => ['issue_id=?', issue.id], :order => 'timestamp asc').each{|j|
-        date = j.timestamp.to_date
+      ActiveRecord::Base.connection.select_all("select * from rb_journals where issue_id = #{Integer(issue.id)} order by timestamp asc").map{|row| Struct.new(*row.keys.map(&:to_sym)).new(*row.values) }.each{|j|
+        date = j.timestamp.to_date # rb_journals は旧バージョンが残したテーブル
         full_journal[date] ||= {}
         case j.property
         when 'story_points' then full_journal[date][:story_points] = {:new => j.value ? j.value.to_f : nil}

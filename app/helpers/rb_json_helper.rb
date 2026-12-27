@@ -1,0 +1,109 @@
+# React 側の画面に渡す JSON を組み立てる。コントローラに include して使う。
+module RbJsonHelper
+  # 画面で使う文言。キーは JS 側のキー、値は翻訳キー。
+  LABELS = {
+    :product_backlog => :backlogs_product_backlog, :sprint => :label_rb_sprint, :release => :label_release,
+    :new_story => :label_new_story, :new_sprint => :label_new_sprint, :new_task => :label_new_task,
+    :new_impediment => :label_new_impediment, :impediments => :label_impediments,
+    :subject => :field_subject, :description => :field_description, :tracker => :field_tracker,
+    :status => :field_status, :priority => :field_priority, :assignee => :field_assigned_to,
+    :project => :field_project, :category => :field_category, :story_points => :field_story_points,
+    :remaining_hours => :field_remaining_hours, :name => :field_name,
+    :start_date => :field_start_date, :end_date => :field_effective_date,
+    :release_start_date => :field_release_start_date, :release_end_date => :field_release_end_date,
+    :time_entry_hours => :field_hours, :time_entry_comments => :field_comments,
+    :time_entry_spent_on => :field_spent_on, :time_entry_user => :field_user,
+    :blocks => :field_blocks, :velocity => :label_velocity,
+    :save => :button_save, :cancel => :button_cancel, :create => :button_create,
+    :edit => :button_edit, :open_issue => :label_rb_open_issue, :close => :button_close,
+    :show_closed_sprints => :label_show_completed_sprints, :refresh => :label_rb_refresh,
+    :filter => :label_filter_plural, :my_items => :label_rb_my_items, :all => :label_all,
+    :confirm_reset => :warning_reset_sprint, :loading => :label_loading,
+    :none => :label_none, :task_board => :label_task_board, :menu => :label_rb_menu,
+    :error => :label_rb_error, :no_data => :label_no_data, :reset => :label_reset
+  }.freeze
+
+  def rb_labels
+    LABELS.transform_values { |key| l(key) }
+  end
+
+  def rb_color(principal)
+    return nil unless principal.is_a?(User)
+    principal.backlogs_preference[:task_color]
+  end
+
+  def rb_issue_json(issue)
+    editable = issue.attributes_editable?(User.current)
+    {
+      :id => issue.id, :subject => issue.subject, :description => issue.description.to_s,
+      :tracker_id => issue.tracker_id, :tracker => issue.tracker.name,
+      :status_id => issue.status_id, :status => issue.status.name, :closed => issue.closed?,
+      :allowed_status_ids => rb_allowed_status_ids(issue),
+      :story_points => issue.story_points,
+      :priority_id => issue.priority_id, :priority => issue.priority&.name,
+      :assigned_to_id => issue.assigned_to_id, :assignee => issue.assigned_to&.name,
+      :color => rb_color(issue.assigned_to),
+      :category => issue.category&.name,
+      :project_id => issue.project_id, :project => issue.project.name,
+      :release_id => issue.release_id, :fixed_version_id => issue.fixed_version_id,
+      :parent_id => issue.parent_id, :remaining_hours => issue.remaining_hours,
+      :estimated_hours => issue.estimated_hours, :position => issue.position,
+      :editable => editable, :url => issue_path(issue),
+      :custom_fields => issue.visible_custom_field_values.filter_map { |v|
+        next if v.value.blank?
+        { :name => v.custom_field.name, :value => Array(v.value).join(', ') }
+      }
+    }
+  end
+
+  # ワークフロー上、現在のユーザーが選べるステータス (現在値を含む)
+  def rb_allowed_status_ids(issue)
+    (issue.new_statuses_allowed_to(User.current).map(&:id) | [issue.status_id]).compact
+  end
+
+  def rb_sprint_json(sprint)
+    {
+      :id => sprint.id, :name => sprint.name, :description => sprint.description.to_s,
+      :sprint_start_date => sprint.sprint_start_date, :effective_date => sprint.effective_date,
+      :status => sprint.status, :project_id => sprint.project_id
+    }
+  end
+
+  def rb_release_json(release)
+    {
+      :id => release.id, :name => release.name, :description => release.description.to_s,
+      :release_start_date => release.release_start_date&.to_date,
+      :release_end_date => release.release_end_date&.to_date,
+      :status => release.status, :project_id => release.project_id,
+      :url => rbx_path('release', release.id)
+    }
+  end
+
+  def rbx_path(*parts)
+    [Redmine::Utils.relative_url_root.to_s, 'rb', *parts].join('/')
+  end
+
+  def rb_users_json(project)
+    project.assignable_users.sort.map { |u|
+      { :id => u.id, :name => u.name, :color => rb_color(u), :me => u.id == User.current.id }
+    }
+  end
+
+  def rb_statuses_json(trackers)
+    trackers.flat_map { |t| t.issue_statuses.to_a }.uniq.sort_by(&:position).map { |s|
+      { :id => s.id, :name => s.name, :closed => s.is_closed? }
+    }
+  end
+
+  def rb_story_points_options
+    Backlogs.setting[:story_points].to_s.split(',').map(&:strip).reject(&:blank?).map(&:to_f)
+  end
+
+  def rb_validation_errors(record)
+    render :json => { :errors => record.errors.full_messages }, :status => :unprocessable_content
+  end
+
+  def rb_error(message, status = :unprocessable_content)
+    render :json => { :errors => [message] }, :status => status
+  end
+end

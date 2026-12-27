@@ -1,0 +1,168 @@
+require_relative '../test_helper'
+
+class RbMasterBacklogTest < Redmine::IntegrationTest
+  include RbTestSetup
+
+  def setup
+    setup_backlogs
+    @sprint = create_sprint
+    @first = create_story(:subject => 'First')
+    @second = create_story(:subject => 'Second')
+    log_user('jsmith', 'jsmith')
+  end
+
+  def data
+    get "/rb/master_backlog/#{@project.identifier}/data"
+    assert_response :success
+    json
+  end
+
+  def product_ids
+    data['backlogs']['product']['stories'].map { |s| s['id'] }
+  end
+
+  test 'page renders the mount point and assets' do
+    get "/rb/master_backlog/#{@project.identifier}"
+    assert_response :success
+    assert_select '#rbx-root[data-view=backlog]'
+    assert_select 'script[src*=?]', 'plugin_assets/redmine_backlogs/redmine_backlogs'
+    assert_select 'link[href*=?]', 'plugin_assets/redmine_backlogs/redmine_backlogs'
+  end
+
+  test 'data lists backlogs without missing translations' do
+    body = data
+    assert_equal [@first.id, @second.id], body['backlogs']['product']['stories'].map { |s| s['id'] }
+    assert_includes body['backlogs']['sprints'].map { |s| s['id'] }, @sprint.id
+    assert_includes body['backlogs']['sprints'].find { |s| s['id'] == @sprint.id }['accepts_project_ids'], @project.id
+    assert_no_match(/translation[_ ]missing/i, response.body)
+  end
+
+  test 'data needs permission' do
+    @manager.remove_permission!(:view_master_backlog)
+    get "/rb/master_backlog/#{@project.identifier}/data"
+    assert_response :forbidden
+  end
+
+  test 'create story' do
+    assert_difference 'RbStory.count' do
+      post '/rb/story/create', :params => { :project_id => @project.identifier, :subject => 'New', :tracker_id => 2,
+                                            :fixed_version_id => @sprint.id, :story_points => 5 }
+    end
+    assert_response :success
+    assert_equal @sprint.id, json['item']['fixed_version_id']
+    assert_equal 5.0, json['item']['story_points']
+  end
+
+  test 'create story rejects a non story tracker and a blank subject' do
+    post '/rb/story/create', :params => { :project_id => @project.identifier, :subject => 'x', :tracker_id => 1 }
+    assert_response :unprocessable_content
+    post '/rb/story/create', :params => { :project_id => @project.identifier, :subject => '', :tracker_id => 2 }
+    assert_response :unprocessable_content
+    assert json['errors'].any?
+  end
+
+  test 'reorder stories in both directions and keep other attributes' do
+    put "/rb/story/update/#{@second.id}", :params => { :project_id => @project.id, :next_id => @first.id }
+    assert_response :success
+    assert_equal [@second.id, @first.id], product_ids
+    put "/rb/story/update/#{@second.id}", :params => { :project_id => @project.id, :prev_id => @first.id }
+    assert_equal [@first.id, @second.id], product_ids
+  end
+
+  test 'move story to a sprint and back' do
+    put "/rb/story/update/#{@first.id}", :params => { :project_id => @project.id, :fixed_version_id => @sprint.id, :release_id => '' }
+    assert_response :success
+    assert_equal @sprint.id, @first.reload.fixed_version_id
+    put "/rb/story/update/#{@first.id}", :params => { :project_id => @project.id, :fixed_version_id => '' }
+    assert_nil @first.reload.fixed_version_id
+  end
+
+  test 'update is refused without permission' do
+    @manager.remove_permission!(:update_stories)
+    put "/rb/story/update/#{@first.id}", :params => { :project_id => @project.id, :subject => 'no' }
+    assert_response :forbidden
+    assert_equal 'First', @first.reload.subject
+  end
+
+  test 'story of another project cannot be edited through this project' do
+    other = Issue.find(4)
+    other.update_columns(:tracker_id => 2)
+    Project.find(other.project_id).update_columns(:is_public => false)
+    Member.where(:user_id => 2, :project_id => other.project_id).destroy_all
+    put "/rb/story/update/#{other.id}", :params => { :project_id => @project.id, :subject => 'hijack' }
+    assert_response :forbidden
+    assert_not_equal 'hijack', other.reload.subject
+  end
+
+  test 'csrf token is required for writes' do
+    ActionController::Base.allow_forgery_protection = true
+    put "/rb/story/update/#{@first.id}", :params => { :project_id => @project.id, :subject => 'csrf' }
+    assert_response :unprocessable_content
+    assert_equal 'First', @first.reload.subject
+  ensure
+    ActionController::Base.allow_forgery_protection = false
+  end
+
+  test 'create and update sprint' do
+    post '/rb/sprint/create', :params => { :project_id => @project.identifier, :name => 'S2',
+                                           :sprint_start_date => Date.today, :effective_date => Date.today + 7 }
+    assert_response :success
+    id = json['sprint']['id']
+    put "/rb/sprint/#{id}/update", :params => { :name => 'S2 renamed' }
+    assert_equal 'S2 renamed', Version.find(id).name
+    put "/rb/sprint/#{id}/update", :params => { :effective_date => Date.today - 30 }
+    assert_response :unprocessable_content
+  end
+
+  test 'close sprint needs closed stories, then lists it as closed' do
+    RbStory.find(@first.id).update!(:fixed_version_id => @sprint.id)
+    post "/rb/sprint/#{@sprint.id}/close"
+    assert_response :unprocessable_content
+    RbStory.find(@first.id).update!(:status => IssueStatus.where(:is_closed => true).first)
+    post "/rb/sprint/#{@sprint.id}/close"
+    assert_response :success
+    assert_equal 'closed', @sprint.reload.status
+    get "/rb/master_backlog/#{@project.identifier}/closed_sprints"
+    assert_includes json.map { |b| b['id'] }, @sprint.id
+  end
+
+  test 'reset sprint is not reachable by GET' do
+    get "/rb/sprint/#{@sprint.id}/reset"
+    assert_response :not_found
+  end
+
+  test 'reset sprint' do
+    story = create_story(:sprint => @sprint, :status => IssueStatus.where(:is_closed => true).first)
+    story = RbStory.find(story.id)
+    story.init_journal(@user)
+    story.update!(:subject => 'changed')
+    post "/rb/sprint/#{@sprint.id}/reset"
+    assert_response :success
+    assert_equal Tracker.find(3).default_status_id, story.reload.status_id
+  end
+
+  test 'velocity comes from past sprints' do
+    past = create_sprint(:name => 'Past', :start => Date.today - 20, :finish => Date.today - 10)
+    story = create_story(:sprint => past, :points => 5)
+    story.update_columns(:created_on => 25.days.ago)
+    story = RbStory.find(story.id)
+    story.init_journal(@user)
+    story.update!(:status => IssueStatus.where(:is_closed => true).first)
+    history = RbIssueHistory.find_by!(:issue_id => story.id)
+    history.history = [history.history.last.merge(:date => Date.today - 15, :sprint => past.id)]
+    history.save!
+    RbSprintBurndown.where(:version_id => past.id).update_all(:burndown => nil)
+    assert_equal 5.0, data['velocity']
+  end
+
+  test 'release backlog, inline release update and story release' do
+    release = RbRelease.create!(:project => @project, :name => 'R1', :release_start_date => Date.today,
+                                :release_end_date => Date.today + 30)
+    put "/rb/story/update/#{@first.id}", :params => { :project_id => @project.id, :release_id => release.id }
+    assert_response :success
+    assert_equal [@first.id], data['backlogs']['releases'][0]['stories'].map { |s| s['id'] }
+    put "/rb/release/#{release.id}/update", :params => { :name => 'R1b' }
+    assert_response :success
+    assert_equal 'R1b', release.reload.name
+  end
+end

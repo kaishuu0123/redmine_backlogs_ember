@@ -1,5 +1,3 @@
-require_dependency 'issue'
-require_relative 'backlogs/active_record/list_with_gaps'
 
 module BacklogsIssuePatch
     def self.included(base) # :nodoc:
@@ -7,11 +5,10 @@ module BacklogsIssuePatch
       base.send(:include, InstanceMethods)
 
       base.class_eval do
-        unloadable if respond_to?(:unloadable)
 
         belongs_to :release, :class_name => 'RbRelease', :foreign_key => 'release_id', optional: true
 
-        acts_as_list_with_gaps :default => (Backlogs.setting[:new_story_position] == 'bottom' ? 'bottom' : 'top')
+        acts_as_list_with_gaps
 
         has_one :backlogs_history, :class_name => 'RbIssueHistory', :dependent => :destroy
         has_many :rb_release_burnchart_day_cache, :dependent => :delete_all
@@ -19,7 +16,7 @@ module BacklogsIssuePatch
 
         validates_inclusion_of :release_relationship, :in => RbStory::RELEASE_RELATIONSHIP
 
-        safe_attributes 'release_id','release_relationship' #FIXME merge conflict. is this required?
+        safe_attributes 'story_points', 'position', 'remaining_hours', 'release_id', 'release_relationship'
 
         before_save :backlogs_before_save
         after_save  :backlogs_after_save
@@ -83,7 +80,7 @@ module BacklogsIssuePatch
         return [] if closed? and !include_closed
         begin
           return relations_from.collect {|ir| ir.relation_type == 'blocks' && (!ir.issue_to.closed? || include_closed) ? ir.issue_to : nil }.compact
-        rescue
+        rescue => e
           # stupid rails and their ignorance of proper relational databases
           Rails.logger.error "Cannot return the blocks list for #{self.id}: #{e}"
           return []
@@ -166,19 +163,13 @@ module BacklogsIssuePatch
           # raw sql and manual journal here because not
           # doing so causes an update loop when Issue calls
           # update_parent :<
-          tasklist = RbTask.where("root_id=? and lft>? and rgt<? and
-                                          (
-                                            (? is NULL and not fixed_version_id is NULL)
-                                            or
-                                            (not ? is NULL and fixed_version_id is NULL)
-                                            or
-                                            (not ? is NULL and not fixed_version_id is NULL and ?<>fixed_version_id)
-                                            or
-                                            (tracker_id <> ?)
-                                          )", self.root_id, self.lft, self.rgt,
-                                              self.fixed_version_id, self.fixed_version_id,
-                                              self.fixed_version_id, self.fixed_version_id,
-                                              RbTask.tracker).all.to_a
+          # PostgreSQL は "? is NULL" の型を推定できないため、条件は Ruby 側で組み立てる
+          moved = if self.fixed_version_id.nil?
+                    ["fixed_version_id is not NULL or tracker_id <> ?", RbTask.tracker]
+                  else
+                    ["fixed_version_id is NULL or fixed_version_id <> ? or tracker_id <> ?", self.fixed_version_id, RbTask.tracker]
+                  end
+          tasklist = RbTask.where("root_id=? and lft>? and rgt<?", self.root_id, self.lft, self.rgt).where(moved).to_a
           tasklist.each{|task| task.history.save! }
           if tasklist.size > 0
             task_ids = '(' + tasklist.collect{|task| self.class.connection.quote(task.id)}.join(',') + ')'

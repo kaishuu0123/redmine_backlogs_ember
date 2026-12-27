@@ -5,19 +5,11 @@ require 'net/http'
 
 require 'yaml'
 require 'uri/common'
-require 'open-uri/cached'
+require 'open-uri'
 require 'zlib'
 require 'nokogiri'
 
-unless defined?('ReliableTimout') || defined?(:ReliableTimout)
-  if Backlogs.gems.include?('system_timer')
-    require 'system_timer'
-    ReliableTimout = SystemTimer
-  else
-    require 'timeout'
-    ReliableTimout = Timeout
-  end
-end
+require 'timeout'
 
 class String
   def units_to_points
@@ -228,6 +220,10 @@ module BacklogsPrintableCards
     begin
       label_file = File.dirname(__FILE__) + '/labels/labels.yaml'
       layouts = YAML.respond_to?(:unsafe_load_file) ? YAML.unsafe_load_file(label_file) : YAML::load_file(label_file)
+      if layouts.blank?
+        # 未取得の場合は同梱の定義を使う
+        layouts = YAML.unsafe_load_file("#{label_file}.default")
+      end
       layouts.each_pair{|key, spec|
         if spec.instance_of?(CardPageLayout)
           layout = spec #new yaml stores and restores our class
@@ -259,8 +255,8 @@ module BacklogsPrintableCards
 
     def image
       begin
-        ReliableTimout.timeout(10) do
-          return open(@url)
+        Timeout.timeout(10) do
+          return URI.parse(@url).open
         end
       rescue
         return nil
@@ -277,7 +273,7 @@ module BacklogsPrintableCards
       f = nil
       ['-default', ''].each {|postfix|
         t = File.dirname(__FILE__) + "/labels/#{template}#{postfix}.glabels"
-        f = t if File.exists?(t)
+        f = t if File.exist?(t)
       }
       raise "No template for #{template}" unless f
       label = Nokogiri::XML(Zlib::GzipReader.open(f))
@@ -388,7 +384,7 @@ module BacklogsPrintableCards
               end
 
             when 'Object-image'
-              if data['owner.email'] && @gravatar_online
+              if data['owner.email'].present? && @gravatar_online && Setting.gravatar_enabled?
                 dim = box(obj)
 
                 img = Gravatar.new(data['owner.email'], (dim[:h] < dim[:w]) ? dim[:h] : dim[:w]).image
@@ -441,6 +437,12 @@ module BacklogsPrintableCards
             :normal       => "#{fontdir}/DejaVuSans.ttf"
           }
         )
+        # DejaVu には日本語などの字形がない。lib/ttf/fallback.ttf (TrueType) を置くと代替フォントに使う
+        fallback = "#{fontdir}/fallback.ttf"
+        if File.exist?(fallback)
+          @pdf.font_families.update("RbFallback" => { :normal => fallback, :bold => fallback, :italic => fallback, :bold_italic => fallback })
+          @pdf.fallback_fonts(["RbFallback"])
+        end
         @pdf.font "DejaVuSans"
 
         @cards = 0
@@ -533,7 +535,7 @@ module BacklogsPrintableCards
         card = @story
 
       else
-        raise "Unsupported card type '#{type}'"
+        raise "Unsupported card type for issue #{issue.id}"
 
       end
 

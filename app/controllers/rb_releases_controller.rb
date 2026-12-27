@@ -1,10 +1,7 @@
-include RbCommonHelper
-include RbFormHelper
-include ProjectsHelper
-
 # Responsible for exposing release CRUD.
 class RbReleasesController < RbApplicationController
-  unloadable if respond_to?(:unloadable)
+  include RbCommonHelper
+  include RbFormHelper
 
   def index
     @releases_open = @project.open_releases_by_date
@@ -15,10 +12,7 @@ class RbReleasesController < RbApplicationController
   def show
     @remaining_story_points = @release.remaining_story_points
 
-    respond_to do |format|
-      format.html { render }
-      format.csv  { send_data(release_burndown_to_csv(@release), :type => 'text/csv; header=present', :filename => 'export.csv') }
-    end
+    @sprints = @release.sprints.to_a
   end
 
   def new
@@ -47,20 +41,14 @@ class RbReleasesController < RbApplicationController
   end
 
   def update
-    except = ['id', 'project_id']
-    attribs = params.select{|k,v| (!except.include? k) and (RbRelease.column_names.include? k) }
-    attribs = attribs.to_enum.to_h
-    begin
-      result  = @release.update attribs
-    rescue => e
-      Rails.logger.debug e
-      Rails.logger.debug e.backtrace.join("\n")
-      render :plain => e.message.blank? ? e.to_s : e.message, :status => 400
-      return
+    attribs = params.to_unsafe_h.slice('name', 'description', 'status', 'release_start_date', 'release_end_date', 'planned_velocity', 'sharing')
+    if attribs.key?('sharing') && !@release.allowed_sharings.include?(attribs['sharing'])
+      attribs.delete('sharing')
     end
-
-    respond_to do |format|
-      format.html { render :partial => "release_mbp", :status => (result ? 200 : 400), :locals => { :release => @release, :cls => 'model release' } }
+    if @release.update(attribs)
+      render :json => { :release => rb_release_json(@release) }
+    else
+      rb_validation_errors(@release)
     end
   end
 

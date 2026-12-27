@@ -1,7 +1,6 @@
 require 'date'
 
 class RbSprint < Version
-  unloadable if respond_to?(:unloadable)
 
   validate :start_and_end_dates
   validate :duration_3months
@@ -23,9 +22,9 @@ class RbSprint < Version
   def self.by_date_clause
     dir = Backlogs.setting[:sprint_sort_order] == 'desc' ? 'DESC' : 'ASC'
     Arel.sql(
-    "CASE #{table_name}.sprint_start_date WHEN NULL THEN 1 ELSE 0 END #{dir},
+    "CASE WHEN #{table_name}.sprint_start_date IS NULL THEN 1 ELSE 0 END #{dir},
      #{table_name}.sprint_start_date #{dir},
-     CASE #{table_name}.effective_date WHEN NULL THEN 1 ELSE 0 END #{dir},
+     CASE WHEN #{table_name}.effective_date IS NULL THEN 1 ELSE 0 END #{dir},
      #{table_name}.effective_date #{dir}"
     )
   end
@@ -140,7 +139,7 @@ class RbSprint < Version
 
   def impediments
     @impediments ||= Issue.where(
-            ["id in (
+            ["#{Issue.table_name}.id in (
               select issue_from_id
               from issue_relations ir
               join issues blocked

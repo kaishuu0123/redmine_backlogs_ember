@@ -1,0 +1,29 @@
+<div id="backlogs_view_issues_sidebar">
+  <h3><%= l(:label_backlogs) %></h3>
+  <ul>
+    <% if User.current.allowed_to?(:view_master_backlog, project) %>
+      <li><%= link_to l(:backlogs_product_backlog), {:controller => 'rb_master_backlogs', :action => 'show', :project_id => project} %></li>
+      <% if BacklogsPrintableCards::CardPageLayout.selected %>
+        <li><%= link_to l(:label_product_cards), {:controller => 'rb_stories', :action => 'index', :project_id => project.identifier, :format => 'pdf'} %></li>
+      <% end %>
+    <% end %>
+    <% if Setting.rest_api_enabled? && User.current.allowed_to?(:subscribe_to_calendars, project) %>
+      <li><%= link_to l(:label_webcal), {:controller => 'rb_calendars', :action => 'ical', :project_id => project.identifier, :key => User.current.api_key, :only_path => false, :protocol => 'webcal'} %></li>
+    <% end %>
+  </ul>
+  <% if sprint %>
+    <h3><%= l(:label_sprint_name, :name => sprint.name) %></h3>
+    <ul>
+      <% if User.current.allowed_to?(:view_taskboards, project) %>
+        <li><%= link_to l(:label_task_board), {:controller => 'rb_taskboards', :action => 'show', :sprint_id => sprint.id} %></li>
+      <% end %>
+      <% if BacklogsPrintableCards::CardPageLayout.selected && User.current.allowed_to?(:view_master_backlog, project) %>
+        <li><%= link_to l(:label_sprint_cards), {:controller => 'rb_stories', :action => 'index', :project_id => project.identifier, :sprint_id => sprint.id, :format => 'pdf'} %></li>
+      <% end %>
+      <% if project.module_enabled?('wiki') %>
+        <li><%= link_to l(:label_wiki), {:controller => 'rb_wikis', :action => 'show', :sprint_id => sprint.id} %></li>
+      <% end %>
+      <li><%= link_to l(:label_impediments), {:controller => 'rb_queries', :action => 'impediments', :sprint_id => sprint.id} %></li>
+    </ul>
+  <% end %>
+</div>

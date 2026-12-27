@@ -1,6 +1,3 @@
-require_dependency 'issue_query'
-require 'erb'
-
 module BacklogsIssueQueryPatch
 
     def joins_for_order_statement(order_options)
@@ -15,9 +12,9 @@ module BacklogsIssueQueryPatch
       joins
     end
 
-    def available_filters
+    def initialize_available_filters
       super
-      return @available_filters if !show_backlogs_issue_items?(project)
+      return unless show_backlogs_issue_items?(project)
 
       if RbStory.trackers.length == 0 or RbTask.tracker.blank?
         backlogs_filters = { }
@@ -46,8 +43,6 @@ module BacklogsIssueQueryPatch
       backlogs_filters.each do |field, options|
         add_available_filter(field, options)
       end
-
-      @available_filters
     end
       
     def available_columns

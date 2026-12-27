@@ -1,4 +1,3 @@
-require_dependency 'issue'
 
 module BacklogsNestedSetPatch
   def self.included(base) # :nodoc:
@@ -131,9 +130,9 @@ module BacklogsNestedSetPatch
     end
 
     def case_condition_for_parent
-      "issues.parent_id = CASE " +
-        "WHEN issues.id = :primary_id THEN :new_parent_id " +
-        "ELSE issues.parent_id END"
+      "parent_id = CASE " +
+        "WHEN id = :primary_id THEN :new_parent_id " +
+        "ELSE parent_id END"
     end
   end
 end

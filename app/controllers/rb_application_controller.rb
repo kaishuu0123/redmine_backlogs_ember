@@ -1,16 +1,10 @@
 # Base class of all controllers in Redmine Backlogs
 class RbApplicationController < ApplicationController
-  unloadable if respond_to?(:unloadable)
+  include RbJsonHelper
+
+  helper :rb_json, :rb_common, :rb_form, :projects, :custom_fields
 
   before_action :load_project, :authorize, :check_if_plugin_is_configured
-
-  #provide list of javascript_include_tags which must be rendered before common.js
-  def rb_jquery_plugins
-    @rb_jquery_plugins
-  end
-  def rb_jquery_plugins=(html)
-    @rb_jquery_plugins = html
-  end
 
   private
 
@@ -20,30 +14,48 @@ class RbApplicationController < ApplicationController
     @project = if params[:sprint_id]
                  load_sprint
                  @sprint.project
-               elsif params[:release_id] && !params[:release_id].empty?
+               elsif params[:release_id].present?
                  load_release
                  @release.project
-               elsif params[:release_multiview_id] && !params[:release_multiview_id].empty?
+               elsif params[:release_multiview_id].present?
                  load_release_multiview
                  @release_multiview.project
                elsif params[:project_id]
                  Project.find(params[:project_id])
                else
-                 raise "Cannot determine project (#{params.inspect})"
+                 raise ActiveRecord::RecordNotFound
                end
+  rescue ActiveRecord::RecordNotFound
+    render_404
   end
 
   def check_if_plugin_is_configured
     @settings = Backlogs.settings
-#    make a copy to workaround RuntimeError (can't modify frozen ActionController::Parameters):
-    s1 = @settings.dup
-    if s1[:story_trackers].blank? || s1[:task_tracker].blank?
-      puts("check_if_plugin_is_configured: something is blank, halting. #{s1}")
-      respond_to do |format|
-        format.html { render :template => "backlogs/not_configured",  :handlers => [:erb], :formats => [:html] }
-        format.js { }
-      end
+    return unless @settings[:story_trackers].blank? || @settings[:task_tracker].blank?
+
+    logger.warn("Redmine Backlogs is not configured (story/task trackers)")
+    respond_to do |format|
+      format.html { render :template => "backlogs/not_configured" }
+      format.any { head :not_found }
     end
+  end
+
+  # 対象チケットの所属プロジェクトに対する権限を確認する。
+  # URL/パラメータの project_id とは別のプロジェクトのチケットを操作されるのを防ぐ。
+  def authorize_issue_action(issue, permission)
+    return true if User.current.allowed_to?(permission, issue.project) && (issue.new_record? || issue.visible?)
+
+    render_403
+    false
+  end
+
+  # ワークフローで許可されていないステータス変更を拒否する
+  def status_change_allowed?(issue, status_id)
+    return true if status_id.blank? || status_id.to_i == issue.status_id
+    return true if issue.new_statuses_allowed_to(User.current).any? { |s| s.id == status_id.to_i }
+
+    rb_error(l(:error_rb_status_not_allowed))
+    false
   end
 
   def load_sprint

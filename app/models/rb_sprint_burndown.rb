@@ -47,25 +47,6 @@ class RbSprintBurndown < ActiveRecord::Base
 #    return self.burndown[@direction][key]
 #  end
 
-  def series(remove_empty = true)
-    @series ||= {}
-    key = "#{@direction}_#{remove_empty ? 'filled' : 'all'}"
-    if @series[key].nil?
-      @series[key] = self.get_burndown[@direction].keys.collect{|k| k.to_s}.sort
-      if remove_empty
-        # delete :points_committed if flatline
-        @series[key].delete('points_committed') if self.get_burndown[@direction][:points_committed].uniq.compact.size < 1
-
-        # delete any series that is flat-line 0/nil
-        @series[key].each {|k|
-          @series[key].delete(k) if k != 'points_committed' && self.get_burndown[@direction][k.intern].collect{|d| d.to_f }.uniq == [0.0]
-        }
-      end
-    end
-
-    return @series[key]
-  end
-
   #compatibility
   def days
     return self.get_burndown[:days]
@@ -80,7 +61,7 @@ class RbSprintBurndown < ActiveRecord::Base
 
   def init
     self.stories ||= []
-    self.direction = Backlogs.setting[:points_burn_direction]
+    self.direction = :up
   end
 
   def cached_burndown

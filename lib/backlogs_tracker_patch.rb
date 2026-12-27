@@ -1,4 +1,3 @@
-require_dependency 'user'
 
 module BacklogsTrackerPatch
     def self.included(base) # :nodoc:

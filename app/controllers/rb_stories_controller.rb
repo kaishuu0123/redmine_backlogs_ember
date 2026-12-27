@@ -1,10 +1,12 @@
 require 'prawn'
 
-include RbCommonHelper
-
 class RbStoriesController < RbApplicationController
-  unloadable if respond_to?(:unloadable)
+  include RbCommonHelper
   include BacklogsPrintableCards
+
+  # 画面から変更を受け付ける属性
+  ATTRIBUTES = %w(subject description tracker_id status_id priority_id assigned_to_id
+                  story_points fixed_version_id release_id).freeze
 
   def index
     if ! BacklogsPrintableCards::CardPageLayout.selected
@@ -27,34 +29,72 @@ class RbStoriesController < RbApplicationController
   end
 
   def create
+    attribs = story_attributes
+    target = params[:story_project_id].presence || @project.id
+    story = RbStory.new
+    story.project = Project.find(target)
+    return unless authorize_issue_action(story, :create_stories)
 
-    # lft and rgt fields are handled by acts_as_nested_set
-    attribs = params.select{|k,v| !['prev', 'next', 'id', 'lft', 'rgt'].include?(k) && RbStory.column_names.include?(k) }
-    attribs[:author_id] = User.current.id
-    attribs[:status] = RbStory.class_default_status
-    attribs = attribs.to_enum.to_h
-    story = RbStory.new(attribs)
-    result = RbStory.save_and_position(story, params)
+    story.author = User.current
+    story.tracker_id = attribs.delete('tracker_id')
+    return rb_error(l(:error_rb_invalid_tracker)) unless story_tracker?(story, story.tracker_id)
 
-    respond_to do |format|
-      format.html { render partial: "story", status: (result ? 200 : 400), locals: {story: story} }
+    story.status = story.tracker.default_status
+    attribs.delete('status_id')
+    story.attributes = attribs
+    return unless release_allowed?(story)
+
+    if RbStory.save_and_position(story, position_params)
+      render :json => { :item => rb_issue_json(story) }
+    else
+      rb_validation_errors(story)
     end
   end
 
   def update
     story = RbStory.find(params[:id])
-    result = story.update_and_position(params)
+    return render_404 unless story.is_story?
+    return unless authorize_issue_action(story, :update_stories)
+    return unless story.attributes_editable?(User.current) || deny
 
-    respond_to do |format|
-      format.html { render partial: "story", status: (result ? 200 : 400), locals: {story: story} }
+    attribs = story_attributes
+    return unless status_change_allowed?(story, attribs['status_id'])
+    if attribs.key?('tracker_id') && !story_tracker?(story, attribs['tracker_id'])
+      return rb_error(l(:error_rb_invalid_tracker))
+    end
+    return unless release_allowed?(story, attribs['release_id'])
+
+    if story.update_and_position(attribs.merge(position_params))
+      render :json => { :item => rb_issue_json(story.reload) }
+    else
+      rb_validation_errors(story)
     end
   end
 
-  def tooltip
-    story = RbStory.find(params[:id])
-    respond_to do |format|
-      format.html { render :partial => "tooltip", :object => story }
-    end
+  private
+
+  def deny
+    render_403
+    false
   end
 
+  def story_attributes
+    params.to_unsafe_h.slice(*ATTRIBUTES).to_h
+  end
+
+  def position_params
+    params.to_unsafe_h.slice('prev_id', 'next_id').to_h
+  end
+
+  def story_tracker?(story, tracker_id)
+    RbStory.trackers_include?(tracker_id) && story.project.trackers.map(&:id).include?(tracker_id.to_i)
+  end
+
+  def release_allowed?(story, release_id = story.release_id)
+    return true if release_id.blank? || release_id.to_i == story.release_id_was.to_i && !story.new_record?
+    return true if story.project.shared_releases.any? { |r| r.id == release_id.to_i }
+
+    rb_error(l(:error_rb_invalid_release))
+    false
+  end
 end

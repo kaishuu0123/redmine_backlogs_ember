@@ -1,41 +1,53 @@
-include RbCommonHelper
-
 class RbImpedimentsController < RbApplicationController
-  unloadable if respond_to?(:unloadable)
+  include RbCommonHelper
 
   def create
-    @settings = Backlogs.settings
+    attribs = params.to_unsafe_h.except('project_id', 'tracker_id', 'id', 'parent_issue_id')
+    return unless blocked_issues_allowed?(attribs['blocks'], :create_impediments)
+
     begin
-      @impediment = RbTask.create_with_relationships(params, User.current.id, @project.id, true)
-    rescue => e
-      render :plain => e.message.blank? ? e.to_s : e.message, :status => 400
-      return
+      impediment = nil
+      RbTask.transaction do
+        impediment = RbTask.create_with_relationships(attribs, User.current.id, @project.id, true)
+      end
+    rescue ActiveRecord::RecordInvalid => e
+      return rb_validation_errors(e.record)
     end
-
-    result = @impediment.errors.size
-    status = (result == 0 ? 200 : 400)
-    @include_meta = true
-
-    respond_to do |format|
-      format.html { render :partial => "impediment", :object => @impediment, :status => status }
-    end
+    render_impediment(impediment)
   end
 
   def update
-    @impediment = RbTask.find_by_id(params[:id])
-    @settings = Backlogs.settings
-    begin
-      result = @impediment.update_with_relationships(params)
-    rescue => e
-      render :plain => e.message.blank? ? e.to_s : e.message, :status => 400
-      return
-    end
-    status = (result ? 200 : 400)
-    @include_meta = true
+    impediment = RbTask.find(params[:id])
+    return render_404 unless RbTask.tracker?(impediment.tracker_id)
+    return unless authorize_issue_action(impediment, :update_impediments)
 
-    respond_to do |format|
-      format.html { render :partial => "impediment", :object => @impediment, :status => status }
+    attribs = params.to_unsafe_h.except('project_id', 'tracker_id', 'id', 'parent_issue_id')
+    return unless status_change_allowed?(impediment, attribs['status_id'])
+    return if attribs.key?('blocks') && !blocked_issues_allowed?(attribs['blocks'], :update_impediments)
+
+    if impediment.update_with_relationships(attribs, true)
+      render_impediment(impediment.reload)
+    else
+      rb_validation_errors(impediment)
     end
   end
 
+  private
+
+  def blocked_issues_allowed?(blocks, permission)
+    ids = blocks.to_s.split(/\D+/).reject(&:blank?).map(&:to_i)
+    issues = Issue.visible.where(:id => ids).to_a
+    if ids.empty? || issues.size != ids.uniq.size
+      rb_error(l(:error_rb_blocks_invalid))
+      return false
+    end
+    issues.all? { |i| authorize_issue_action(i, permission) }
+  end
+
+  def render_impediment(impediment)
+    render :json => {
+      :item => rb_issue_json(impediment).merge(
+        :blocks => impediment.relations_from.where(:relation_type => 'blocks').pluck(:issue_to_id).join(','))
+    }
+  end
 end

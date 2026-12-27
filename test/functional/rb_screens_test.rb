@@ -1,0 +1,153 @@
+require_relative '../test_helper'
+
+class RbScreensTest < Redmine::IntegrationTest
+  include RbTestSetup
+
+  def setup
+    setup_backlogs
+    @sprint = create_sprint
+    @story = create_story(:sprint => @sprint)
+    @task = create_task(@story)
+    @release = RbRelease.create!(:project => @project, :name => 'R1', :release_start_date => Date.today,
+                                 :release_end_date => Date.today + 30)
+    @story.reload.update!(:release_id => @release.id)
+    log_user('jsmith', 'jsmith')
+  end
+
+  def assert_page(path)
+    get path
+    assert_response :success, path
+    assert_no_match(/translation[_ ]missing|Backlogs error/i, response.body, path)
+  end
+
+  test 'releases screens' do
+    assert_page "/rb/releases/#{@project.identifier}"
+    assert_page "/rb/release/#{@release.id}"
+    assert_page "/rb/release/#{@release.id}/edit"
+    assert_page "/rb/release/#{@project.identifier}/new"
+    assert_difference 'RbRelease.count' do
+      post "/rb/release/#{@project.identifier}/new", :params => { :release => {
+        :name => 'R2', :release_start_date => Date.today, :release_end_date => Date.today + 5, :status => 'open', :sharing => 'none' } }
+    end
+    post "/rb/release/#{@release.id}/edit", :params => { :release => { :name => 'Renamed' } }
+    assert_equal 'Renamed', @release.reload.name
+    assert_difference 'RbRelease.count', -1 do
+      delete "/rb/release/#{@release.id}"
+    end
+  end
+
+  test 'release multiview screens' do
+    assert_page "/rb/releases_multiview/#{@project.identifier}/new"
+    post "/rb/releases_multiview/#{@project.identifier}/new", :params => { :release_multiview => { :name => 'M', :release_ids => ['', @release.id.to_s] } }
+    view = RbReleaseMultiview.last
+    assert_equal [@release.id], view.release_ids
+    assert_page "/rb/releases_multiview/#{view.id}"
+    assert_page "/rb/releases_multiview/#{view.id}/edit"
+    assert_page "/rb/releases/#{@project.identifier}"
+    delete "/rb/releases_multiview/#{view.id}"
+    assert_nil RbReleaseMultiview.find_by_id(view.id)
+  end
+
+  test 'statistics' do
+    past = create_sprint(:name => 'Past', :start => Date.today - 20, :finish => Date.today - 10)
+    create_story(:sprint => past)
+    @project.rb_project_settings.update!(:show_in_scrum_stats => true)
+    assert_page '/rb/statistics'
+    assert_select '#projects details'
+  end
+
+  test 'project settings' do
+    assert_page "/projects/#{@project.identifier}/settings/backlogs"
+    post "/rb/project/#{@project.identifier}/backlogs", :params => { :settings => { :show_in_scrum_stats => 'enabled' } }
+    assert_redirected_to "/projects/#{@project.identifier}/settings/backlogs"
+    assert @project.rb_project_settings.reload.show_in_scrum_stats
+  end
+
+  test 'plugin settings' do
+    reset!
+    log_user('admin', 'admin')
+    assert_page '/settings/plugin/redmine_backlogs'
+  end
+
+  test 'issue screens with hooks' do
+    [@story, @task].each do |issue|
+      assert_page "/issues/#{issue.id}"
+      assert_select '#backlogs_view_issues_sidebar'
+      assert_page "/issues/#{issue.id}/edit"
+    end
+    assert_page "/projects/#{@project.identifier}/issues/new"
+    assert_page "/projects/#{@project.identifier}/issues/new?copy_from=#{@story.id}"
+    assert_page "/projects/#{@project.identifier}/issues"
+    assert_page "/issues/context_menu?ids[]=#{@story.id}"
+    assert_page "/issues/bulk_edit?ids[]=#{@story.id}&ids[]=#{@task.id}"
+    assert_page "/time_entries/new?issue_id=#{@task.id}"
+  end
+
+  test 'issue api output includes story points' do
+    Setting.rest_api_enabled = '1'
+    get "/issues/#{@story.id}.json", :headers => credentials('jsmith')
+    assert_equal 3.0, json['issue']['story_points']
+    get "/issues/#{@story.id}.xml", :headers => credentials('jsmith')
+    assert_select 'issue story_points', '3.0'
+  end
+
+  test 'issue filters and columns' do
+    assert_page "/projects/#{@project.identifier}/issues?set_filter=1&f[]=release_id&op[release_id]=%3D&v[release_id][]=#{@release.id}&f[]=backlogs_issue_type&op[backlogs_issue_type]=%3D&v[backlogs_issue_type][]=story&c[]=story_points&c[]=release&c[]=position&group_by=release&sort=position"
+    assert_select "tr#issue-#{@story.id}"
+  end
+
+  test 'queries redirect to the issue list' do
+    ["/rb/issues/backlog/product/#{@project.identifier}", "/rb/issues/backlog/sprint/#{@sprint.id}",
+     "/rb/issues/impediments/sprint/#{@sprint.id}"].each do |path|
+      get path
+      assert_response :redirect, path
+      follow_redirect!
+      assert_response :success, path
+    end
+  end
+
+  test 'sprint wiki and version page' do
+    @project.enable_module!(:wiki)
+    assert_page "/versions/#{@sprint.id}"
+    assert_select 'a.rb-edit-sprint-wiki'
+    get "/rb/wikis/#{@sprint.id}"
+    assert_response :redirect
+    get "/rb/wikis/#{@sprint.id}/edit"
+    assert_response :redirect
+  end
+
+  test 'my page block and account preference' do
+    @user.pref[:my_page_layout] = { 'left' => ['backlogs_sprints'] }
+    @user.pref.save!
+    assert_page '/my/page'
+    assert_select 'a[href=?]', "/rb/taskboards/#{@sprint.id}"
+    put '/my/account', :params => { :user => { :firstname => 'John' }, :backlogs => { :task_color => '#ff0000' } }
+    assert_equal '#FF0000', User.find(2).backlogs_preference[:task_color]
+    assert_page '/my/account'
+  end
+
+  test 'calendar' do
+    Setting.rest_api_enabled = '1'
+    get "/rb/calendar/#{@user.api_key}/#{@project.identifier}.ics"
+    assert_response :success
+    assert_includes response.body, 'BEGIN:VCALENDAR'
+  end
+
+  test 'card pdfs' do
+    name = BacklogsPrintableCards::CardPageLayout.available.first
+    assert name, 'no label stock available'
+    Backlogs.setting[:card_spec] = name
+    ["/rb/stories/#{@project.identifier}.pdf", "/rb/stories/#{@project.identifier}/#{@sprint.id}.pdf"].each do |path|
+      get path
+      assert_response :success, path
+      assert response.body.start_with?('%PDF'), path
+    end
+  end
+
+  test 'assets are served' do
+    %w(javascripts/redmine_backlogs.js stylesheets/redmine_backlogs.css).each do |file|
+      asset = Rails.application.assets.load_path.find("plugin_assets/redmine_backlogs/#{File.basename(file)}")
+      assert asset, file
+    end
+  end
+end

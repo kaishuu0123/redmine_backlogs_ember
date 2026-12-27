@@ -1,4 +1,3 @@
-require_dependency 'custom_field'
 
 module BacklogsCustomFieldPatch
   def customized_class

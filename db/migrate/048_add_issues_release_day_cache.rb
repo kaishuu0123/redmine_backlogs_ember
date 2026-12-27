@@ -1,4 +1,4 @@
-require "./plugins/redmine_backlogs/db/migrate/047_add_issues_rbcache.rb"
+require_relative '047_add_issues_rbcache'
 
 class AddIssuesReleaseDayCache < ActiveRecord::Migration[5.2]
   def self.up

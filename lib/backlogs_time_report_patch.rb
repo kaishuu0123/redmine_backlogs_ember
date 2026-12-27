@@ -1,4 +1,3 @@
-require_dependency 'redmine/helpers/time_report'
 
 module BacklogsTimeReportPatch
     def load_available_criteria

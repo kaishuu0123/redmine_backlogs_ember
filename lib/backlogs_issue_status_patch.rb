@@ -1,4 +1,3 @@
-require_dependency 'user'
 
 module BacklogsIssueStatusPatch
     def self.included(base) # :nodoc:

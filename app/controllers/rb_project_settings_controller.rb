@@ -1,8 +1,5 @@
-include RbCommonHelper
-include ProjectsHelper
-
 class RbProjectSettingsController < RbApplicationController
-  unloadable if respond_to?(:unloadable)
+  include RbCommonHelper
 
   def project_settings
     enabled = false

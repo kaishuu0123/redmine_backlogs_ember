@@ -1,4 +1,3 @@
-require_dependency 'projects_helper'
 
 module BacklogsProjectsHelperPatch
     def project_settings_tabs
@@ -14,7 +13,4 @@ module BacklogsProjectsHelperPatch
 
 end
 
-module ProjectsHelper
-  unloadable if respond_to?(:unloadable)
-  prepend BacklogsProjectsHelperPatch
-end
+ProjectsHelper.prepend(BacklogsProjectsHelperPatch) unless ProjectsHelper.include?(BacklogsProjectsHelperPatch)

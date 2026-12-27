@@ -4,8 +4,7 @@ class AddStoryPositions < ActiveRecord::Migration[5.2]
     # from same-table subselect
 
     unless RbStory.trackers.size == 0
-      max = 0
-      execute("select max(position) from issues").each{|row| max = row[0]}
+      max = select_value("select max(position) from issues").to_i
 
       execute "update issues
                set position = #{max} + id

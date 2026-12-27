@@ -1,5 +1,4 @@
 class RbAllProjectsController < ApplicationController
-  unloadable if respond_to?(:unloadable)
 
   before_action :authorize_global
 

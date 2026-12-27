@@ -36,8 +36,7 @@
           done = 0
           sprint.stories.each do |story|
             story.tasks.each do |task|
-              next if statuses[task.status_id].nil? # Avoid bug?
-              if statuses[task.status_id].is_closed?
+              if task.status.is_closed?
                 done+=1
               elsif task.status_id == task.tracker.default_status_id
                 todo+=1
@@ -55,7 +54,7 @@
           total = done+todo+progress
      %>
       <tr class="<%= cnt%2==0?'even':'odd' %>">
-       <td><a href='../rb/taskboards/<%= sprint.id %>'><%= h sprint %></a></td>
+       <td><%= link_to sprint.name, {:controller => '/rb_taskboards', :action => 'show', :sprint_id => sprint.id} %></td>
        <td><!-- /
 
        <%

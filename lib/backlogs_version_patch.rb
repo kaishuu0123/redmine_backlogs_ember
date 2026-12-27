@@ -1,4 +1,3 @@
-require_dependency 'version'
 
 module BacklogsVersionPatch
     def self.included(base) # :nodoc:
@@ -6,7 +5,6 @@ module BacklogsVersionPatch
       base.send(:include, InstanceMethods)
 
       base.class_eval do
-        unloadable if respond_to?(:unloadable)
 
         has_one :sprint_burndown, :class_name => 'RbSprintBurndown', :dependent => :destroy
 

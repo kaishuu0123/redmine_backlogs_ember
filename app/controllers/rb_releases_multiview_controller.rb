@@ -1,9 +1,6 @@
-include RbCommonHelper
-include RbFormHelper
-include ProjectsHelper
-
 class RbReleasesMultiviewController < RbApplicationController
-  unloadable if respond_to?(:unloadable)
+  include RbCommonHelper
+  include RbFormHelper
 
   def index
   end

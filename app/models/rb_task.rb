@@ -1,7 +1,6 @@
 require 'date'
 
 class RbTask < Issue
-  unloadable if respond_to?(:unloadable)
 
   def self.tracker
     task_tracker = Backlogs.setting[:task_tracker]
@@ -48,12 +47,12 @@ class RbTask < Issue
     end
   end
 
-  def self.rb_safe_attributes(params)
+  def self.rb_safe_attributes(params, project_id = params[:project_id])
     if Issue.const_defined? "SAFE_ATTRIBUTES"
       safe_attributes_names = RbTask::SAFE_ATTRIBUTES
     else
       safe_attributes_names = Issue.new(
-        :project_id=>params[:project_id] # required to verify "safeness"
+        :project_id=>project_id # required to verify "safeness"
       ).safe_attribute_names
     end
     attribs = params.select {|k,v| safe_attributes_names.include?(k) }
@@ -64,7 +63,7 @@ class RbTask < Issue
   end
 
   def self.create_with_relationships(params, user_id, project_id, is_impediment = false)
-    attribs = rb_safe_attributes(params)
+    attribs = rb_safe_attributes(params, project_id)
 
     attribs['author_id'] = user_id
     attribs['tracker_id'] = RbTask.tracker
@@ -92,8 +91,8 @@ class RbTask < Issue
 
     raise "Block list must be comma-separated list of task IDs" if is_impediment && !task.validate_blocks_list(blocks) # could we do that before save and integrate cross-project checks?
 
-    task.move_before params[:next] unless is_impediment # impediments are not hosted under a single parent, so you can't tree-order them
-    task.update_blocked_list blocks.split(/\D+/) if is_impediment
+    task.move_before params['next'] unless is_impediment # impediments are not hosted under a single parent, so you can't tree-order them
+    task.update_blocked_list blocks.to_s.split(/\D+/) if is_impediment
     task.time_entry_add(params)
 
     return task
@@ -120,13 +119,13 @@ class RbTask < Issue
   def update_with_relationships(params, is_impediment = false)
     time_entry_add(params)
 
-    attribs = RbTask.rb_safe_attributes(params)
+    attribs = RbTask.rb_safe_attributes(params, self.project_id)
 
     # Auto assign task to current user when
     # 1. the task is not assigned to anyone yet
     # 2. task status changed (i.e. Updating task name or remaining hours won't assign task to user)
     # Can be enabled/disabled in setting page
-    if Backlogs.setting[:auto_assign_task] && self.assigned_to_id.blank? && (self.status_id != params[:status_id].to_i)
+    if Backlogs.setting[:auto_assign_task] && self.assigned_to_id.blank? && params[:status_id].present? && (self.status_id != params[:status_id].to_i)
       attribs[:assigned_to_id] = User.current.id
     end
 
@@ -137,7 +136,7 @@ class RbTask < Issue
                           end
 
     if valid_relationships && result = self.journalized_update_attributes(attribs)
-      move_before params[:next] unless is_impediment # impediments are not hosted under a single parent, so you can't tree-order them
+      move_before params[:next] if !is_impediment && params.has_key?(:next) # impediments are not hosted under a single parent, so you can't tree-order them
       update_blocked_list params[:blocks].split(/\D+/) if params[:blocks]
 
       if params.has_key?(:remaining_hours)
@@ -158,6 +157,7 @@ class RbTask < Issue
   end
 
   def update_blocked_list(for_blocking)
+    for_blocking = for_blocking.reject(&:blank?).map(&:to_i)
     # Existing relationships not in for_blocking should be removed from the 'blocks' list
     relations_from.where(relation_type: 'blocks').find_each{ |ir|
       ir.destroy unless for_blocking.include?( ir[:issue_to_id] )
@@ -212,7 +212,7 @@ class RbTask < Issue
   def time_entry_add(params)
     # Will also save time entry if only comment is filled, hours will default to 0. We don't want the user
     # to loose a precious comment if hours is accidently left blank.
-    if !params[:time_entry_hours].blank? || !params[:time_entry_comments].blank?
+    if (!params[:time_entry_hours].blank? || !params[:time_entry_comments].blank?) && User.current.allowed_to?(:log_time, self.project)
       @time_entry = TimeEntry.new(:issue => self, :project => self.project)
       # Make sure user has permission to edit time entries to allow
       # logging time for other users. Use current user in case none is selected
@@ -227,7 +227,8 @@ class RbTask < Issue
       else
         @time_entry.spent_on = Date.today
       end
-      @time_entry.hours = params[:time_entry_hours].gsub(',', '.').to_f
+      @time_entry.hours = params[:time_entry_hours].to_s.gsub(',', '.').to_f
+      @time_entry.author = User.current
       # Choose default activity
       # If default is not defined first activity will be chosen
       if default_activity = TimeEntryActivity.default

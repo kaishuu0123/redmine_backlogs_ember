@@ -1,0 +1,57 @@
+/* すべて .rbx- などの plugin 固有のセレクタに限定し、Redmine 本体の画面に影響させない */
+.rbx *, .rbx { box-sizing: border-box; }
+.rbx ul { list-style: none; margin: 0; padding: 0; }
+.rbx-toolbar, .rbx-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.rbx-toolbar .rbx-links { margin: 0; }
+.rbx-velocity { margin-left: auto; }
+.rbx-error { background: #fdd; border: 1px solid #c33; padding: 6px 10px; }
+.rbx-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; align-items: start; }
+.rbx-backlog { border: 1px solid #ccc; border-radius: 4px; padding: 8px; margin-bottom: 12px; background: #fafafa; }
+.rbx-backlog header { display: flex; gap: 8px; align-items: baseline; }
+.rbx-backlog header h3 { margin: 0 0 4px; flex: 1; }
+.rbx button.rbx-title { background: none; border: 0; padding: 0; font: inherit; font-weight: bold; cursor: pointer; }
+.rbx-dates { color: #666; font-size: 0.9em; }
+.rbx-points { font-weight: bold; }
+.rbx-stories { min-height: 32px; }
+.rbx-story, .rbx-task { display: flex; gap: 6px; align-items: center; padding: 5px 8px; margin: 0 0 3px; background: #fff; border: 1px solid #ccc; border-left: 4px solid #8aa; border-radius: 3px; text-align: left; }
+.rbx-task { flex-wrap: wrap; background: #fffbe0; font-size: 0.95em; }
+.rbx-subject { flex: 1; min-width: 8em; overflow-wrap: anywhere; }
+.rbx-meta { display: inline-flex; gap: 8px; align-items: center; color: #555; }
+.rbx-meta b { min-width: 2em; text-align: right; color: #000; }
+.rbx-draggable { cursor: grab; touch-action: none; }
+.rbx-dragging { opacity: 0.35; }
+.rbx-overlay { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); cursor: grabbing; }
+.rbx-closed .rbx-subject, .rbx-closed.rbx-story-cell > a { text-decoration: line-through; }
+.rbx-over { outline: 2px dashed #369; outline-offset: -2px; }
+.rbx-disabled { opacity: 0.4; }
+.rbx-scroll { overflow: auto; max-height: 80vh; }
+.rbx-board { border-collapse: collapse; width: 100%; }
+.rbx-board th, .rbx-board td { border: 1px solid #ccc; vertical-align: top; padding: 4px; }
+.rbx-board thead th { position: sticky; top: 0; background: #eee; z-index: 1; }
+.rbx-board td { min-width: 180px; height: 1px; }
+.rbx-story-cell { width: 220px; text-align: left; font-weight: normal; background: #f4f7fa; }
+.rbx-story-cell .rbx-meta { display: flex; margin: 4px 0; }
+.rbx-cell { min-height: 48px; height: 100%; }
+.rbx-impediments ul { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.rbx-impediments button.rbx-task { border-left-color: #c33; cursor: pointer; }
+.rbx-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: flex; align-items: flex-start; justify-content: center; z-index: 1000; overflow: auto; padding: 5vh 12px; }
+.rbx-dialog { background: #fff; border-radius: 6px; padding: 16px 20px; width: min(560px, 100%); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+.rbx-field { display: block; margin-bottom: 8px; }
+.rbx-field > span { display: block; font-weight: bold; margin-bottom: 2px; }
+.rbx-field input, .rbx-field textarea, .rbx-field select { width: 100%; }
+.rbx-actions { display: flex; gap: 8px; }
+
+/* サーバー側で描画する画面 */
+.score { text-align: center; min-width: 2em; font-size: large; display: inline-block; }
+.score_0 { background-color: #ff0000; }
+.score_1 { background-color: #ff5300; }
+.score_2 { background-color: #ff8100; }
+.score_3 { background-color: #ffa100; }
+.score_4 { background-color: #ffbb00; }
+.score_5 { background-color: #ffd300; }
+.score_6 { background-color: #ffec00; }
+.score_7 { background-color: #e9fb00; }
+.score_8 { background-color: #b1f100; }
+.score_9 { background-color: #74e600; }
+.score_10 { background-color: #00cc00; }
+.sprint { margin-bottom: 2em; }

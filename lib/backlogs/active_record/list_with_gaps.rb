@@ -9,7 +9,6 @@ module Backlogs
       module ClassMethods
         def acts_as_list_with_gaps(options={})
           options[:spacing] ||= 50
-          options[:default] ||= :top
 
           class_eval <<-EOV
             include Backlogs::ActiveRecord::ListWithGaps::InstanceMethods
@@ -24,22 +23,27 @@ module Backlogs
               self.order('#{self.table_name}.position').limit(1).offset(r - 1).first
             end
 
-            before_create  :move_to_#{options[:default]}
+            before_create  :move_to_default_position
           EOV
         end
       end
 
       module InstanceMethods
+        def move_to_default_position
+          Backlogs.setting[:new_story_position] == 'top' ? move_to_top : move_to_bottom
+        end
+
         def move_to_top()
           top = self.class.minimum(:position)
-          return if self.position == top && !top.blank?
+          # position の既定値は 0 なので、新規レコードは値が同じでも採番し直す
+          return if !new_record? && self.position == top && !top.blank?
           self.position = top.blank? ? 0 : (top - self.class.list_spacing)
           list_commit
         end
 
         def move_to_bottom()
           bottom = self.class.maximum(:position)
-          return if self.position == bottom && !bottom.blank?
+          return if !new_record? && self.position == bottom && !bottom.blank?
           self.position = bottom.blank? ? 0 : (bottom + self.class.list_spacing)
           list_commit
         end

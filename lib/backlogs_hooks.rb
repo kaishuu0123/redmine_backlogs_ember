@@ -1,8 +1,8 @@
-include RbCommonHelper
-include ContextMenusHelper
-
 module BacklogsHooks
     class LayoutHook < Redmine::Hook::ViewListener
+      include RbCommonHelper
+      include ContextMenusHelper
+
       # this ought to be view_issues_sidebar_queries_bottom, but
       # the entire queries toolbar is disabled if you don't have
       # custom queries
@@ -29,53 +29,32 @@ module BacklogsHooks
 
       def view_issues_sidebar_planning_bottom(context={ })
         begin
-          return '' if User.current.anonymous?
-
           project = context[:project]
+          return '' if User.current.anonymous? || !project || !Backlogs.configured?(project)
+          return '' unless User.current.allowed_to?(:view_master_backlog, project) ||
+                           User.current.allowed_to?(:view_taskboards, project)
 
-          return '' unless project && !project.blank?
-          return '' unless Backlogs.configured?(project)
-
-          sprint_id = nil
-
-          params = context[:controller].params
-          case "#{params['controller']}##{params['action']}"
-            when 'issues#show'
-              if params['id'] && (issue = Issue.find(params['id'])) && (issue.is_task? || issue.is_story?) && issue.fixed_version
-                sprint_id = issue.fixed_version_id
-              end
-
-            when 'issues#index'
-              q = context[:request].session[:issue_query]
-              sprint = (q && q[:filters]) ? q[:filters]['fixed_version_id'] : nil
-              if sprint && sprint[:operator] == '=' && sprint[:values].size == 1
-                sprint_id = sprint[:values][0]
-              end
-          end
-
-          url_options = {
-            :only_path  => true,
-            :controller => :rb_hooks_render,
-            :action     => :view_issues_sidebar,
-            :project_id => project.identifier
-          }
-          url_options[:sprint_id] = sprint_id if sprint_id
-          url = url_for_prefix_in_hooks
-          url += url_for(url_options)
-
-          # Why can't I access protect_against_forgery?
-          return %{
-            <div id="backlogs_view_issues_sidebar"></div>
-            <script type="text/javascript">
-              var $j = RB.$ || $;
-              $j(function($) {
-                $('#backlogs_view_issues_sidebar').load('#{url}');
-              });
-            </script>
-          }
+          context[:controller].send(:render_to_string, {
+            :partial => 'backlogs/view_issues_sidebar',
+            :locals => { :project => project, :sprint => sidebar_sprint(context) } })
         rescue => e
           exception(context, e)
           return ''
+        end
+      end
+
+      def sidebar_sprint(context)
+        params = context[:controller].params
+        case "#{params['controller']}##{params['action']}"
+        when 'issues#show'
+          issue = Issue.visible.find_by(:id => params['id'])
+          issue.fixed_version.becomes(RbSprint) if issue && (issue.is_task? || issue.is_story?) && issue.fixed_version
+        when 'issues#index'
+          q = context[:request].session[:issue_query]
+          filter = q && q[:filters] && q[:filters]['fixed_version_id']
+          if filter && filter[:operator] == '=' && filter[:values].size == 1
+            RbSprint.visible.find_by(:id => filter[:values][0])
+          end
         end
       end
 
@@ -100,7 +79,7 @@ module BacklogsHooks
 
             unless issue.release_id.nil?
               release = RbRelease.find(issue.release_id)
-              snippet += "<tr><th>#{l(:field_release)}</th><td>#{link_to(release.name, url_for_prefix_in_hooks + url_for({:controller => 'rb_releases', :action => 'show', :release_id => release}))}</td>"
+              snippet += "<tr><th>#{l(:field_release)}</th><td>#{link_to(release.name, url_for({:controller => 'rb_releases', :action => 'show', :release_id => release}))}</td>"
               relation_translate = l("label_release_relationship_#{RbStory.find(issue.id).release_relationship}")
               snippet += "<th>#{l(:field_release_relationship)}</th><td>#{relation_translate}</td></tr>"
             end
@@ -150,21 +129,6 @@ module BacklogsHooks
 
               snippet += '</p></div>'
             end
-
-            if issue.descendants.length != 0 && !issue.new_record?
-              snippet += <<-generatedscript
-
-                <script type="text/javascript">
-                  var $j = RB.$ || $;
-                  $j(function($) {
-                    $('#issue_estimated_hours').attr('disabled', 'disabled');
-                    $('#issue_done_ratio').attr('disabled', 'disabled');
-                    $('#issue_start_date').parent().hide();
-                    $('#issue_due_date').parent().hide();
-                  });
-                </script>
-              generatedscript
-            end
           end
 
           params = context[:controller].params
@@ -194,7 +158,7 @@ module BacklogsHooks
       def view_issues_new_top(context = {})
         project = context[:project]
         return '' unless project&.module_enabled?('backlogs')
-        return '<script type="text/javascript">$(function(){try{$("#copy_subtasks")[0].checked=false;$($("#copy_subtasks")[0].parentNode).hide();}catch(e){}});</script>'
+        return '<script>document.addEventListener("DOMContentLoaded",function(){var c=document.getElementById("copy_subtasks");if(c){c.checked=false;c.parentNode.style.display="none";}});</script>'.html_safe
       end
 
       def view_issues_bulk_edit_details_bottom(context={ })
@@ -236,7 +200,7 @@ module BacklogsHooks
           releases.each do |s|
               snippet += '<li>' +
                 context_menu_link(s.name,
-                                  url_for_prefix_in_hooks + bulk_update_issues_path(:ids => issues, :issue => {:release_id => s}, :back_url => context[:back]),
+                                  bulk_update_issues_path(:ids => issues, :issue => {:release_id => s}, :back_url => context[:back]),
                                   :method => :post,
                                   :selected => (issue && s == issue.release),
                                   :disabled => !context[:can][:update])+
@@ -244,7 +208,7 @@ module BacklogsHooks
           end
           snippet += '<li>' +
                 context_menu_link(l(:label_none),
-                                  url_for_prefix_in_hooks + bulk_update_issues_path(:ids => issues, :issue => {:release_id => 'none'}, :back_url => context[:back]),
+                                  bulk_update_issues_path(:ids => issues, :issue => {:release_id => 'none'}, :back_url => context[:back]),
                                   :method => :post,
                                   :selected => (issue && issue.release.nil?),
                                   :disabled => !context[:can][:update])+
@@ -265,29 +229,11 @@ module BacklogsHooks
 
           return '' unless Backlogs.configured?(project)
 
-          snippet = ''
+          return '' unless User.current.allowed_to?(:edit_wiki_pages, project)
 
-          if User.current.allowed_to?(:edit_wiki_pages, project)
-            snippet += '<span id="edit_wiki_page_action">'
-            snippet += link_to l(:button_edit_wiki),
-                      url_for_prefix_in_hooks + url_for({:controller => 'rb_wikis', :action => 'edit', :sprint_id => version.id }),
-                      :class => 'icon icon-edit'
-            snippet += '</span>'
-
-            # this wouldn't be necesary if the schedules plugin
-            # didn't disable the contextual hook
-            snippet += <<-generatedscript
-
-              <script type="text/javascript">
-                var $j = RB.$ || $;
-                $j(function($) {
-                  $('#edit_wiki_page_action').detach().appendTo("div.contextual");
-                  //hide the redmine 'edit associated wiki page' if it exists, so we only have our button consistently.
-                  if ('#{version.wiki_page_title}' !== '') $(".contextual a.icon-edit:contains('#{version.wiki_page_title}')").hide()
-                });
-              </script>
-            generatedscript
-          end
+          link_to(sprite_icon('edit', l(:button_edit_wiki)),
+                  url_for(:controller => 'rb_wikis', :action => 'edit', :sprint_id => version.id, :only_path => true),
+                  :class => 'icon icon-edit rb-edit-sprint-wiki')
         rescue => e
           exception(context, e)
           return ''
@@ -347,7 +293,7 @@ module BacklogsHooks
               tasks.each {|t|
                 nt = Issue.new
                 nt.copy_from(t)
-                nt.parent_id = issue.id
+                nt.parent_issue_id = issue.id
                 nt.position = nil # will assign a new position
                 nt.save!
               }
@@ -373,15 +319,13 @@ module BacklogsHooks
         return '' if Setting.login_required? && !User.current.logged?
 
         if User.current.admin? && !context[:request].session[:backlogs_configured]
-          context[:request].session[:backlogs] = Backlogs.configured?
-          unless context[:request].session[:backlogs]
+          context[:request].session[:backlogs_configured] = Backlogs.configured?
+          unless context[:request].session[:backlogs_configured]
             context[:controller].send(:flash)[:error] = l(:label_backlogs_unconfigured, {:administration => l(:label_administration), :plugins => l(:label_plugins), :configure => l(:button_configure)})
           end
         end
 
-        return context[:controller].send(:render_to_string, {
-          :locals => context,
-          :partial=> 'hooks/rb_include_scripts'})
+        stylesheet_link_tag('redmine_backlogs', :plugin => 'redmine_backlogs')
       end
 
       def view_timelog_edit_form_bottom(context={ })

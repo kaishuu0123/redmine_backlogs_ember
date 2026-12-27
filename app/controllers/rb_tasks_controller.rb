@@ -1,45 +1,47 @@
-include RbCommonHelper
-
 class RbTasksController < RbApplicationController
-  unloadable if respond_to?(:unloadable)
+  include RbCommonHelper
 
   def create
-    params.permit!
-    @settings = Backlogs.settings
-    @task = nil
+    attribs = params.to_unsafe_h.except('project_id', 'tracker_id', 'id')
+    parent = Issue.visible.find_by(:id => attribs['parent_issue_id'])
+    return rb_error(l(:error_rb_parent_required)) unless parent
+    return unless authorize_issue_action(parent, :create_tasks)
+    return render_403 unless User.current.allowed_to?(:manage_subtasks, parent.project)
+
     begin
-      @task  = RbTask.create_with_relationships(params, User.current.id, @project.id)
-    rescue => e
-      render :plain => e.message.blank? ? e.to_s : e.message, :status => 400
-      return
+      task = RbTask.create_with_relationships(attribs, User.current.id, parent.project_id)
+    rescue ActiveRecord::RecordInvalid => e
+      return rb_validation_errors(e.record)
     end
 
-    result = @task.errors.size
-    status = (result == 0 ? 200 : 400)
-    @include_meta = true
-
-    respond_to do |format|
-      format.html { render :partial => "task", :object => @task, :status => status }
-    end
+    parent.becomes(RbStory).story_follow_task_state if parent.is_story?
+    render :json => { :item => rb_issue_json(task.reload) }
   end
 
   def update
-    params.permit!
-    @task = RbTask.find_by_id(params[:id])
-    if @task.nil?
-      render :plain => l(:error_task_not_exist), :status => 400
-      return
+    task = RbTask.find_by(:id => params[:id])
+    return rb_error(l(:error_task_not_exist), :not_found) unless task && task.visible? && RbTask.tracker?(task.tracker_id)
+
+    attribs = params.to_unsafe_h.except('project_id', 'tracker_id', 'id')
+    unless User.current.allowed_to?(:update_tasks, task.project)
+      return render_403 unless User.current.allowed_to?(:update_remaining_hours, task.project)
+
+      # 残り時間の更新権限だけを持つユーザーは、他の項目を変更できない
+      attribs = attribs.slice('remaining_hours')
     end
-    @settings = Backlogs.settings
-    result = @task.update_with_relationships(params)
-    status = (result ? 200 : 400)
-    @include_meta = true
+    return unless status_change_allowed?(task, attribs['status_id'])
+    parent_id = attribs['parent_issue_id'].presence
+    if parent_id && parent_id.to_i != task.parent_id
+      return rb_error(l(:error_rb_parent_required)) unless Issue.visible.exists?(:id => parent_id)
+      return render_403 unless User.current.allowed_to?(:manage_subtasks, task.project)
+    end
 
-    @task.story.story_follow_task_state if @task.story
-
-    respond_to do |format|
-      format.html { render :partial => "task", :object => @task, :status => status }
+    if task.update_with_relationships(attribs)
+      story = task.reload.story
+      story.story_follow_task_state if story
+      render :json => { :item => rb_issue_json(task.reload) }
+    else
+      rb_validation_errors(task)
     end
   end
-
 end

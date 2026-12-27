@@ -1,52 +1,12 @@
-<%- content_for :header_tags do %>
-  <style>
-    table { border-collapse: collapse; }
-    td, th { padding-left: 1em; padding-right: 1em; text-align: left; vertical-align: top; border: 1px solid black; }
-    th { font-weight: bold; }
-    td.unfit { text-decoration: line-through; }
-    td.selected { font-weight: bold; }
-    td.ok { background-color:#00FF00 }
-    td.error { background-color:#FF0000 }
-  </style>
-<%- end %>
-
-<script type="text/javascript">
-  function enable_apply()
-  {
-    tasktracker = RB.$("#settings_task_tracker").val();
-    submit = RB.$('input[type=submit]')
-
-    disable = false;
-    log = tasktracker + '::'
-    RB.$("#settings_story_trackers :selected").each(function(i, selected){
-      disable = disable || (RB.$(selected).attr('value') == tasktracker);
-    });
-    if (disable) {
-      submit.attr('disabled', 'disabled');
-    } else {
-      submit.removeAttr('disabled');
-    }
-  }
-
-  function update_storystate(state) {
-    RB.$('#settings_story_close_status_id').parent().hide();
-    RB.$("#settings_story_follow_task_status_explanation").hide();
-    if (state=='close') RB.$('#settings_story_close_status_id').parent().show();
-    if (state=='loose') RB.$("#settings_story_follow_task_status_explanation").show();
-  }
-
-  RB.$(document).ready(function() {
-    RB.$("#settings_task_tracker").change(function() { enable_apply(); });
-    RB.$("#settings_story_trackers").change(function() { enable_apply(); });
-
-    RB.$("#settings_story_follow_task_status_loose").change(function(){update_storystate('loose');});
-    RB.$("#settings_story_follow_task_status_close").change(function(){update_storystate('close');});
-    RB.$("#settings_story_follow_task_status_nil").change(function(){update_storystate();});
-    enable_apply();
-    update_storystate();
-  });
-</script>
-
+<style>
+  .rb-settings table { border-collapse: collapse; }
+  .rb-settings td, .rb-settings th { padding: 0 1em; text-align: left; vertical-align: top; border: 1px solid #ccc; }
+  .rb-settings td.unfit { text-decoration: line-through; }
+  .rb-settings td.selected { font-weight: bold; }
+  .rb-settings td.ok { background-color: #cfc; }
+  .rb-settings td.error { background-color: #fcc; }
+</style>
+<div class="rb-settings">
 <h2>Backlogs version <%= Backlogs.version %></h2>
 <div>Redmine version <%= Backlogs.platform_support %></div>
 <% if !Backlogs.configured? %>
@@ -119,12 +79,6 @@
 </p>
 
 <p>
-  <%= content_tag(:label, l(:backlogs_show_redmine_std_header)) %>
-  <%= check_box_tag("settings[show_redmine_std_header]", 'enabled',
-      Backlogs.setting[:show_redmine_std_header]) %><span><%= l(:backlogs_not_all_themes_are_supported) %></span>
-</p>
-
-<p>
   <%= content_tag(:label, l(:backlogs_scrum_stats_menu_position)) %>
   <%= radio_button_tag("settings[scrum_stats_menu_position]", 'top', Backlogs.setting[:scrum_stats_menu_position].nil? || Backlogs.setting[:scrum_stats_menu_position] == 'top') %><%= l(:backlogs_scrum_stats_menu_top) %>
   <%= radio_button_tag("settings[scrum_stats_menu_position]", 'application', Backlogs.setting[:scrum_stats_menu_position] == 'application') %><%= l(:backlogs_scrum_stats_menu_application) %>
@@ -189,37 +143,12 @@
 </fieldset>
 
 <fieldset>
-  <legend><%= l(:backlogs_burndown_settings) %></legend>
-
-<p>
-  <%= content_tag(:label, l(:backlogs_points_burn_direction)) %>
-  <%= select_tag("settings[points_burn_direction]",
-            options_for_select([
-                    [l(:label_points_burn_up), 'up'],
-                    [l(:label_points_burn_down), 'down']
-                ], Backlogs.setting[:points_burn_direction])) %>
-</p>
-
-<p>
-  <%= content_tag(:label, l(:backlogs_burndown_print_width)) %>
-  <%= text_field_tag("settings[burndown_print_width]", Backlogs.setting[:burndown_print_width]) %>
-</p>
-
-<p>
-  <%= content_tag(:label, l(:backlogs_burndown_print_height)) %>
-  <%= text_field_tag("settings[burndown_print_height]", Backlogs.setting[:burndown_print_height]) %>
-</p>
+  <legend><%= l(:label_velocity) %></legend>
 
 <p>
   <%= content_tag(:label, l(:backlogs_include_sat_and_sun)) %>
   <%= check_box_tag("settings[include_sat_and_sun]", 'enabled',
       Backlogs.setting[:include_sat_and_sun]) %>
-</p>
-
-<p>
-  <%= content_tag(:label, l(:rb_show_burndown_in_sidebar)) %>
-	<%= check_box_tag("settings[show_burndown_in_sidebar]",'enabled',
-            Backlogs.setting[:show_burndown_in_sidebar]) %>
 </p>
 
 <p>
@@ -231,12 +160,6 @@
     :user_timezone => User.current.time_zone,
     :server_timezone => ActiveSupport::TimeZone["Etc/GMT-#{Time.now.utc_offset/3600}"],
     :burndown_timezone => RbIssueHistory.burndown_timezone }).gsub("\n","<br/>").html_safe %></span>
-</p>
-
-<p>
-  <%= content_tag(:label, l(:rb_release_burnup_enabled)) %>
-  <%= check_box_tag("settings[release_burnup_enabled]",'enabled',
-            Backlogs.setting[:release_burnup_enabled]) %>
 </p>
 
 </fieldset>
@@ -315,3 +238,32 @@
     %><span style="margin-left: 12px;"><%= l(:backlogs_sharing_new_sprint_explanation) %></span>
   </p>
 </fieldset>
+</div>
+
+<script>
+(function () {
+  function byId(id) { return document.getElementById(id); }
+  function enableApply() {
+    var task = byId('settings_task_tracker').value;
+    var conflict = Array.prototype.some.call(byId('settings_story_trackers').selectedOptions, function (o) { return o.value === task; });
+    var submit = byId('settings_task_tracker').form.querySelector('input[type=submit]');
+    if (submit) submit.disabled = conflict;
+  }
+  function updateStoryState() {
+    var checked = document.querySelector('input[name="settings[story_follow_task_status]"]:checked');
+    var state = checked ? checked.value : 'nil';
+    byId('settings_story_close_status_id').parentNode.style.display = state === 'close' ? '' : 'none';
+    byId('settings_story_follow_task_status_explanation').style.display = state === 'loose' ? 'block' : 'none';
+  }
+  function init() {
+    byId('settings_task_tracker').addEventListener('change', enableApply);
+    byId('settings_story_trackers').addEventListener('change', enableApply);
+    document.querySelectorAll('input[name="settings[story_follow_task_status]"]').forEach(function (r) {
+      r.addEventListener('change', updateStoryState);
+    });
+    enableApply();
+    updateStoryState();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>

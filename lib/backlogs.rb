@@ -1,33 +1,6 @@
-require 'rubygems'
-require 'yaml'
-require 'singleton'
-
-unless defined?('ReliableTimout') || defined?(:ReliableTimout)
-  if Backlogs.gems.include?('system_timer')
-    require 'system_timer'
-    ReliableTimout = SystemTimer
-  else
-    require 'timeout'
-    ReliableTimout = Timeout
-  end
-end
-
 module Backlogs
   def version
-    root = File.expand_path('..', File.dirname(__FILE__))
-    git = File.join(root, '.git')
-    v = Redmine::Plugin.find(:redmine_backlogs).version
-
-    g = nil
-    if File.directory?(git)
-      Dir.chdir(root)
-      g = `git describe --tags --abbrev=10`
-      g = "(#{g.strip})" if g
-    end
-
-    v = [v, g].compact.join(' ')
-    v = '?' if v == ''
-    return v
+    Redmine::Plugin.find(:redmine_backlogs).version
   end
   module_function :version
 
@@ -36,67 +9,9 @@ module Backlogs
   end
   module_function :"development?"
 
+  # 対応バージョンは init.rb の requires_redmine で検査する。設定画面の表示用。
   def platform_support(raise_error = false)
-    travis = nil # needed so versions isn't block-scoped in the timeout
-    begin
-      ReliableTimout.timeout(10) { travis = YAML::load(open('https://raw.github.com/backlogs/redmine_backlogs/master/.travis.yml').read) }
-    rescue
-      travis = YAML::load(File.open(File.join(File.dirname(__FILE__), '..', '.travis.yml')).read)
-    end
-
-    matrix = []
-    travis['rvm'].each{|rvm|
-      travis['env'].each{|env|
-        matrix << {'ruby' => rvm, 'env' => env}
-      }
-    }
-
-    travis['matrix']['exclude'].each{|exc|
-      # if all values of the exclusion match, remove the cell
-      matrix.delete_if{|cell| exc.keys.collect{|k| cell[k] == exc[k] ? '' : 'x'}.join('') == '' }
-    } unless travis['matrix']['exclude'].nil?
-
-    travis['matrix']['include'].each{|exc|
-      rvm = exc['rvm']
-      env = exc['env']
-      matrix << {'ruby' => rvm, 'env' => env}
-    } unless travis['matrix']['include'].nil?
-
-    travis['matrix']['allow_failures'].each{|af|
-      # if all values of the allowed failure match, the cell is unsupported
-      matrix.each{|cell|
-        cell[:unsupported] = true if af.keys.collect{|k| cell[k] == af[k] ? '' : 'x'}.join('') == ''
-      }
-    } unless travis['matrix']['allowed_failures'].nil?
-
-    matrix.each{|cell|
-      cell[:version] = cell.delete('env').gsub(/^REDMINE_VER=/, '').gsub(/\s.*/, '')
-      cell[:platform] = (cell[:version] =~ /^[0-9]/ ? :redmine : :chiliproject)
-    }
-
-    plugin_version = Redmine::Plugin.find(:redmine_backlogs).version
-    return "#{Redmine::VERSION}. You are running backlogs #{plugin_version}"
-
-    supported = matrix.select{|cell| cell[:platform] == platform}
-    raise "Unsupported platform #{platform}" unless supported.size > 0
-
-    platform_version = Redmine::VERSION.to_a.collect{|d| d.to_s}
-    ruby_version = RUBY_VERSION.split('.')
-    supported.each{|cell|
-      v = cell[:version].split('.')
-      next unless platform_version[0,v.length] == v
-
-      v = cell[:ruby].split('.')
-      next unless ruby_version[0,v.length] == v
-
-      return "#{Redmine::VERSION}#{cell[:unsupported] ? '(unsupported but might work)' : ''}"
-    }
-
-    return "#{Redmine::VERSION} (DEVELOPMENT MODE)" if development?
-
-    msg = "#{Redmine::VERSION} on #{RUBY_VERSION} (NOT SUPPORTED; please install #{platform} #{supported.reject{|v| v[:unsupported]}.collect{|v| "#{v[:version]} on #{v[:ruby]}"}.uniq.sort.join(' / ')}"
-    raise msg if raise_error
-    return msg
+    "#{Redmine::VERSION}. You are running backlogs #{version}"
   end
   module_function :platform_support
 
@@ -109,8 +24,7 @@ module Backlogs
   module_function :os
 
   def gems
-    installed = Hash[*(['json', 'system_timer', 'nokogiri', 'open-uri/cached', 'holidays', 'icalendar', 'prawn'].collect{|gem| [gem, false]}.flatten)]
-    installed.delete('system_timer') unless os == :unix && RUBY_VERSION =~ /^1\.8\./
+    installed = {'nokogiri' => false, 'icalendar' => false, 'prawn' => false}
     installed.keys.each{|gem|
       begin
         require gem
@@ -150,9 +64,8 @@ module Backlogs
     return true if available.size == 0
     available = available[-1]
 
-    ran = []
-    Setting.connection.execute("select version from schema_migrations where version like '%-redmine_backlogs'").each{|m|
-      ran << Integer((m.is_a?(Hash) ? m.values : m)[0].split('-')[0])
+    ran = Setting.connection.select_values("select version from schema_migrations where version like '%-redmine_backlogs'").map{|v|
+      Integer(v.split('-')[0], 10)
     }
     return false if ran.size == 0
     ran = ran.sort[-1]
@@ -166,12 +79,6 @@ module Backlogs
     return false if Backlogs.trackers.values.reject{|configured| configured}.size > 0
     return false unless Backlogs.migrated?
     return false unless project.nil? || project.enabled_module_names.include?("backlogs")
-    begin
-      platform_support(true)
-    rescue
-      return false
-    end
-
     return true
   end
   module_function :configured?
@@ -305,10 +212,11 @@ module Backlogs
     attr_reader :hours_per_point
     attr_reader :spent_hours_per_point
 
+    # 母標準偏差。値が無い場合は NaN (統計値としては表示しない)
     def stddev(values)
-      median = values.sum / values.size.to_f
-      variance = 1.0 / (values.size * values.inject(0){|acc, v| acc + (v-median)**2})
-      return Math.sqrt(variance)
+      return Float::NAN if values.empty?
+      mean = values.sum / values.size.to_f
+      Math.sqrt(values.sum { |v| (v - mean)**2 } / values.size)
     end
 
     def self.available

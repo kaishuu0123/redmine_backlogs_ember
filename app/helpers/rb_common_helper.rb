@@ -1,10 +1,8 @@
-require 'nokogiri'
+require 'csv'
 
 module RbCommonHelper
-  unloadable if respond_to?(:unloadable)
 
   include CustomFieldsHelper
-  include RbPartialsHelper
 
   def assignee_id_or_empty(story)
     story.new_record? ? "" : story.assigned_to_id
@@ -165,54 +163,6 @@ filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,Start
     item.remaining_hours.blank? || item.remaining_hours==0 ? "" : item.remaining_hours
   end
 
-  def workdays(start_day, end_day)
-    return (start_day .. end_day).select {|d| (d.wday > 0 and d.wday < 6) }
-  end
-
-  def release_burndown_interpolate(release, day)
-    initial_day = release.burndown.days[0]
-    initial_points = release.burndown.remaining_story_points[0]
-    day_diff = initial_points / (release.days.size - 1.0)
-    initial_points - ( (workdays(initial_day, day).size - 1) * day_diff )
-  end
-
-  def csv_encode(s)
-    if RUBY_VERSION >= "1.9"
-      s.encode(l(:general_csv_encoding))
-    else
-      Iconv.conv(l(:general_csv_encoding), 'UTF-8', s)
-    end
-  rescue
-    s
-  end
-
-  def release_burndown_to_csv(release)
-    # FIXME decimal_separator is not used, instead a hardcoded s/\./,/g is done
-    # below to make (German) Excel happy
-    #decimal_separator = l(:general_csv_decimal_separator)
-
-    export = FCSV.generate(:col_sep => ';') do |csv|
-      # csv header fields
-      headers = [ l(:label_points_backlog),
-                  l(:label_points_added),
-                  l(:label_points_accepted)
-                ]
-      csv << headers.collect {|c| csv_encode(c.to_s) }
-
-      bd = release.burndown
-      lines = 0
-      lines = bd[:added_points].size unless bd[:added_points].nil?
-      for i in (0..(lines-1))
-        fields = [ bd[:added_points][i].to_s.gsub('.', ','),
-                   bd[:backlog_points][i].to_s.gsub('.', ','),
-                   bd[:closed_points][i].to_s.gsub('.', ',')
-                 ]
-        csv << fields.collect{ |c| csv_encode(c.to_s) }
-      end
-    end
-    export
-  end
-
   def self.find_backlogs_enabled_active_projects
     #projects =
     EnabledModule.where(name: 'backlogs')
@@ -281,10 +231,5 @@ filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,Start
 
   def format_release_sharing(v)
     RbRelease::RELEASE_SHARINGS.include?(v) ? l("label_version_sharing_#{v}") : "none"
-  end
-
-  #fixup rails base uri which is not obeyed IF url_for is used in a redmine layout hook
-  def url_for_prefix_in_hooks
-     ''
   end
 end
