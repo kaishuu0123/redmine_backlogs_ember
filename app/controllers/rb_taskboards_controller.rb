@@ -10,7 +10,6 @@ class RbTaskboardsController < RbApplicationController
     if Backlogs.setting[:taskboard_view_story_order] == 'alpha'
       stories = stories.sort_by { |s| s.subject.to_s.downcase }
     end
-    impediments = @sprint.impediments.visible.order(:position).map { |i| i.becomes(RbTask) }
 
     render :json => {
       :project => { :id => @project.id, :identifier => @project.identifier, :name => @project.name },
@@ -23,16 +22,11 @@ class RbTaskboardsController < RbApplicationController
           :can_add_task => User.current.allowed_to?(:create_tasks, story.project)
         )
       },
-      :impediments => impediments.map { |i|
-        rb_issue_json(i).merge(:blocks => i.relations_from.where(:relation_type => 'blocks').pluck(:issue_to_id).join(','))
-      },
       :users => rb_users_json(@project),
       :can => {
         :create_tasks => User.current.allowed_to?(:create_tasks, @project),
         :update_tasks => User.current.allowed_to?(:update_tasks, @project),
         :update_remaining_hours => User.current.allowed_to?(:update_remaining_hours, @project),
-        :create_impediments => User.current.allowed_to?(:create_impediments, @project),
-        :update_impediments => User.current.allowed_to?(:update_impediments, @project),
         :log_time => Backlogs.setting[:timelog_from_taskboard] == 'enabled' && User.current.allowed_to?(:log_time, @project),
         :log_time_for_others => User.current.allowed_to?(:edit_time_entries, @project)
       },
@@ -58,8 +52,6 @@ class RbTaskboardsController < RbApplicationController
 
   def sprint_links
     links = [{ :label => l(:label_backlogs), :url => rbx_path('master_backlog', @project.identifier) }]
-    links << { :label => l(:label_wiki), :url => rbx_path('wikis', @sprint.id) } if @project.module_enabled?('wiki')
-    links << { :label => l(:label_impediments), :url => rbx_path('issues', 'impediments', 'sprint', @sprint.id) }
     links
   end
 end

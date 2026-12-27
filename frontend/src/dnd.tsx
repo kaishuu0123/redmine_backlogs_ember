@@ -9,9 +9,9 @@ import {
   useSensor,
   useSensors,
 } from '@dnd-kit/core';
-import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import { SortableContext, sortableKeyboardCoordinates, useSortable, rectSortingStrategy, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 export function useDragSensors() {
   return useSensors(
@@ -34,7 +34,7 @@ export const collision: CollisionDetection = (args) => {
 };
 
 /** ドロップ先のコンテナ、対象の項目、その後ろに入れるかを求める */
-export function dropTarget(event: DragEndEvent, lists: Record<string, { id: number }[]>) {
+export function dropTarget(event: DragEndEvent, lists: Record<string, { id: number }[]>, grid = false) {
   const { active, over } = event;
   if (!over) return null;
   if (typeof over.id === 'string') return { to: over.id, overId: null, after: true };
@@ -45,15 +45,23 @@ export function dropTarget(event: DragEndEvent, lists: Record<string, { id: numb
   const from = list.findIndex((i) => i.id === Number(active.id));
   if (from >= 0) return { to, overId, after: from < list.findIndex((i) => i.id === overId) };
   const rect = active.rect.current.translated;
-  const after = !!rect && rect.top + rect.height / 2 > over.rect.top + over.rect.height / 2;
+  let after = false;
+  if (rect) {
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    // 横並びの場合は、同じ行にあれば左右で判定する
+    after = grid
+      ? y > over.rect.top + over.rect.height || (y >= over.rect.top && x > over.rect.left + over.rect.width / 2)
+      : y > over.rect.top + over.rect.height / 2;
+  }
   return { to, overId, after };
 }
 
-export function DropList(props: { id: string; ids: number[]; className: string; disabled?: boolean; children: ReactNode }) {
+export function DropList(props: { id: string; ids: number[]; className: string; disabled?: boolean; grid?: boolean; children: ReactNode }) {
   const { setNodeRef, isOver } = useDroppable({ id: props.id, disabled: props.disabled });
   const classes = [props.className, isOver ? 'rbx-over' : '', props.disabled ? 'rbx-disabled' : ''].join(' ');
   return (
-    <SortableContext id={props.id} items={props.ids} strategy={verticalListSortingStrategy}>
+    <SortableContext id={props.id} items={props.ids} strategy={props.grid ? rectSortingStrategy : verticalListSortingStrategy}>
       <ul ref={setNodeRef} className={classes} data-list={props.id}>
         {props.children}
       </ul>
@@ -80,7 +88,7 @@ export function SortableCard(props: {
       style={{
         transform: CSS.Translate.toString(transform),
         transition,
-        ...(props.color ? { borderLeftColor: props.color, backgroundColor: `${props.color}33` } : {}),
+        ...(props.color ? ({ '--user': props.color } as CSSProperties) : {}),
       }}
       data-id={props.id}
       {...attributes}

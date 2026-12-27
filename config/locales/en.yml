@@ -117,6 +117,9 @@ en:
   label_backlogs_unconfigured: "You have not configured Backlogs yet. Please go to %{administration} > %{plugins}, then click on the %{configure} link for this plugin. Once you have set the fields, come back to this page to start using the tool."
   label_burndown: Burndown
   label_chart_options: "Chart Options"
+  label_rb_multiline: "Multiline"
+  label_rb_enable_autorefresh: "Enable auto-refresh"
+  label_rb_disable_autorefresh: "Disable auto-refresh"
   label_close_completed_sprints: "Close completed Sprints"
   label_closed_releases: "Closed releases"
   label_column_width: "Column width"

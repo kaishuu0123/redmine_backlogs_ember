@@ -54,7 +54,7 @@ class RbSprintsController < RbApplicationController
   def close_completed
     @project.close_completed_versions
 
-    redirect_to :controller => 'rb_master_backlogs', :action => 'show', :project_id => @project
+    render :json => { :ok => true }
   end
 
   def close

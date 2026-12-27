@@ -102,7 +102,6 @@ class RbTaskboardTest < Redmine::IntegrationTest
     assert_response :success
     id = json['item']['id']
     assert_equal @task.id.to_s, json['item']['blocks']
-    assert_equal [id], data['impediments'].map { |i| i['id'] }
 
     put "/rb/impediment/update/#{id}", :params => { :project_id => @project.id, :subject => 'B2', :blocks => "#{@task.id},#{@task2.id}" }
     assert_response :success

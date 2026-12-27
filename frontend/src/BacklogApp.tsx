@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { type Params, getJson, send } from './api';
 import { Dialog, type DialogSpec, type Field } from './Dialog';
 import { DropList, SortableCard, collision, dropTarget, useDragSensors } from './dnd';
-import { useBoard } from './hooks';
-import { type Lists, backlogKey, findContainer, matches, moveItem, storyMoveParams, sumPoints } from './logic';
+import { readFlag, useBoard, writeFlag } from './hooks';
+import { type Lists, backlogKey, findContainer, matches, moveItem, storyMoveParams, sumPoints, trackerClass } from './logic';
 import type { Backlog, BacklogData, Item } from './types';
 
 const isoDate = (offset = 0) => {
@@ -17,8 +17,9 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   const [dialog, setDialog] = useState<DialogSpec | null>(null);
   const [dragging, setDragging] = useState<number | null>(null);
   const [query, setQuery] = useState('');
+  const [multiline, setMultiline] = useState(() => readFlag('rbx-multiline'));
   const [closed, setClosed] = useState<Backlog[] | null>(null);
-  const { data, setData, error, setError, reload, mutate } = useBoard<BacklogData>(
+  const { data, setData, error, setError, reload, mutate, auto, toggleAuto } = useBoard<BacklogData>(
     `${url}/data`,
     dialog !== null || dragging !== null,
   );
@@ -108,6 +109,14 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
     });
   }
 
+  // そのプロジェクトで使える種別。現在の種別は必ず含める
+  function trackerOptions(story: Item) {
+    const ids = data!.projects.find((p) => p.id === story.project_id)?.tracker_ids;
+    const options = data!.trackers.filter((t) => !ids || ids.includes(t.id)).map((t) => ({ value: String(t.id), label: t.name }));
+    if (!options.some((o) => o.value === String(story.tracker_id))) options.unshift({ value: String(story.tracker_id), label: story.tracker });
+    return options;
+  }
+
   function editStory(story: Item) {
     const editable = can.update_stories && story.editable;
     const statuses = data!.statuses.filter((s) => story.allowed_status_ids.includes(s.id));
@@ -116,6 +125,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
       link: { url: story.url, label: labels.open_issue },
       fields: [
         { name: 'subject', label: labels.subject, type: 'text', value: story.subject, required: true },
+        { name: 'tracker_id', label: labels.tracker, type: 'select', value: String(story.tracker_id), options: trackerOptions(story) },
         { name: 'status_id', label: labels.status, type: 'select', value: String(story.status_id), options: statuses.map((s) => ({ value: String(s.id), label: s.name })) },
         pointsField(story.story_points),
         { name: 'description', label: labels.description, type: 'textarea', value: story.description },
@@ -168,6 +178,11 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
     void mutate(() => send('POST', `${base}/sprint/${backlog.id}/close`)).then(() => closed && loadClosed());
   }
 
+  // 期日を過ぎて未完了のチケットがないバージョンを閉じる (Redmine 本体の「完了したバージョンを終了」と同じ)
+  function closeCompleted() {
+    void mutate(() => send('PUT', `${base}/sprints/${data!.project.identifier}/close_completed`)).then(() => closed && loadClosed());
+  }
+
   function resetSprint(backlog: Backlog) {
     if (window.confirm(labels.confirm_reset)) void mutate(() => send('POST', `${base}/sprint/${backlog.id}/reset`));
   }
@@ -186,6 +201,38 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
     return (
       <section key={key} className={`rbx-backlog rbx-${backlog.kind}`} data-backlog={key} aria-label={name}>
         <header>
+          <div className="rbx-menu">
+            <button type="button" className="rbx-menu-toggle" aria-label={`${name} menu`} aria-haspopup="true">
+              ≡
+            </button>
+            <nav className="rbx-menu-items">
+              {can.create_stories && backlog.create_project_ids.length > 0 && (
+                <button type="button" onClick={() => newStory(backlog)}>
+                  {labels.new_story}
+                </button>
+              )}
+              {backlog.links.map((l) => (
+                <a key={l.url} href={l.url}>
+                  {l.label}
+                </a>
+              ))}
+              {backlog.kind === 'product' && can.close_completed && (
+            <button type="button" onClick={closeCompleted}>
+              {labels.close_completed}
+            </button>
+          )}
+          {backlog.can_close && (
+                <button type="button" onClick={() => closeSprint(backlog)}>
+                  {labels.close}
+                </button>
+              )}
+              {backlog.can_reset && (
+                <button type="button" onClick={() => resetSprint(backlog)}>
+                  {labels.reset}
+                </button>
+              )}
+            </nav>
+          </div>
           <h3>
             {backlog.kind === 'product' || !can.update_sprints && backlog.kind === 'sprint' ? (
               name
@@ -204,28 +251,6 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
             {sumPoints(backlog.stories)}
           </span>
         </header>
-        <nav className="rbx-links">
-          {can.create_stories && backlog.create_project_ids.length > 0 && (
-            <button type="button" onClick={() => newStory(backlog)}>
-              {labels.new_story}
-            </button>
-          )}
-          {backlog.links.map((l) => (
-            <a key={l.url} href={l.url}>
-              {l.label}
-            </a>
-          ))}
-          {backlog.can_close && (
-            <button type="button" onClick={() => closeSprint(backlog)}>
-              {labels.close}
-            </button>
-          )}
-          {backlog.can_reset && (
-            <button type="button" onClick={() => resetSprint(backlog)}>
-              {labels.reset}
-            </button>
-          )}
-        </nav>
         <DropList id={key} ids={backlog.stories.map((s) => s.id)} className="rbx-stories" disabled={refused}>
           {backlog.stories
             .filter((s) => matches(s, query))
@@ -233,7 +258,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
               <SortableCard
                 key={story.id}
                 id={story.id}
-                className={`rbx-story ${story.closed ? 'rbx-closed' : ''}`}
+                className={`rbx-story ${trackerClass(story)} ${story.closed ? 'rbx-closed' : ''}`}
                 disabled={!can.update_stories || !story.editable}
                 onOpen={() => editStory(story)}
               >
@@ -251,7 +276,11 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
         <a href={story.url} className="rbx-id">
           #{story.id}
         </a>
+        <span className="rbx-tracker">{story.tracker}</span>
         <span className="rbx-subject">{story.subject}</span>
+        <span className="rbx-assignee" title={labels.assignee}>
+          {story.assignee ?? '-'}
+        </span>
         <span className="rbx-meta">
           {data!.settings.show_project_name && <em>{story.project}</em>}
           {data!.settings.show_priority && <em>{story.priority}</em>}
@@ -265,14 +294,29 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   return (
     <>
       <div className="rbx-toolbar">
-        <input type="search" value={query} placeholder={labels.filter} aria-label={labels.filter} onChange={(e) => setQuery(e.target.value)} />
         {can.create_sprints && (
           <button type="button" onClick={() => editSprint()}>
             {labels.new_sprint}
           </button>
         )}
+        <input type="search" value={query} placeholder={labels.filter} aria-label={labels.filter} onChange={(e) => setQuery(e.target.value)} />
+        {data.settings.autorefresh_wait > 0 && (
+          <button type="button" onClick={toggleAuto}>
+            {auto ? labels.disable_autorefresh : labels.enable_autorefresh}
+          </button>
+        )}
         <button type="button" onClick={() => void reload()}>
           {labels.refresh}
+        </button>
+        <button
+          type="button"
+          aria-pressed={multiline}
+          onClick={() => {
+            writeFlag('rbx-multiline', !multiline);
+            setMultiline(!multiline);
+          }}
+        >
+          {labels.multiline}
         </button>
         {data.velocity !== null && (
           <span className="rbx-velocity">
@@ -292,7 +336,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
         onDragCancel={() => setDragging(null)}
         onDragEnd={onDragEnd}
       >
-        <div className="rbx-columns">
+        <div className={`rbx-columns ${multiline ? 'rbx-multiline' : ''}`}>
           <div>
             {data.backlogs.sprints.map(renderBacklog)}
             {data.backlogs.releases.map(renderBacklog)}
@@ -306,7 +350,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
           </div>
           <div>{renderBacklog(data.backlogs.product)}</div>
         </div>
-        <DragOverlay>{active && <div className="rbx-story rbx-overlay">{storyBody(active)}</div>}</DragOverlay>
+        <DragOverlay>{active && <div className={`rbx-story rbx-overlay ${trackerClass(active)}`}>{storyBody(active)}</div>}</DragOverlay>
       </DndContext>
       {dialog && <Dialog spec={dialog} labels={labels} onClose={() => setDialog(null)} />}
     </>

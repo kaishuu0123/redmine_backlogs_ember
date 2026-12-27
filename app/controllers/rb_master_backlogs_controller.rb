@@ -51,7 +51,8 @@ class RbMasterBacklogsController < RbApplicationController
         :create_stories => User.current.allowed_to?(:create_stories, @project),
         :update_stories => User.current.allowed_to?(:update_stories, @project),
         :create_sprints => User.current.allowed_to?(:create_sprints, @project),
-        :update_sprints => User.current.allowed_to?(:update_sprints, @project)
+        :update_sprints => User.current.allowed_to?(:update_sprints, @project),
+        :close_completed => User.current.allowed_to?(:manage_versions, @project)
       },
       :settings => rb_view_settings,
       :labels => rb_labels
@@ -124,9 +125,6 @@ class RbMasterBacklogsController < RbApplicationController
       if BacklogsPrintableCards::CardPageLayout.selected
         links << link(:label_sprint_cards, url_for(:controller => 'rb_stories', :action => 'index', :project_id => @project.identifier, :sprint_id => sprint, :format => 'pdf', :only_path => true))
       end
-    end
-    if @project.module_enabled?('wiki')
-      links << link(:label_wiki, url_for(:controller => 'rb_wikis', :action => 'show', :sprint_id => sprint, :only_path => true))
     end
     links << link(:label_version, version_path(sprint.id))
     links

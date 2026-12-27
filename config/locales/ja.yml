@@ -121,6 +121,9 @@ ja:
   label_backlogs_unconfigured: "バックログが設定されていません。%{administration} > %{plugins} から %{configure} をクリックして設定してください。フィールドを設定後、このページへ戻りツールを利用してください。"
   label_burndown: バーンダウン
   label_chart_options: チャートオプション
+  label_rb_multiline: "題名を折り返す"
+  label_rb_enable_autorefresh: "自動更新を有効にする"
+  label_rb_disable_autorefresh: "自動更新を無効にする"
   label_close_completed_sprints: 完了したスプリントをクローズ
   label_closed_releases: クローズされたリリース
   label_column_width: 列の幅

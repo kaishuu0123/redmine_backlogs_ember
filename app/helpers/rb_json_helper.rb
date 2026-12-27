@@ -4,6 +4,8 @@ module RbJsonHelper
   LABELS = {
     :product_backlog => :backlogs_product_backlog, :sprint => :label_rb_sprint, :release => :label_release,
     :new_story => :label_new_story, :new_sprint => :label_new_sprint, :new_task => :label_new_task,
+    :close_completed => :label_close_completed_sprints, :multiline => :label_rb_multiline,
+    :enable_autorefresh => :label_rb_enable_autorefresh, :disable_autorefresh => :label_rb_disable_autorefresh,
     :new_impediment => :label_new_impediment, :impediments => :label_impediments,
     :subject => :field_subject, :description => :field_description, :tracker => :field_tracker,
     :status => :field_status, :priority => :field_priority, :assignee => :field_assigned_to,

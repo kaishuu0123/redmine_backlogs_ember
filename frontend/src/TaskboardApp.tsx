@@ -4,14 +4,14 @@ import { send } from './api';
 import { Dialog, type DialogSpec, type Field } from './Dialog';
 import { DropList, SortableCard, collision, dropTarget, useDragSensors } from './dnd';
 import { useBoard } from './hooks';
-import { canDropTask, cellKey, findContainer, moveItem, parseCellKey, sumPoints, taskLists, taskMoveParams } from './logic';
+import { canDropTask, cellKey, findContainer, moveItem, parseCellKey, sumPoints, taskLists, taskMoveParams, trackerClass } from './logic';
 import type { Item, StoryRow, TaskboardData } from './types';
 
 export function TaskboardApp({ url, base }: { url: string; base: string }) {
   const [dialog, setDialog] = useState<DialogSpec | null>(null);
   const [dragging, setDragging] = useState<number | null>(null);
   const [assignee, setAssignee] = useState('');
-  const { data, setData, error, reload, mutate } = useBoard<TaskboardData>(`${url}/data`, dialog !== null || dragging !== null);
+  const { data, setData, error, reload, mutate, auto, toggleAuto } = useBoard<TaskboardData>(`${url}/data`, dialog !== null || dragging !== null);
   const sensors = useDragSensors();
 
   if (!data) return <p className={error ? 'rbx-error' : 'rbx-loading'}>{error ?? '...'}</p>;
@@ -25,7 +25,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
   function onDragEnd(event: DragEndEvent) {
     setDragging(null);
     const task = tasks.find((t) => t.id === Number(event.active.id));
-    const target = dropTarget(event, lists);
+    const target = dropTarget(event, lists, true);
     if (!task || !target || !data || !canDropTask(task, target.to, stories)) return;
     const from = findContainer(lists, task.id)!;
     const next = moveItem(lists, task.id, target.to, target.overId, target.after);
@@ -112,49 +112,23 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
     });
   }
 
-  function editImpediment(item: Item | null) {
-    const allowed = item ? can.update_impediments : can.create_impediments;
-    const statusField: Field[] = item
-      ? [
-          {
-            name: 'status_id',
-            label: labels.status,
-            type: 'select',
-            value: String(item.status_id),
-            options: statuses.filter((s) => item.allowed_status_ids.includes(s.id)).map((s) => ({ value: String(s.id), label: s.name })),
-          },
-        ]
-      : [];
-    setDialog({
-      title: item ? `${labels.impediments} #${item.id}` : labels.new_impediment,
-      link: item ? { url: item.url, label: labels.open_issue } : undefined,
-      fields: [
-        { name: 'blocks', label: labels.blocks, type: 'text', value: item?.blocks ?? '', required: true },
-        ...statusField,
-        ...commonFields(item),
-      ],
-      submit: allowed
-        ? (changed, values) =>
-            mutate(() =>
-              item
-                ? send('PUT', `${base}/impediment/update/${item.id}`, { ...changed, project_id: data!.project.id })
-                : send('POST', `${base}/impediment/create`, { ...values, fixed_version_id: data!.sprint.id, project_id: data!.project.id }),
-            )
-        : undefined,
-    });
-  }
-
   const card = (task: Item) => (
     <>
-      <a href={task.url} className="rbx-id">
-        #{task.id}
-      </a>
-      <span className="rbx-subject">{task.subject}</span>
-      <span className="rbx-meta">
-        <em>{task.assignee}</em>
-        {data.settings.show_priority && <em>{task.priority}</em>}
-        <b title={labels.remaining_hours}>{task.remaining_hours ?? ''}</b>
+      <span className="rbx-idbar">
+        <a href={task.url} className="rbx-id">
+          #{task.id}
+        </a>
       </span>
+      <span className="rbx-subject">{task.subject}</span>
+      <span className="rbx-assignee" title={labels.assignee}>
+        {task.assignee ?? '-'}
+      </span>
+      {data.settings.show_priority && <span className="rbx-priority">{task.priority}</span>}
+      {task.remaining_hours !== null && (
+        <b className="rbx-hours" title={labels.remaining_hours}>
+          {task.remaining_hours}
+        </b>
+      )}
     </>
   );
 
@@ -182,6 +156,11 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
               ))}
           </select>
         </label>
+        {data.settings.autorefresh_wait > 0 && (
+          <button type="button" onClick={toggleAuto}>
+            {auto ? labels.disable_autorefresh : labels.enable_autorefresh}
+          </button>
+        )}
         <button type="button" onClick={() => void reload()}>
           {labels.refresh}
         </button>
@@ -191,26 +170,6 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
           {labels.error}: {error}
         </p>
       )}
-
-      <section className="rbx-impediments" aria-label={labels.impediments}>
-        <h3>{labels.impediments}</h3>
-        <ul>
-          {data.impediments.filter(visible).map((i) => (
-            <li key={i.id}>
-              <button type="button" className={`rbx-task ${i.closed ? 'rbx-closed' : ''}`} onClick={() => editImpediment(i)}>
-                #{i.id} {i.subject}
-              </button>
-            </li>
-          ))}
-          {can.create_impediments && (
-            <li>
-              <button type="button" onClick={() => editImpediment(null)}>
-                {labels.new_impediment}
-              </button>
-            </li>
-          )}
-        </ul>
-      </section>
 
       {stories.length === 0 && <p className="nodata">{labels.no_data}</p>}
 
@@ -235,16 +194,24 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
               {stories.map((story) => (
                 <tr key={story.id} data-story={story.id}>
                   <th className={`rbx-story-cell ${story.closed ? 'rbx-closed' : ''}`}>
-                    <a href={story.url}>#{story.id}</a> {story.subject}
-                    <span className="rbx-meta">
-                      <em>{story.status}</em>
-                      <b>{story.story_points ?? '-'}</b>
-                    </span>
-                    {can.create_tasks && story.can_add_task && (
-                      <button type="button" onClick={() => newTask(story)}>
-                        {labels.new_task}
-                      </button>
-                    )}
+                    <div className={`rbx-note ${trackerClass(story)}`}>
+                      <span className="rbx-idbar">
+                        <span className="rbx-assignee" title={labels.assignee}>
+                          {story.assignee ?? '-'}
+                        </span>
+                        {story.remaining_hours !== null && <span title={labels.remaining_hours}>({story.remaining_hours}h)</span>}
+                        <a href={story.url}>#{story.id}</a>
+                      </span>
+                      <span className="rbx-tracker">{story.tracker}</span>
+                      <span className="rbx-subject">{story.subject}</span>
+                      <span className="rbx-status">{story.status}</span>
+                      {can.create_tasks && story.can_add_task && (
+                        <button type="button" className="rbx-add" title={labels.new_task} aria-label={labels.new_task} onClick={() => newTask(story)}>
+                          +
+                        </button>
+                      )}
+                      {story.story_points !== null && <b className="rbx-badge">{story.story_points}</b>}
+                    </div>
                   </th>
                   {statuses.map((status) => {
                     const key = cellKey(story.id, status.id);
@@ -254,6 +221,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
                           id={key}
                           ids={lists[key].map((t) => t.id)}
                           className="rbx-cell"
+                          grid
                           disabled={!!active && !canDropTask(active, key, stories)}
                         >
                           {lists[key].filter(visible).map((task) => (

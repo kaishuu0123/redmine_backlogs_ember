@@ -20,10 +20,6 @@
       <% if BacklogsPrintableCards::CardPageLayout.selected && User.current.allowed_to?(:view_master_backlog, project) %>
         <li><%= link_to l(:label_sprint_cards), {:controller => 'rb_stories', :action => 'index', :project_id => project.identifier, :sprint_id => sprint.id, :format => 'pdf'} %></li>
       <% end %>
-      <% if project.module_enabled?('wiki') %>
-        <li><%= link_to l(:label_wiki), {:controller => 'rb_wikis', :action => 'show', :sprint_id => sprint.id} %></li>
-      <% end %>
-      <li><%= link_to l(:label_impediments), {:controller => 'rb_queries', :action => 'impediments', :sprint_id => sprint.id} %></li>
     </ul>
   <% end %>
 </div>
