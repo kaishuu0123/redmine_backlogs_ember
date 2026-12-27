@@ -24,16 +24,13 @@
 .rbx-dates { color: var(--muted); font-size: 12px; }
 .rbx-points { min-width: 28px; padding: 1px 8px; text-align: center; font-weight: 600; background: var(--line); border-radius: 10px; }
 .rbx-stories { min-height: 32px; }
-.rbx-story { display: flex; gap: 10px; align-items: center; padding: 8px 12px 8px 9px; background: #fff; border-left: 3px solid var(--tracker); border-bottom: 1px solid var(--line); }
+.rbx-story { display: flex; gap: 10px; align-items: center; padding: 8px 12px 8px 9px; background: color-mix(in srgb, var(--tracker) 12%, white); border-left: 4px solid var(--tracker); border-bottom: 1px solid #fff; }
 .rbx-story:last-child { border-bottom: 0; border-radius: 0 0 10px 10px; }
-.rbx-story:hover { background: var(--bg); }
+.rbx-story:hover { background: color-mix(in srgb, var(--tracker) 20%, white); }
 .rbx-id { color: var(--muted); font-variant-numeric: tabular-nums; }
 .rbx-subject { overflow-wrap: anywhere; }
 .rbx-story .rbx-subject { flex: 1; }
-.rbx-tracker { align-self: flex-start; padding: 0 7px; font-size: 11px; line-height: 18px; white-space: nowrap; border-radius: 4px; color: color-mix(in srgb, var(--tracker) 70%, black); background: color-mix(in srgb, var(--tracker) 14%, white); }
-.rbx-story .rbx-tracker { align-self: center; }
 .rbx-assignee { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rbx-story .rbx-assignee { max-width: 10em; color: var(--muted); }
 .rbx-meta { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); }
 .rbx-meta em { font-style: normal; font-size: 12px; }
 .rbx-meta b { min-width: 24px; text-align: center; color: var(--ink); background: #f2f4f7; border-radius: 10px; }
@@ -44,23 +41,12 @@
 .rbx-over { outline: 2px dashed var(--accent); outline-offset: -2px; }
 .rbx-disabled { opacity: 0.5; background: var(--line); }
 
-/* 種別の色 */
-.rbx-tracker-0 { --tracker: #667085; }
-.rbx-tracker-1 { --tracker: #d92d20; }
-.rbx-tracker-2 { --tracker: #2e6fdb; }
-.rbx-tracker-3 { --tracker: #079455; }
-.rbx-tracker-4 { --tracker: #dc6803; }
-.rbx-tracker-5 { --tracker: #7a5af8; }
-.rbx-tracker-6 { --tracker: #0e9384; }
-.rbx-tracker-7 { --tracker: #c11574; }
-
 /* 付箋 (タスク・ストーリー)。タスクは担当者の色 (--user) */
 .rbx-task, .rbx-note { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 8px; font-size: 12px; line-height: 16px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
 .rbx-task { width: 112px; min-height: 112px; border-top: 4px solid var(--user, #98a2b3); background: color-mix(in srgb, var(--user, #98a2b3) 16%, white); }
-.rbx-note { width: 200px; border-left: 3px solid var(--tracker); }
+.rbx-note { width: 200px; background: color-mix(in srgb, var(--tracker) 14%, white); border-color: color-mix(in srgb, var(--tracker) 30%, white); border-left: 4px solid var(--tracker); }
 .rbx-idbar { display: flex; gap: 6px; align-items: center; font-size: 11px; color: var(--muted); }
 .rbx-note .rbx-idbar { justify-content: flex-end; }
-.rbx-idbar .rbx-assignee { margin-right: auto; font-weight: 600; color: var(--ink); }
 .rbx-task .rbx-subject, .rbx-note .rbx-subject { flex: 1; }
 .rbx-task .rbx-assignee { max-width: 72px; font-size: 11px; font-weight: 600; }
 .rbx-status, .rbx-priority { font-size: 11px; color: var(--muted); }

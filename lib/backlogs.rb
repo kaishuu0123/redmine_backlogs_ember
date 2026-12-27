@@ -138,6 +138,16 @@ module Backlogs
     SettingsProxy.instance
   end
   module_function :setting
+
+  # 種別の色の初期値 (トラッカー ID を 8 で割った余りで選ぶ)
+  TRACKER_COLORS = %w(#667085 #d92d20 #2e6fdb #079455 #dc6803 #7a5af8 #0e9384 #c11574).freeze
+
+  # 設定画面で指定した色。未指定や不正な値の場合は初期値
+  def tracker_color(tracker_id)
+    color = (setting[:tracker_colors] || {})[tracker_id.to_s].to_s
+    color.match?(/\A#\h{6}\z/) ? color : TRACKER_COLORS[tracker_id.to_i % TRACKER_COLORS.size]
+  end
+  module_function :tracker_color
   def settings
     SettingsProxy.instance.to_h
   end

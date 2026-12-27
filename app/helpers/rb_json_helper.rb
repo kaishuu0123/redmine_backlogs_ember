@@ -4,7 +4,7 @@ module RbJsonHelper
   LABELS = {
     :product_backlog => :backlogs_product_backlog, :sprint => :label_rb_sprint, :release => :label_release,
     :new_story => :label_new_story, :new_sprint => :label_new_sprint, :new_task => :label_new_task,
-    :close_completed => :label_close_completed_sprints, :multiline => :label_rb_multiline,
+    :close_completed => :label_close_completed_sprints, :confirm_close_completed => :label_rb_confirm_close_completed, :multiline => :label_rb_multiline,
     :enable_autorefresh => :label_rb_enable_autorefresh, :disable_autorefresh => :label_rb_disable_autorefresh,
     :new_impediment => :label_new_impediment, :impediments => :label_impediments,
     :subject => :field_subject, :description => :field_description, :tracker => :field_tracker,
@@ -39,6 +39,7 @@ module RbJsonHelper
     {
       :id => issue.id, :subject => issue.subject, :description => issue.description.to_s,
       :tracker_id => issue.tracker_id, :tracker => issue.tracker.name,
+      :tracker_color => Backlogs.tracker_color(issue.tracker_id),
       :status_id => issue.status_id, :status => issue.status.name, :closed => issue.closed?,
       :allowed_status_ids => rb_allowed_status_ids(issue),
       :story_points => issue.story_points,

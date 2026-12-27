@@ -4,6 +4,7 @@ export interface Item {
   description: string;
   tracker_id: number;
   tracker: string;
+  tracker_color: string;
   status_id: number;
   status: string;
   closed: boolean;

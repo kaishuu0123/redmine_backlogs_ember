@@ -74,6 +74,8 @@ export function SortableCard(props: {
   disabled?: boolean;
   className: string;
   color?: string | null;
+  style?: CSSProperties;
+  title?: string;
   onOpen: () => void;
   children: ReactNode;
 }) {
@@ -88,9 +90,11 @@ export function SortableCard(props: {
       style={{
         transform: CSS.Translate.toString(transform),
         transition,
+        ...props.style,
         ...(props.color ? ({ '--user': props.color } as CSSProperties) : {}),
       }}
       data-id={props.id}
+      title={props.title}
       {...attributes}
       {...listeners}
       onClick={(e) => {

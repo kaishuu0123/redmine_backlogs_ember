@@ -96,6 +96,18 @@ class RbTaskboardTest < Redmine::IntegrationTest
     assert_equal 1.0, @task.remaining_hours
   end
 
+  test 'story color follows the tracker setting' do
+    get "/rb/taskboards/#{@sprint.id}/data"
+    assert_equal Backlogs.tracker_color(@story.tracker_id), json['stories'].first['tracker_color']
+
+    Setting.plugin_redmine_backlogs = Setting.plugin_redmine_backlogs.merge('tracker_colors' => { @story.tracker_id.to_s => '#123456' })
+    get "/rb/taskboards/#{@sprint.id}/data"
+    assert_equal '#123456', json['stories'].first['tracker_color']
+
+    Setting.plugin_redmine_backlogs = Setting.plugin_redmine_backlogs.merge('tracker_colors' => { @story.tracker_id.to_s => 'red;x' })
+    assert_equal Backlogs::TRACKER_COLORS[@story.tracker_id % 8], Backlogs.tracker_color(@story.tracker_id)
+  end
+
   test 'create and update impediment' do
     post '/rb/impediment/create', :params => { :project_id => @project.id, :subject => 'Blocked', :blocks => @task.id.to_s,
                                                :fixed_version_id => @sprint.id }

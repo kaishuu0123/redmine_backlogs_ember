@@ -93,5 +93,5 @@ export function taskMoveParams(task: Item, key: string, list: Item[]): Params {
   };
 }
 
-/** 種別ごとの色 (styles.css の .rbx-tracker-N) */
-export const trackerClass = (item: { tracker_id: number }) => `rbx-tracker-${item.tracker_id % 8}`;
+/** 種別の色を CSS 変数 --tracker として渡す */
+export const trackerStyle = (item: { tracker_color: string }) => ({ '--tracker': item.tracker_color }) as Record<string, string>;

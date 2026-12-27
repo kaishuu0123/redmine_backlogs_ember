@@ -68,6 +68,7 @@ ja:
   backlogs_story_follows_task_loose_explanation: "注意: 全てのチケットの進捗率は0から100の間でなければいけません"
   backlogs_story_follows_task_status: タスクの状態へのストーリーの追従
   backlogs_story_settings: ストーリとタスクの設定
+  backlogs_tracker_color: "色"
   backlogs_story_tracker: ストーリーに利用するトラッカー
   backlogs_task: タスク
   backlogs_task_tracker: タスクとして利用のトラッカー
@@ -121,6 +122,7 @@ ja:
   label_backlogs_unconfigured: "バックログが設定されていません。%{administration} > %{plugins} から %{configure} をクリックして設定してください。フィールドを設定後、このページへ戻りツールを利用してください。"
   label_burndown: バーンダウン
   label_chart_options: チャートオプション
+  label_rb_confirm_close_completed: "終了日を過ぎていて、未完了のチケットがないスプリントをすべてクローズします。よろしいですか？"
   label_rb_multiline: "題名を折り返す"
   label_rb_enable_autorefresh: "自動更新を有効にする"
   label_rb_disable_autorefresh: "自動更新を無効にする"

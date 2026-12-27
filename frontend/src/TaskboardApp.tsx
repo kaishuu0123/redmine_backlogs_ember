@@ -4,7 +4,7 @@ import { send } from './api';
 import { Dialog, type DialogSpec, type Field } from './Dialog';
 import { DropList, SortableCard, collision, dropTarget, useDragSensors } from './dnd';
 import { useBoard } from './hooks';
-import { canDropTask, cellKey, findContainer, moveItem, parseCellKey, sumPoints, taskLists, taskMoveParams, trackerClass } from './logic';
+import { canDropTask, cellKey, findContainer, moveItem, parseCellKey, sumPoints, taskLists, taskMoveParams, trackerStyle } from './logic';
 import type { Item, StoryRow, TaskboardData } from './types';
 
 export function TaskboardApp({ url, base }: { url: string; base: string }) {
@@ -194,15 +194,11 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
               {stories.map((story) => (
                 <tr key={story.id} data-story={story.id}>
                   <th className={`rbx-story-cell ${story.closed ? 'rbx-closed' : ''}`}>
-                    <div className={`rbx-note ${trackerClass(story)}`}>
+                    <div className="rbx-note" style={trackerStyle(story)} title={story.tracker}>
                       <span className="rbx-idbar">
-                        <span className="rbx-assignee" title={labels.assignee}>
-                          {story.assignee ?? '-'}
-                        </span>
                         {story.remaining_hours !== null && <span title={labels.remaining_hours}>({story.remaining_hours}h)</span>}
                         <a href={story.url}>#{story.id}</a>
                       </span>
-                      <span className="rbx-tracker">{story.tracker}</span>
                       <span className="rbx-subject">{story.subject}</span>
                       <span className="rbx-status">{story.status}</span>
                       {can.create_tasks && story.can_add_task && (

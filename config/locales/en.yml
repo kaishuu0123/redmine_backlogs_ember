@@ -68,6 +68,7 @@ en:
   backlogs_story_follows_task_loose_explanation: "Note: all issue statuses require a valid %done between 0 and 100."
   backlogs_story_follows_task_status: "Story follows Task status"
   backlogs_story_settings: "Story and Task settings"
+  backlogs_tracker_color: "Color"
   backlogs_story_tracker: "Story trackers"
   backlogs_task: Task
   backlogs_task_tracker: "Task tracker"
@@ -117,6 +118,7 @@ en:
   label_backlogs_unconfigured: "You have not configured Backlogs yet. Please go to %{administration} > %{plugins}, then click on the %{configure} link for this plugin. Once you have set the fields, come back to this page to start using the tool."
   label_burndown: Burndown
   label_chart_options: "Chart Options"
+  label_rb_confirm_close_completed: "Close all sprints whose end date has passed and that have no open issues?"
   label_rb_multiline: "Multiline"
   label_rb_enable_autorefresh: "Enable auto-refresh"
   label_rb_disable_autorefresh: "Disable auto-refresh"

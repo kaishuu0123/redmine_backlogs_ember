@@ -4,7 +4,7 @@ import { type Params, getJson, send } from './api';
 import { Dialog, type DialogSpec, type Field } from './Dialog';
 import { DropList, SortableCard, collision, dropTarget, useDragSensors } from './dnd';
 import { readFlag, useBoard, writeFlag } from './hooks';
-import { type Lists, backlogKey, findContainer, matches, moveItem, storyMoveParams, sumPoints, trackerClass } from './logic';
+import { type Lists, backlogKey, findContainer, matches, moveItem, storyMoveParams, sumPoints, trackerStyle } from './logic';
 import type { Backlog, BacklogData, Item } from './types';
 
 const isoDate = (offset = 0) => {
@@ -180,6 +180,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
 
   // 期日を過ぎて未完了のチケットがないバージョンを閉じる (Redmine 本体の「完了したバージョンを終了」と同じ)
   function closeCompleted() {
+    if (!window.confirm(labels.confirm_close_completed)) return;
     void mutate(() => send('PUT', `${base}/sprints/${data!.project.identifier}/close_completed`)).then(() => closed && loadClosed());
   }
 
@@ -216,12 +217,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
                   {l.label}
                 </a>
               ))}
-              {backlog.kind === 'product' && can.close_completed && (
-            <button type="button" onClick={closeCompleted}>
-              {labels.close_completed}
-            </button>
-          )}
-          {backlog.can_close && (
+              {backlog.can_close && (
                 <button type="button" onClick={() => closeSprint(backlog)}>
                   {labels.close}
                 </button>
@@ -258,7 +254,9 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
               <SortableCard
                 key={story.id}
                 id={story.id}
-                className={`rbx-story ${trackerClass(story)} ${story.closed ? 'rbx-closed' : ''}`}
+                className={`rbx-story ${story.closed ? 'rbx-closed' : ''}`}
+                style={trackerStyle(story)}
+                title={story.tracker}
                 disabled={!can.update_stories || !story.editable}
                 onOpen={() => editStory(story)}
               >
@@ -276,11 +274,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
         <a href={story.url} className="rbx-id">
           #{story.id}
         </a>
-        <span className="rbx-tracker">{story.tracker}</span>
         <span className="rbx-subject">{story.subject}</span>
-        <span className="rbx-assignee" title={labels.assignee}>
-          {story.assignee ?? '-'}
-        </span>
         <span className="rbx-meta">
           {data!.settings.show_project_name && <em>{story.project}</em>}
           {data!.settings.show_priority && <em>{story.priority}</em>}
@@ -297,6 +291,11 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
         {can.create_sprints && (
           <button type="button" onClick={() => editSprint()}>
             {labels.new_sprint}
+          </button>
+        )}
+        {can.close_completed && (
+          <button type="button" onClick={closeCompleted}>
+            {labels.close_completed}
           </button>
         )}
         <input type="search" value={query} placeholder={labels.filter} aria-label={labels.filter} onChange={(e) => setQuery(e.target.value)} />
@@ -350,7 +349,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
           </div>
           <div>{renderBacklog(data.backlogs.product)}</div>
         </div>
-        <DragOverlay>{active && <div className={`rbx-story rbx-overlay ${trackerClass(active)}`}>{storyBody(active)}</div>}</DragOverlay>
+        <DragOverlay>{active && <div className="rbx-story rbx-overlay" style={trackerStyle(active)}>{storyBody(active)}</div>}</DragOverlay>
       </DndContext>
       {dialog && <Dialog spec={dialog} labels={labels} onClose={() => setDialog(null)} />}
     </>
