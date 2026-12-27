@@ -35,7 +35,10 @@
 .rbx-meta em { font-style: normal; font-size: 12px; }
 .rbx-meta b { min-width: 24px; text-align: center; color: var(--ink); background: #f2f4f7; border-radius: 10px; }
 .rbx-draggable { cursor: grab; touch-action: none; }
-.rbx-dragging { opacity: 0.35; }
+/* ドラッグ中の元の位置は、入る場所を示す点線の枠にする */
+.rbx li.rbx-dragging.rbx-draggable { border: 2px dashed var(--accent); background: color-mix(in srgb, var(--accent) 12%, white); box-shadow: none; }
+.rbx li.rbx-dragging > * { visibility: hidden; }
+.rbx-task.rbx-overlay { width: 100%; }
 .rbx-overlay { box-shadow: 0 8px 20px rgba(16, 24, 40, 0.2); cursor: grabbing; }
 .rbx-closed .rbx-subject { text-decoration: line-through; color: var(--muted); }
 .rbx-over { outline: 2px dashed var(--accent); outline-offset: -2px; }
@@ -56,20 +59,28 @@
 .rbx button.rbx-add { align-self: flex-start; width: 24px; height: 22px; padding: 0; color: var(--muted); background: #fff; border: 1px dashed #d0d5dd; border-radius: 6px; }
 
 .rbx-scroll { overflow: auto; max-height: 80vh; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
-.rbx-board { border-collapse: collapse; width: 100%; }
+/* ステータス列はカードの枚数に関係なく同じ幅にする */
+.rbx-board { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.rbx-board thead th:first-child { width: 221px; }
 .rbx-board th, .rbx-board td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); vertical-align: top; padding: 8px; }
 .rbx-board tr > :last-child { border-right: 0; }
 .rbx-board tbody tr:last-child > * { border-bottom: 0; }
 .rbx-board thead th { position: sticky; top: 0; vertical-align: middle; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--bg); z-index: 1; }
-.rbx-board td { min-width: 130px; height: 1px; }
-.rbx-story-cell { width: 220px; font-weight: normal; background: var(--bg); }
-.rbx ul.rbx-cell { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; min-height: 112px; height: 100%; }
+.rbx-board td { height: 1px; }
+.rbx-story-cell { font-weight: normal; background: var(--bg); }
+/* 付箋は常に2列。列が狭いときは付箋のほうを縮める */
+.rbx ul.rbx-cell { display: grid; grid-template-columns: repeat(2, minmax(0, 140px)); align-content: start; gap: 6px; min-height: 112px; height: 100%; }
+.rbx-board td { padding: 8px 6px; }
+.rbx-cell .rbx-task { width: auto; min-width: 0; overflow-wrap: anywhere; }
+.rbx-cell .rbx-task { padding: 6px; }
+.rbx-cell .rbx-task .rbx-assignee { min-width: 0; max-width: calc(100% - 24px); }
 .rbx-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: flex; align-items: flex-start; justify-content: center; z-index: 1000; overflow: auto; padding: 5vh 12px; }
 .rbx-dialog { background: #fff; border-radius: 6px; padding: 16px 20px; width: min(560px, 100%); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
 .rbx-field { display: block; margin-bottom: 8px; }
 .rbx-field > span { display: block; font-weight: bold; margin-bottom: 2px; }
 .rbx-field input, .rbx-field textarea, .rbx-field select { width: 100%; }
 .rbx-actions { display: flex; gap: 8px; }
+.rbx .rbx-actions .rbx-action { margin-left: auto; order: 1; }
 
 /* サーバー側で描画する画面 */
 .score { text-align: center; min-width: 2em; font-size: large; display: inline-block; }
@@ -100,6 +111,10 @@
 .rbx-inline select, .rbx-toolbar select { padding-right: 24px; cursor: pointer; }
 .rbx-inline input[type='text'] { flex: 1; min-width: 12em; }
 .rbx-inline .rbx-field-story_points { width: 5em; }
+.rbx-inline-actions { display: flex; flex-basis: 100%; justify-content: flex-end; gap: 6px; }
+/* Redmine は submit ボタンだけ別の装飾をするので、大きさを揃える */
+.rbx .rbx-inline-actions button, .rbx .rbx-actions button { appearance: none; height: 30px; min-width: 6.5em; margin: 0; padding: 0 12px; line-height: 28px; }
+.rbx .rbx-inline-actions button { height: 24px; min-width: 7em; padding: 0 10px; font-size: 12px; line-height: 22px; }
 .rbx-backlog header.rbx-editing { height: auto; min-height: 42px; padding-top: 6px; padding-bottom: 6px; }
 .rbx-backlog header input[type='text'] { font-weight: 600; }
 .rbx-subject, .rbx-meta [data-field], .rbx-dates span { cursor: text; }

@@ -1,8 +1,11 @@
 import {
   type CollisionDetection,
   type DragEndEvent,
+  type DragOverEvent,
+  type DragStartEvent,
   KeyboardSensor,
   PointerSensor,
+  closestCenter,
   closestCorners,
   pointerWithin,
   useDroppable,
@@ -11,7 +14,9 @@ import {
 } from '@dnd-kit/core';
 import { SortableContext, sortableKeyboardCoordinates, useSortable, rectSortingStrategy, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import type { CSSProperties, ReactNode } from 'react';
+import { type CSSProperties, type ReactNode, useRef, useState } from 'react';
+import { type Lists, findContainer, moveItem } from './logic';
+import type { Item } from './types';
 
 export function useDragSensors() {
   return useSensors(
@@ -30,11 +35,17 @@ export const collision: CollisionDetection = (args) => {
   const hits = pointerWithin(args);
   if (hits.length === 0) return closestCorners(args);
   const items = hits.filter((h) => typeof h.id === 'number');
-  return items.length ? items : hits;
+  if (items.length) return items;
+  // カードの隙間や余白では、そのコンテナ内で一番近いカードを対象にする (先頭に置きやすくする)
+  const inside = args.droppableContainers.filter((c) => c.data.current?.sortable?.containerId === hits[0].id);
+  const p = args.pointerCoordinates;
+  if (!p || inside.length === 0) return hits;
+  const collisionRect = { top: p.y, bottom: p.y, left: p.x, right: p.x, width: 0, height: 0 };
+  return closestCenter({ ...args, collisionRect, droppableContainers: inside });
 };
 
 /** ドロップ先のコンテナ、対象の項目、その後ろに入れるかを求める */
-export function dropTarget(event: DragEndEvent, lists: Record<string, { id: number }[]>, grid = false) {
+export function dropTarget(event: DragEndEvent | DragOverEvent, lists: Record<string, { id: number }[]>, grid = false) {
   const { active, over } = event;
   if (!over) return null;
   if (typeof over.id === 'string') return { to: over.id, overId: null, after: true };
@@ -47,14 +58,72 @@ export function dropTarget(event: DragEndEvent, lists: Record<string, { id: numb
   const rect = active.rect.current.translated;
   let after = false;
   if (rect) {
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
+    // マウス操作ではポインタの位置、キーボード操作ではカードの中心で判定する
+    const start = event.activatorEvent as Partial<PointerEvent>;
+    const x = start.clientX === undefined ? rect.left + rect.width / 2 : start.clientX + event.delta.x;
+    const y = start.clientY === undefined ? rect.top + rect.height / 2 : start.clientY + event.delta.y;
     // 横並びの場合は、同じ行にあれば左右で判定する
     after = grid
       ? y > over.rect.top + over.rect.height || (y >= over.rect.top && x > over.rect.left + over.rect.width / 2)
       : y > over.rect.top + over.rect.height / 2;
   }
   return { to, overId, after };
+}
+
+/**
+ * ドラッグ中は移動先に仮置きして、どこに入るかを見せる。
+ * 返り値の view を描画し、drop で確定後の並びを受け取る。
+ */
+export function useDragPreview(canDrop: (item: Item, key: string, from: string) => boolean, grid = false) {
+  const [dragging, setDragging] = useState<number | null>(null);
+  const [preview, setPreview] = useState<Lists | null>(null);
+  // 仮置きで画面が組み変わると、ポインタが動かなくても対象が変わって往復することがある
+  const movedAt = useRef('');
+
+  function reset() {
+    setDragging(null);
+    setPreview(null);
+    movedAt.current = '';
+  }
+
+  function move(event: DragEndEvent | DragOverEvent, lists: Lists) {
+    const id = Number(event.active.id);
+    const current = preview ?? lists;
+    const at = findContainer(current, id);
+    const from = findContainer(lists, id);
+    const target = dropTarget(event, current, grid);
+    if (!target || !at || !from) return null;
+    const item = lists[from].find((i) => i.id === id)!;
+    if (target.to !== from && !canDrop(item, target.to, from)) return null;
+    return { id, current, at, from, target };
+  }
+
+  return {
+    dragging,
+    view: (lists: Lists) => preview ?? lists,
+    onDragStart: (event: DragStartEvent) => setDragging(Number(event.active.id)),
+    onDragCancel: reset,
+    onDragOver(event: DragOverEvent, lists: Lists) {
+      const pointer = `${event.delta.x},${event.delta.y}`;
+      if (pointer === movedAt.current) return;
+      const m = move(event, lists);
+      // 同じコンテナ内の並びは dnd-kit が見せるので、コンテナが変わるときだけ仮置きする
+      if (m && m.target.to === m.at) return;
+      movedAt.current = pointer;
+      setPreview(m && moveItem(m.current, m.id, m.target.to, m.target.overId, m.target.after));
+    },
+    drop(event: DragEndEvent, lists: Lists) {
+      const m = move(event, lists);
+      reset();
+      if (!m) return null;
+      // コンテナの余白で離した場合は、仮置きの位置のままにする
+      const keep = m.target.to === m.at && m.target.overId === null;
+      const next = keep ? m.current : moveItem(m.current, m.id, m.target.to, m.target.overId, m.target.after);
+      const to = findContainer(next, m.id)!;
+      if (to === m.from && next[to].every((item, i) => item.id === lists[to][i]?.id)) return null;
+      return { id: m.id, next, from: m.from, to };
+    },
+  };
 }
 
 export function DropList(props: { id: string; ids: number[]; className: string; disabled?: boolean; grid?: boolean; children: ReactNode }) {

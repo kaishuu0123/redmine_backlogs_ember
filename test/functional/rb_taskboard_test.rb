@@ -31,6 +31,30 @@ class RbTaskboardTest < Redmine::IntegrationTest
     assert_no_match(/translation[_ ]missing/i, response.body)
   end
 
+  test 'warns when the task tracker is not ready' do
+    assert_equal [], data['warnings']
+
+    tracker = Tracker.find(RbTask.tracker)
+    WorkflowTransition.where(:tracker_id => tracker.id).delete_all
+    @project.trackers.delete(tracker)
+    assert_equal 2, data['warnings'].size
+  end
+
+  test 'the task dialog fields are saved to the task and to a time entry' do
+    Setting.plugin_redmine_backlogs = Setting.plugin_redmine_backlogs.merge('timelog_from_taskboard' => 'enabled')
+    Role.find(1).add_permission!(:log_time)
+    assert_difference 'TimeEntry.count' do
+      put "/rb/task/#{@task.id}", :params => { :project_id => @project.id, :subject => 'S', :description => 'D', :assigned_to_id => '2',
+                                              :remaining_hours => '4', :time_entry_hours => '1.5', :time_entry_comments => 'C',
+                                              :time_entry_spent_on => '2026-01-02' }
+    end
+    assert_response :success
+    @task.reload
+    assert_equal ['S', 'D', 2, 4.0], [@task.subject, @task.description, @task.assigned_to_id, @task.remaining_hours]
+    entry = TimeEntry.order(:id).last
+    assert_equal [@task.id, 1.5, 'C', Date.new(2026, 1, 2), 2], [entry.issue_id, entry.hours, entry.comments, entry.spent_on, entry.user_id]
+  end
+
   test 'current sprint redirect' do
     get "/rb/projects/#{@project.identifier}/taskboard"
     assert_redirected_to "/rb/taskboards/#{@sprint.id}"

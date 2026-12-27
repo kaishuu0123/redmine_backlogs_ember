@@ -17,7 +17,7 @@ module RbJsonHelper
     :start_date => :field_start_date, :end_date => :field_effective_date,
     :release_start_date => :field_release_start_date, :release_end_date => :field_release_end_date,
     :time_entry_hours => :field_hours, :time_entry_comments => :field_comments,
-    :time_entry_spent_on => :field_spent_on, :time_entry_user => :field_user,
+    :time_entry_spent_on => :label_rb_work_date, :log_time => :button_log_time, :time_entry_user => :field_user,
     :blocks => :field_blocks, :velocity => :label_velocity,
     :save => :button_save, :cancel => :button_cancel, :create => :button_create,
     :edit => :button_edit, :open_issue => :label_rb_open_issue, :close => :button_close,

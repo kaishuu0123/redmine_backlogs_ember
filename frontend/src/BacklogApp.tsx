@@ -5,9 +5,9 @@ import { CheckMenu } from './CheckMenu';
 import type { Field } from './Dialog';
 import { IdLink } from './IdLink';
 import { InlineForm } from './Inline';
-import { DropList, SortableCard, collision, dropTarget, useDragSensors } from './dnd';
+import { DropList, SortableCard, collision, useDragPreview, useDragSensors } from './dnd';
 import { readFlag, useBoard, writeFlag } from './hooks';
-import { type Lists, backlogKey, findContainer, matches, moveItem, storyMoveParams, sumPoints, trackerStyle } from './logic';
+import { type Lists, backlogKey, findContainer, matches, storyMoveParams, sumPoints, trackerStyle } from './logic';
 import type { Backlog, BacklogData, Item } from './types';
 
 const isoDate = (offset = 0) => {
@@ -33,7 +33,11 @@ const readList = (key: string): string[] => {
 export function BacklogApp({ url, base }: { url: string; base: string }) {
   const [editing, setEditing] = useState<Editing | null>(null);
   const [hidden, setHidden] = useState<string[] | null>(null);
-  const [dragging, setDragging] = useState<number | null>(null);
+  const drag = useDragPreview((story, key) => {
+    const target = data && [...data.backlogs.sprints, ...data.backlogs.releases, data.backlogs.product, ...(closed ?? [])].find((x) => backlogKey(x) === key);
+    return !!target && target.accepts_project_ids.includes(story.project_id);
+  });
+  const dragging = drag.dragging;
   const [query, setQuery] = useState('');
   const [multiline, setMultiline] = useState(() => readFlag('rbx-multiline'));
   const [closed, setClosed] = useState<Backlog[] | null>(null);
@@ -77,17 +81,12 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   }
 
   function onDragEnd(event: DragEndEvent) {
-    setDragging(null);
-    const id = Number(event.active.id);
-    const target = dropTarget(event, lists);
-    const from = findContainer(lists, id);
-    if (!target || !from || !data) return;
-    const next = moveItem(lists, id, target.to, target.overId, target.after);
-    if (next === lists) return;
-    if (from === target.to && next[from].every((item, i) => item.id === lists[from][i]?.id)) return;
+    const moving = drag.drop(event, lists);
+    if (!moving || !data) return;
+    const { id, next, from } = moving;
 
-    const to = byKey.get(target.to)!;
-    const params = storyMoveParams(to, next[target.to], id, from !== target.to);
+    const to = byKey.get(moving.to)!;
+    const params = storyMoveParams(to, next[moving.to], id, from !== moving.to);
     const apply = (b: Backlog) => ({ ...b, stories: next[backlogKey(b)] ?? b.stories });
     setData({
       ...data,
@@ -301,9 +300,9 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
             {sumPoints(backlog.stories)}
           </span>
         </header>
-        <DropList id={key} ids={backlog.stories.map((s) => s.id)} className="rbx-stories" disabled={refused}>
+        <DropList id={key} ids={(drag.view(lists)[key] ?? backlog.stories).map((s) => s.id)} className="rbx-stories" disabled={refused}>
           {newStoryHere && data!.new_story_position === 'top' && newStoryForm(backlog)}
-          {backlog.stories
+          {(drag.view(lists)[key] ?? backlog.stories)
             .filter((s) => matches(s, query))
             .map((story) =>
               editing?.type === 'story' && editing.id === story.id ? (
@@ -406,8 +405,9 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
       <DndContext
         sensors={sensors}
         collisionDetection={collision}
-        onDragStart={(e) => setDragging(Number(e.active.id))}
-        onDragCancel={() => setDragging(null)}
+        onDragStart={drag.onDragStart}
+        onDragOver={(e) => drag.onDragOver(e, lists)}
+        onDragCancel={drag.onDragCancel}
         onDragEnd={onDragEnd}
       >
         <div className={`rbx-columns ${multiline ? 'rbx-multiline' : ''} ${showLeft && showRight ? '' : 'rbx-single'}`}>

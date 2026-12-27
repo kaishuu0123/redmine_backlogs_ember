@@ -16,6 +16,7 @@ export interface DialogSpec {
   title: string;
   fields: Field[];
   link?: { url: string; label: string };
+  action?: { label: string; onClick: () => void };
   /** 保存不可の場合は省略する */
   submit?: (changed: Params, values: Record<string, string>) => Promise<boolean>;
 }
@@ -84,6 +85,11 @@ export function Dialog({ spec, labels, onClose }: { spec: DialogSpec; labels: La
           {spec.submit && (
             <button type="submit" disabled={busy}>
               {labels.save}
+            </button>
+          )}
+          {spec.action && (
+            <button type="button" className="rbx-action" onClick={spec.action.onClick}>
+              {spec.action.label}
             </button>
           )}
           <button type="button" onClick={onClose}>

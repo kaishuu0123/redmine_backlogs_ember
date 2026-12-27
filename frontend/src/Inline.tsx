@@ -76,12 +76,15 @@ export function InlineForm(props: {
           <input key={f.name} type={f.type} step={f.type === 'number' ? 'any' : undefined} className={`rbx-field-${f.name}`} {...common} />
         );
       })}
-      <button type="submit" disabled={busy}>
-        {props.labels.save}
-      </button>
-      <button type="button" onClick={props.onClose}>
-        {props.labels.cancel}
-      </button>
+      {/* 元の画面と同じく、ボタンは 2 行目に置く */}
+      <div className="rbx-inline-actions">
+        <button type="submit" disabled={busy}>
+          {props.labels.save}
+        </button>
+        <button type="button" onClick={props.onClose}>
+          {props.labels.cancel}
+        </button>
+      </div>
     </form>
   );
 }

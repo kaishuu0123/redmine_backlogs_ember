@@ -101,8 +101,10 @@ export interface TaskboardData {
   sprint: Sprint;
   statuses: Status[];
   default_status_id: number;
+  warnings: string[];
   stories: StoryRow[];
   user_id: number;
+  user_name: string;
   users: User[];
   can: {
     create_tasks: boolean;

@@ -4,16 +4,24 @@ import { send } from './api';
 import { CheckMenu } from './CheckMenu';
 import { Dialog, type DialogSpec, type Field } from './Dialog';
 import { IdLink } from './IdLink';
-import { DropList, SortableCard, collision, dropTarget, useDragSensors } from './dnd';
+import { DropList, SortableCard, collision, useDragPreview, useDragSensors } from './dnd';
 import { useBoard } from './hooks';
-import { canDropTask, cellKey, findContainer, moveItem, parseCellKey, sumPoints, taskLists, taskMoveParams, trackerStyle, type TaskFilter, showAll, storyVisible, taskVisible } from './logic';
+import { canDropTask, cellKey, parseCellKey, sumPoints, taskLists, taskMoveParams, trackerStyle, type TaskFilter, showAll, storyVisible, taskVisible } from './logic';
 import type { Item, StoryRow, TaskboardData } from './types';
+
+/** 今日の日付 (ブラウザの現地時刻) を yyyy-mm-dd で返す */
+function today(): string {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
 
 export function TaskboardApp({ url, base }: { url: string; base: string }) {
   const [dialog, setDialog] = useState<DialogSpec | null>(null);
-  const [dragging, setDragging] = useState<number | null>(null);
+  const [timeDialog, setTimeDialog] = useState<DialogSpec | null>(null);
+  const drag = useDragPreview((task, key) => canDropTask(task, key, data?.stories ?? []), true);
+  const dragging = drag.dragging;
   const [filter, setFilter] = useState<TaskFilter>(showAll);
-  const { data, setData, error, reload, mutate, auto, toggleAuto, flashed } = useBoard<TaskboardData>(`${url}/data`, dialog !== null || dragging !== null);
+  const { data, setData, error, reload, mutate, auto, toggleAuto, flashed } = useBoard<TaskboardData>(`${url}/data`, dialog !== null || timeDialog !== null || dragging !== null);
   const sensors = useDragSensors();
 
   if (!data) return <p className={error ? 'rbx-error' : 'rbx-loading'}>{error ?? '...'}</p>;
@@ -21,6 +29,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
   const lists = taskLists(stories, statuses.map((s) => s.id));
   const tasks = stories.flatMap((s) => s.tasks);
   const active = tasks.find((t) => t.id === dragging);
+  const shown = drag.view(lists);
   const me = data.users.find((u) => u.me);
   const tooltipUrl = (id: number) => `${base}/story/tooltip/${id}?project_id=${data.project.id}`;
   function toggleFilter(key: string) {
@@ -34,17 +43,13 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
   }
 
   function onDragEnd(event: DragEndEvent) {
-    setDragging(null);
-    const task = tasks.find((t) => t.id === Number(event.active.id));
-    const target = dropTarget(event, lists, true);
-    if (!task || !target || !data || !canDropTask(task, target.to, stories)) return;
-    const from = findContainer(lists, task.id)!;
-    const next = moveItem(lists, task.id, target.to, target.overId, target.after);
-    if (next === lists) return;
-    if (from === target.to && next[from].every((item, i) => item.id === lists[from][i]?.id)) return;
+    const moving = drag.drop(event, lists);
+    const task = tasks.find((t) => t.id === moving?.id);
+    if (!moving || !task || !data) return;
+    const { next, to } = moving;
 
-    const params = taskMoveParams(task, target.to, next[target.to]);
-    const cell = parseCellKey(target.to)!;
+    const params = taskMoveParams(task, to, next[to]);
+    const cell = parseCellKey(to)!;
     const moved = { ...task, status_id: cell.statusId, parent_id: cell.storyId };
     setData({
       ...data,
@@ -61,6 +66,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
   function commonFields(item: Item | null): Field[] {
     return [
       { name: 'subject', label: labels.subject, type: 'text', value: item?.subject ?? '', required: true },
+      { name: 'description', label: labels.description, type: 'textarea', value: item?.description ?? '' },
       {
         name: 'assigned_to_id',
         label: labels.assignee,
@@ -69,27 +75,32 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
         options: [{ value: '', label: '-' }, ...data!.users.map((u) => ({ value: String(u.id), label: u.name }))],
       },
       { name: 'remaining_hours', label: labels.remaining_hours, type: 'number', value: String(item?.remaining_hours ?? '') },
-      { name: 'description', label: labels.description, type: 'textarea', value: item?.description ?? '' },
     ];
   }
 
-  function timeFields(): Field[] {
-    if (!can.log_time) return [];
+  /** 作業時間はチケットとは別の記録なので、専用のダイアログにする */
+  function logTime(task: Item) {
     const fields: Field[] = [
-      { name: 'time_entry_hours', label: labels.time_entry_hours, type: 'number', value: '' },
+      { name: 'time_entry_hours', label: labels.time_entry_hours, type: 'number', value: '', required: true },
       { name: 'time_entry_comments', label: labels.time_entry_comments, type: 'text', value: '' },
-      { name: 'time_entry_spent_on', label: labels.time_entry_spent_on, type: 'date', value: '' },
+      { name: 'time_entry_spent_on', label: labels.time_entry_spent_on, type: 'date', value: today() },
     ];
     if (can.log_time_for_others) {
       fields.push({
         name: 'time_entry_user_id',
         label: labels.time_entry_user,
         type: 'select',
-        value: String(me?.id ?? ''),
-        options: data!.users.map((u) => ({ value: String(u.id), label: u.name })),
+        value: String(data!.user_id),
+        // メンバーでない管理者なども、自分を選べるようにする
+        options: [...(me ? [] : [{ id: data!.user_id, name: data!.user_name }]), ...data!.users].map((u) => ({ value: String(u.id), label: u.name })),
       });
     }
-    return fields;
+    setTimeDialog({
+      title: `${labels.log_time}: #${task.id} ${task.subject}`,
+      fields,
+      submit: (_, values) =>
+        mutate(() => send('PUT', `${base}/task/${task.id}`, { ...values, project_id: data!.project.id })),
+    });
   }
 
   function newTask(story: StoryRow) {
@@ -103,22 +114,17 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
 
   function editTask(task: Item) {
     const full = can.update_tasks && task.editable;
-    const fields = [...commonFields(task), ...timeFields()].map((f) =>
+    const fields = commonFields(task).map((f) =>
       !full && f.name !== 'remaining_hours' ? { ...f, disabled: true } : f,
     );
     setDialog({
       title: `${task.tracker} #${task.id}`,
       link: { url: task.url, label: labels.open_issue },
+      action: can.log_time && (full || can.update_remaining_hours) ? { label: labels.log_time, onClick: () => logTime(task) } : undefined,
       fields,
       submit:
         full || can.update_remaining_hours
-          ? (changed, values) => {
-              // 作業時間を記録する場合は関連項目をまとめて送る
-              const time = values.time_entry_hours || values.time_entry_comments
-                ? Object.fromEntries(Object.entries(values).filter(([k, v]) => k.startsWith('time_entry_') && v))
-                : {};
-              return mutate(() => send('PUT', `${base}/task/${task.id}`, { ...changed, ...time, project_id: data!.project.id }));
-            }
+          ? (changed) => mutate(() => send('PUT', `${base}/task/${task.id}`, { ...changed, project_id: data!.project.id }))
           : undefined,
     });
   }
@@ -190,18 +196,24 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
           {labels.error}: {error}
         </p>
       )}
+      {data.warnings.map((w) => (
+        <p key={w} className="rbx-error" role="alert">
+          {w}
+        </p>
+      ))}
 
       {stories.length === 0 && <p className="nodata">{labels.no_data}</p>}
 
       <DndContext
         sensors={sensors}
         collisionDetection={collision}
-        onDragStart={(e) => setDragging(Number(e.active.id))}
-        onDragCancel={() => setDragging(null)}
+        onDragStart={drag.onDragStart}
+        onDragOver={(e) => drag.onDragOver(e, lists)}
+        onDragCancel={drag.onDragCancel}
         onDragEnd={onDragEnd}
       >
         <div className="rbx-scroll">
-          <table className="rbx-board">
+          <table className="rbx-board" style={{ minWidth: 221 + data.statuses.length * 188 }}>
             <thead>
               <tr>
                 <th>{labels.story_points}: {sumPoints(stories)}</th>
@@ -235,12 +247,12 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
                       <td key={status.id}>
                         <DropList
                           id={key}
-                          ids={lists[key].map((t) => t.id)}
+                          ids={shown[key].map((t) => t.id)}
                           className="rbx-cell"
                           grid
                           disabled={!!active && !canDropTask(active, key, stories)}
                         >
-                          {lists[key].filter((task) => taskVisible(task, filter)).map((task) => (
+                          {shown[key].filter((task) => taskVisible(task, filter)).map((task) => (
                             <SortableCard
                               key={task.id}
                               id={task.id}
@@ -264,6 +276,8 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
         <DragOverlay>{active && <div className="rbx-task rbx-overlay">{card(active)}</div>}</DragOverlay>
       </DndContext>
       {dialog && <Dialog spec={dialog} labels={labels} onClose={() => setDialog(null)} />}
+      {/* 編集中の内容を残せるように、編集ダイアログの上に重ねる */}
+      {timeDialog && <Dialog spec={timeDialog} labels={labels} onClose={() => setTimeDialog(null)} />}
     </>
   );
 }

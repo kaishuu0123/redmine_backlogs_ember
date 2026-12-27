@@ -16,6 +16,7 @@ class RbTaskboardsController < RbApplicationController
       :sprint => rb_sprint_json(@sprint),
       :statuses => rb_statuses_json([tracker]),
       :default_status_id => tracker.default_status_id,
+      :warnings => tracker_warnings(tracker),
       :stories => stories.map { |story|
         rb_issue_json(story).merge(
           :tasks => story.children.visible.where(:tracker_id => tracker.id).order(:lft).map { |t| rb_issue_json(t) },
@@ -23,6 +24,7 @@ class RbTaskboardsController < RbApplicationController
         )
       },
       :user_id => User.current.id,
+      :user_name => User.current.name,
       :users => rb_users_json(@project),
       :can => {
         :create_tasks => User.current.allowed_to?(:create_tasks, @project),
@@ -50,6 +52,14 @@ class RbTaskboardsController < RbApplicationController
   end
 
   private
+
+  # タスク用トラッカーの設定不足は、列が出ない・タスクを追加できない原因になるので画面で知らせる
+  def tracker_warnings(tracker)
+    warnings = []
+    warnings << l(:error_rb_task_tracker_no_workflow, :tracker => tracker.name) if tracker.issue_statuses.empty?
+    warnings << l(:error_rb_task_tracker_disabled, :tracker => tracker.name) unless @project.trackers.include?(tracker)
+    warnings
+  end
 
   def sprint_links
     links = [{ :label => l(:label_backlogs), :url => rbx_path('master_backlog', @project.identifier) }]
