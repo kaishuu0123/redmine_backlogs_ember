@@ -226,8 +226,8 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
                   <th className={`rbx-story-cell ${story.closed ? 'rbx-closed' : ''}`}>
                     <div className={`rbx-note ${flashed.has(story.id) ? 'rbx-flash' : ''}`} style={trackerStyle(story)} title={story.tracker}>
                       <span className="rbx-idbar">
-                        {story.remaining_hours !== null && <span title={labels.remaining_hours}>({story.remaining_hours}h)</span>}
                         <IdLink id={story.id} url={story.url} tooltipUrl={tooltipUrl(story.id)} />
+                        {story.remaining_hours !== null && <span title={labels.remaining_hours}>({story.remaining_hours}h)</span>}
                       </span>
                       <span className="rbx-subject">{story.subject}</span>
                       <span className="rbx-status">{story.status}</span>

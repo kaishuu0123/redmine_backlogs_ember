@@ -9,7 +9,7 @@
 .rbx button { cursor: pointer; }
 .rbx-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; align-items: start; }
 .rbx-backlog { margin-bottom: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
-.rbx-backlog header { display: flex; gap: 10px; align-items: center; height: 36px; padding: 0 10px 0 10px; background: var(--bg); border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
+.rbx-backlog header { display: flex; gap: 10px; align-items: center; height: 44px; padding: 0 10px 0 12px; background: var(--bg); border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
 .rbx-backlog header h3 { margin: 0; flex: 1; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rbx button.rbx-title { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; }
 .rbx-menu { position: relative; display: flex; }
@@ -53,7 +53,6 @@
 .rbx-task { width: 112px; min-height: 112px; border-top: 4px solid var(--user, #98a2b3); background: color-mix(in srgb, var(--user, #98a2b3) 16%, white); }
 .rbx-note { width: 200px; background: color-mix(in srgb, var(--tracker) 14%, white); border-color: color-mix(in srgb, var(--tracker) 30%, white); border-left: 4px solid var(--tracker); }
 .rbx-idbar { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
-.rbx-note .rbx-idbar { justify-content: flex-end; }
 .rbx-task .rbx-subject, .rbx-note .rbx-subject { flex: 1; }
 .rbx-task .rbx-assignee { max-width: 72px; font-size: 12px; font-weight: 600; }
 .rbx-status, .rbx-priority { font-size: 12px; color: var(--muted); }
@@ -119,7 +118,7 @@
 /* Redmine は submit ボタンだけ別の装飾をするので、大きさを揃える */
 .rbx .rbx-inline-actions button, .rbx .rbx-actions button { appearance: none; height: 30px; min-width: 6.5em; margin: 0; padding: 0 12px; line-height: 28px; }
 .rbx .rbx-inline-actions button { height: 24px; min-width: 7em; padding: 0 10px; font-size: 13px; line-height: 22px; }
-.rbx-backlog header.rbx-editing { height: auto; min-height: 36px; padding-top: 5px; padding-bottom: 5px; }
+.rbx-backlog header.rbx-editing { height: auto; min-height: 44px; padding-top: 5px; padding-bottom: 5px; }
 .rbx-backlog header input[type='text'] { font-weight: 600; }
 .rbx-subject, .rbx-meta [data-field], .rbx-dates span { cursor: text; }
 
@@ -131,7 +130,11 @@
 .rbx-check-menu legend { font-size: 12px; color: var(--muted); }
 .rbx-check-menu label { display: flex; gap: 6px; align-items: center; padding: 3px 0; white-space: nowrap; }
 .rbx-check-menu p { display: flex; gap: 6px; margin: 0 0 8px; }
-.rbx-toolbar .rbx-check-menu:first-of-type:nth-child(2) > div { left: 0; right: auto; }
+/* かんばん: 左に戻る、右に表示の操作（バックログ画面と同じ並び） */
+.rbx-toolbar .rbx-links + .rbx-check-menu { margin-left: auto; }
+.rbx .rbx-toolbar .rbx-links a { padding: 5px 12px; border: 1px solid #d0d5dd; border-radius: 6px; background: #fff; color: var(--ink); white-space: nowrap; }
+.rbx .rbx-toolbar .rbx-links a::before { content: '← '; }
+.rbx .rbx-toolbar .rbx-links a:hover { background: var(--line); text-decoration: none; }
 .rbx-columns.rbx-single { grid-template-columns: 1fr; }
 
 /* チケット番号の詳細 */
