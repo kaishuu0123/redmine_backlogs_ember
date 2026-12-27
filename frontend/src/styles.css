@@ -7,7 +7,7 @@
 .rbx-error { background: #fdd; border: 1px solid #c33; padding: 6px 10px; }
 /* 配置は作り直す前の画面に合わせ、装飾は平らにする */
 .rbx-tooltip, .rbx { --line: #e4e7ec; --muted: #667085; --ink: #1d2939; --bg: #f7f8fa; --accent: #2e6fdb; --shadow: 0 1px 2px rgba(16, 24, 40, 0.08); color: var(--ink); font-size: 13px; }
-.rbx button:not(.rbx-title, .rbx-menu-toggle, .rbx-add), .rbx-toolbar input, .rbx-toolbar select { padding: 5px 12px; border: 1px solid #d0d5dd; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; }
+.rbx button:not(.rbx-title, .rbx-menu-toggle, .rbx-add), .rbx-toolbar input, .rbx-toolbar select { padding: 5px 12px; border: 1px solid #d0d5dd; border-radius: 6px; background-color: #fff; color: var(--ink); font: inherit; }
 .rbx button { cursor: pointer; }
 .rbx-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; align-items: start; }
 .rbx-backlog { margin-bottom: 16px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
@@ -96,7 +96,8 @@
 /* その場編集 */
 .rbx-editing.rbx-story { cursor: default; }
 .rbx-inline { display: flex; flex: 1; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
-.rbx-inline input, .rbx-inline select { padding: 4px 6px; border: 1px solid #d0d5dd; border-radius: 6px; background: #fff; font: inherit; }
+.rbx-inline input, .rbx-inline select { padding: 4px 6px; border: 1px solid #d0d5dd; border-radius: 6px; background-color: #fff; font: inherit; }
+.rbx-inline select, .rbx-toolbar select { padding-right: 24px; cursor: pointer; }
 .rbx-inline input[type='text'] { flex: 1; min-width: 12em; }
 .rbx-inline .rbx-field-story_points { width: 5em; }
 .rbx-backlog header.rbx-editing { height: auto; min-height: 42px; padding-top: 6px; padding-bottom: 6px; }
