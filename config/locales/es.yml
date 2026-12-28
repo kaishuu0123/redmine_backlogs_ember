@@ -60,9 +60,7 @@ es:
   backlogs_story: Historia
   backlogs_story_close_status: "Estado para cerrar la historia automáticamente"
   backlogs_story_follow_task_status_close: "Cerrar cuando todas las tareas están cerradas"
-  backlogs_story_follow_task_status_loose: "El ratio de tareas hechas de media es holgado"
   backlogs_story_follow_task_status_nil: Deshabilitado
-  backlogs_story_follows_task_loose_explanation: "Nota: todos los estados de las tareas requieren un % hecho válido entre 0 y 100."
   backlogs_story_follows_task_status: "La historia hereda el estado de la tarea"
   backlogs_story_settings: "Configuración de historia y tarea"
   backlogs_story_tracker: "Seguimiento de historias"

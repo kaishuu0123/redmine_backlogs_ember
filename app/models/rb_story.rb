@@ -298,43 +298,19 @@ class RbStory < Issue
     return bd
   end
 
+  # タスクがすべて完了したら、ストーリーを指定のステータスにする。
+  # 以前の「ゆるく反映」(loose) の設定が残っている環境も、この動きにする
   def story_follow_task_state
-    return if Setting.plugin_redmine_backlogs[:story_follow_task_status] != 'close' && Setting.plugin_redmine_backlogs[:story_follow_task_status] != 'loose'
-    return if self.status.is_closed? #bail out if we are closed
+    return unless %w(close loose).include?(Setting.plugin_redmine_backlogs[:story_follow_task_status])
+    return if self.status.is_closed?
 
-    self.reload #we might be stale at this point
-    case Setting.plugin_redmine_backlogs[:story_follow_task_status]
-      when 'close'
-        set_closed_status_if_following_to_close
-      when 'loose'
-        avg_ratio = tasks.map{|task| task.status.default_done_ratio.to_f }.sum / tasks.length # #837 coerce to float, nil counts for 0.0
-        #find status near avg_ratio
-        #find the status allowed, order by position, with nearest default_done_ratio not higher then avg_ratio
-        new_st = nil
-        self.new_statuses_allowed_to.each{|status|
-          new_st = status if status.default_done_ratio.to_f <= avg_ratio # #837 use to_f for comparison of number OR nil
-          break if status.default_done_ratio.to_f > avg_ratio
-        }
-        #set status and good.
-        self.journalized_update_attributes :status_id => new_st.id if new_st
-        set_closed_status_if_following_to_close
+    status_id = Setting.plugin_redmine_backlogs[:story_close_status_id].to_i
+    return if status_id == 0
 
-        #calculate done_ratio weighted from tasks
-        recalculate_attributes_for(self.id) unless Issue.use_status_for_done_ratio?
-      else
+    self.reload # we might be stale at this point
+    return unless tasks.all? { |task| task.status.is_closed? }
 
-    end
-  end
-
-  def set_closed_status_if_following_to_close
-        status_id = Setting.plugin_redmine_backlogs[:story_close_status_id]
-        unless status_id.nil? || status_id.to_i == 0
-          # bail out if something is other than closed.
-          tasks.each{|task|
-            return unless task.status.is_closed?
-          }
-          self.journalized_update_attributes :status_id => status_id.to_i #update, but no need to position
-        end
+    self.journalized_update_attributes :status_id => status_id # no need to position
   end
 
   def descendants(*args)

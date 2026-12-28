@@ -154,23 +154,17 @@
 
 <p>
   <%= content_tag(:label, l(:backlogs_story_follows_task_status)) %>
-  <%= radio_button_tag("settings[story_follow_task_status]", 'nil',
-      Backlogs.setting[:story_follow_task_status].nil? || Backlogs.setting[:story_follow_task_status] == 'nil') %><%= l(:backlogs_story_follow_task_status_nil) %>
+  <% follow = %w(close loose).include?(Backlogs.setting[:story_follow_task_status]) %>
+  <%= radio_button_tag("settings[story_follow_task_status]", 'nil', !follow) %><%= l(:backlogs_story_follow_task_status_nil) %>
   <br />
-  <%= radio_button_tag("settings[story_follow_task_status]", 'close',
-      Backlogs.setting[:story_follow_task_status] == 'close' ) %><%= l(:backlogs_story_follow_task_status_close) %>
-  <br />
-  <%= radio_button_tag("settings[story_follow_task_status]", 'loose',
-      Backlogs.setting[:story_follow_task_status] == 'loose' ) %><%= l(:backlogs_story_follow_task_status_loose) %>
-  <span id="settings_story_follow_task_status_explanation" style="display:block;margin-left:12px"><%= l(:backlogs_story_follows_task_loose_explanation) %></span>
-  <br />
-  <span>
-  <%= content_tag(:label, l(:backlogs_story_close_status)) %>
-  <%= select_tag("settings[story_close_status_id]", 
-            options_for_select([['<'+l(:rb_label_timelog_disable)+'>', 0]] + IssueStatus.all.collect{|e| [e.name, e.id]},
-                              Setting.plugin_redmine_backlogs.has_key?(:story_close_status_id)?(Setting.plugin_redmine_backlogs[:story_close_status_id].to_i):0)
-  ) %>
+  <%= radio_button_tag("settings[story_follow_task_status]", 'close', follow) %><%= l(:backlogs_story_follow_task_status_close) %>
+  <span id="settings_story_close_status" style="display:block;margin-left:22px">
+  <%= l(:backlogs_story_close_status) %>
+  <%= select_tag("settings[story_close_status_id]",
+        options_from_collection_for_select(IssueStatus.sorted, :id, :name,
+          Backlogs.setting[:story_close_status_id].to_i.nonzero? || IssueStatus.sorted.detect(&:is_closed?)&.id)) %>
   </span>
+  <em class="info"><%= l(:text_rb_story_follow_task_status) %></em>
 </p>
 
 <p>
@@ -296,8 +290,7 @@
   function updateStoryState() {
     var checked = document.querySelector('input[name="settings[story_follow_task_status]"]:checked');
     var state = checked ? checked.value : 'nil';
-    byId('settings_story_close_status_id').parentNode.style.display = state === 'close' ? '' : 'none';
-    byId('settings_story_follow_task_status_explanation').style.display = state === 'loose' ? 'block' : 'none';
+    byId('settings_story_close_status').style.display = state === 'close' ? 'block' : 'none';
   }
   function init() {
     byId('settings_task_tracker').addEventListener('change', enableApply);

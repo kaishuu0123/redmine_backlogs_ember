@@ -86,6 +86,17 @@ class RbTaskboardTest < Redmine::IntegrationTest
     assert_select '#main-menu ul.menu-children a[href=?]', "/rb/taskboards/#{later.id}", :text => /Later/
   end
 
+  test 'the story is completed when all its tasks are closed' do
+    closed = IssueStatus.where(:is_closed => true).first
+    Setting.plugin_redmine_backlogs = Setting.plugin_redmine_backlogs.merge(
+      'story_follow_task_status' => 'close', 'story_close_status_id' => closed.id.to_s)
+
+    put "/rb/task/#{@task.id}", :params => { :project_id => @project.id, :status_id => closed.id }
+    assert_not @story.reload.closed?
+    put "/rb/task/#{@task2.id}", :params => { :project_id => @project.id, :status_id => closed.id }
+    assert_equal closed.id, @story.reload.status_id
+  end
+
   test 'create task' do
     assert_difference 'RbTask.count' do
       post '/rb/task', :params => { :project_id => @project.id, :parent_issue_id => @story.id, :subject => 'N', :remaining_hours => '2' }

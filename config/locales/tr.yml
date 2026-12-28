@@ -60,9 +60,7 @@ tr:
   backlogs_story: Öykü
   backlogs_story_close_status: "Tüm Görevler kapatıldığında Öyküyü güncellemek için:"
   backlogs_story_follow_task_status_close: "Tüm Görevler kapalı olduğunda kapat"
-  backlogs_story_follow_task_status_loose: "Serbest görevlerin yapılma oranını izle"
   backlogs_story_follow_task_status_nil: Devre dışı
-  backlogs_story_follows_task_loose_explanation: "Not: Tüm iş durumları 0 ile 100 arasında yapılan bir geçerli yüzde gerektirir."
   backlogs_story_follows_task_status: "Öykü takibi Görev durumu"
   backlogs_story_settings: "Öykü ve Görev ayarları"
   backlogs_story_tracker: "Öykü iş tipleri"

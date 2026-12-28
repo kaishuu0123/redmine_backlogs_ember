@@ -60,9 +60,7 @@ it:
   backlogs_story: Story
   backlogs_story_close_status: "Quando tutti i task sono chiusi aggiorna la storia a:"
   backlogs_story_follow_task_status_close: "Chiusa quanto tutti i task sono chiusi"
-  backlogs_story_follow_task_status_loose: "Segue liberamente la percentuale di completamento dei task"
   backlogs_story_follow_task_status_nil: Disabilitato
-  backlogs_story_follows_task_loose_explanation: "Nota: tutti gli stati delle segnalazioni richiedono una %done tra 0 e 100."
   backlogs_story_follows_task_status: "La storia segue lo stato del task"
   backlogs_story_settings: "Impostazioni Storie e Task"
   backlogs_story_tracker: "Trackers per le Storie"

@@ -58,12 +58,10 @@ ja:
   backlogs_statistics_yield: プロジェクトは良い平均値を出しています
   backlogs_statistics_yield_failed: プロジェクトは低い平均値を出しています
   backlogs_story: ストーリー
-  backlogs_story_close_status: "全てのタスクがクローズされたとき、ストーリを更新:"
-  backlogs_story_follow_task_status_close: 全てのタスクがクローズされたときクローズ
-  backlogs_story_follow_task_status_loose: タスクの進捗率の平均を緩く反映
-  backlogs_story_follow_task_status_nil: 無効
-  backlogs_story_follows_task_loose_explanation: "注意: 全てのチケットの進捗率は0から100の間でなければいけません"
-  backlogs_story_follows_task_status: タスクの状態へのストーリーの追従
+  backlogs_story_close_status: "完了にするステータス"
+  backlogs_story_follow_task_status_close: "タスクがすべて完了したら、ストーリーも完了にする"
+  backlogs_story_follow_task_status_nil: "しない"
+  backlogs_story_follows_task_status: "ストーリーのステータスの自動更新"
   backlogs_story_settings: ストーリーとタスクの設定
   backlogs_tracker_color: "色"
   backlogs_story_tracker: ストーリーとして扱うトラッカー
@@ -83,6 +81,7 @@ ja:
   text_rb_change_default: "初期ステータスを変える"
   text_rb_change_ratio: "ステータスに進捗率の欄がないときは「進捗率の算出方法」を「チケットのステータスに連動」にする（Redmine 全体の進捗率の出し方が変わります）"
   label_rb_tracker_colors: "トラッカーの色とステータスの区分"
+  text_rb_story_follow_task_status: "かんばんやバックログでタスクを更新したときに働きます。"
   backlogs_task_tracker: タスクとして扱うトラッカー
   comma_delimited_numbers: "選択肢にする数字をカンマで区切って入力します（例: 1,2,3,5,8,13）。"
   current_open_story_points: "オープン中のストーリーポイント:"
