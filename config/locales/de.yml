@@ -71,7 +71,6 @@ de:
   field_time_entry_spend_on: "Zeit gebucht auf"
   field_time_entry_user_id: "Zeiterfassung Benutzer-Id"
   field_tracker_id: "Tracker ID"
-  field_velocity_based_estimate: "Geschwindigkeitsbasierende Abschätzung"
   label_all_tasks: "Alle Aufgaben"
   label_back_to_project: "Zurück zur Projektseite"
   label_backlogs: Backlogs

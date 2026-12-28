@@ -95,7 +95,6 @@ ja:
   field_time_entry_spend_on: 作業内容
   field_time_entry_user_id: 作業者のユーザID
   field_tracker_id: トラッカーID
-  field_velocity_based_estimate: 残り時間に基づくベロシティ
   label_all_tasks: 全てのタスク
   label_back_to_project: プロジェクトページへ戻る
   label_backlogs: バックログ

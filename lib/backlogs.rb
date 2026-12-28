@@ -161,7 +161,7 @@ module Backlogs
     end
   end
 
-  # 終了したスプリントから求めるベロシティと、ポイントあたりの時間
+  # 終了したスプリントから求めるベロシティ
   class Statistics
     # ベロシティの平均に使うスプリントの数
     VELOCITY_SPRINTS = 5
@@ -174,27 +174,19 @@ module Backlogs
     def past_sprints
       @past_sprints ||= RbSprint.where("project_id = ? and not(effective_date is null or sprint_start_date is null) and effective_date < ?", @project.id, Date.today)
         .order("effective_date desc")
-        .limit(VELOCITY_SPRINTS).select(&:has_burndown?)
+        .limit(VELOCITY_SPRINTS).to_a
     end
 
-    # そのスプリントで達成したストーリーポイント
+    # そのスプリントのストーリーのうち、完了したもののポイント。
+    # 終了日より後に完了しても、スプリントに残っていれば数える。
     def accepted_points(sprint)
-      sprint.burndown.direction = :up
-      sprint.burndown.cached_data[:points_accepted][-1].to_f
+      done = IssueStatus.where(:is_closed => true, :default_done_ratio => [nil, 100])
+      RbStory.where(:fixed_version_id => sprint.id, :tracker_id => RbStory.trackers, :status_id => done).sum(:story_points).to_f
     end
 
     def velocity
       return nil if past_sprints.empty?
       past_sprints.sum { |sprint| accepted_points(sprint) } / past_sprints.size
-    end
-
-    def hours_per_point
-      values = (past_sprints + [@project.active_sprint]).compact.filter_map do |sprint|
-        sprint.burndown.direction = :up
-        hours = sprint.burndown.cached_data[:hours_remaining][0].to_f
-        sprint.burndown.cached_data[:points_committed][0].to_f / hours unless hours == 0.0
-      end
-      values.sum / values.size unless values.empty?
     end
   end
 

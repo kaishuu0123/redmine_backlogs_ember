@@ -6,7 +6,8 @@
 
 - 画面 (マスターバックログ・タスクボード) を React + TypeScript で作り直しました。Redmine 本体の JavaScript には依存しません。
 - バーンダウンチャート (スプリント・リリース) と、そのデータの XML / CSV ダウンロードを廃止しました。指標はベロシティのみです。
-  - ベロシティの計算に使う履歴テーブル (`rb_issue_history`, `rb_sprint_burndown`) は今後も必要です。削除しないでください。
+  - 日ごとの履歴テーブル (`rb_issue_history`, `rb_sprint_burndown`) は migration 052 で削除します。元に戻すには DB のバックアップが必要です。
+  - チケットの「残り時間に基づくベロシティ」の表示は廃止しました。
   - 使わなくなったテーブルやデータも削除していません。
 - ビルド済みの JS / CSS を `assets/` に含めているため、本番環境に Node.js は不要です。
 
@@ -30,7 +31,7 @@
        bin/rails redmine:plugins:migrate RAILS_ENV=production
        bin/rails assets:precompile RAILS_ENV=production   # 本体の運用手順に合わせて
 
-   プラグインで追加される migration は 050 (履歴カラムの拡張) と 051 (`issues.position` の既定値を 0 に設定) です。
+   プラグインで追加される migration は 050 (履歴カラムの拡張)、051 (`issues.position` の既定値を 0 に設定)、052 (履歴テーブルの削除) です。
 5. Redmine を再起動し、管理 > プラグイン > 設定 でストーリー / タスクのトラッカーを確認して保存します。
 6. 管理 > ロールと権限 で Backlogs の権限を確認します。
 7. 動作確認: バックログの並び順、スプリント / リリースの所属、ストーリーポイント、ロードマップのベロシティ。

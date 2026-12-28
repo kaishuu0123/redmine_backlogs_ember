@@ -72,7 +72,6 @@ tr:
   field_time_entry_spend_on: "Harcanana Girdi Zamanı üzerinden"
   field_time_entry_user_id: "Girdi Zamanı Kullanıcı Id'si"
   field_tracker_id: "İş Tipi ID'si"
-  field_velocity_based_estimate: "Hız tabanlı tahmin"
   label_all_tasks: "Tüm görevler"
   label_back_to_project: "Proje sayfasına dön"
   label_backlogs: Birikmiş işler

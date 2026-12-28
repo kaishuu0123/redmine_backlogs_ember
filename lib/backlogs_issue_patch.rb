@@ -10,7 +10,6 @@ module BacklogsIssuePatch
 
         acts_as_list_with_gaps
 
-        has_one :backlogs_history, :class_name => 'RbIssueHistory', :dependent => :destroy
         has_many :rb_release_burnchart_day_cache, :dependent => :delete_all
 
 
@@ -29,10 +28,6 @@ module BacklogsIssuePatch
     end
 
     module InstanceMethods
-      def history
-        @history ||= RbIssueHistory.where(:issue_id => self.id).first_or_initialize
-      end
-
       def release_burnchart_day_caches(release_id)
         RbReleaseBurnchartDayCache.where(:issue_id => self.id, :release_id => release_id)
       end
@@ -93,15 +88,6 @@ module BacklogsIssuePatch
         relations_to.collect {|ir| ir.relation_type == 'blocks' && !ir.issue_from.closed? ? ir.issue_from : nil}.compact
       end
 
-      def velocity_based_estimate
-        return nil if !self.is_story? || ! self.story_points || self.story_points <= 0
-
-        hpp = self.project.scrum_statistics.hours_per_point
-        return nil if ! hpp
-
-        return Integer(self.story_points * (hpp / 8))
-      end
-
       def backlogs_before_save
         if Backlogs.configured?(project)
           if (self.is_task? || self.story)
@@ -136,7 +122,6 @@ module BacklogsIssuePatch
       end
 
       def backlogs_after_save
-        self.history.save!
         self.invalidate_release_burnchart_data
 
         [self.parent_id, self.parent_id_was].compact.uniq.each{|pid|
@@ -144,7 +129,6 @@ module BacklogsIssuePatch
           r = p.leaves.sum("COALESCE(remaining_hours, 0)").to_f
           if r != p.remaining_hours
             p.update_attribute(:remaining_hours, r)
-            p.history.save
           end
         }
 
@@ -161,7 +145,6 @@ module BacklogsIssuePatch
                     ["fixed_version_id is NULL or fixed_version_id <> ? or tracker_id <> ?", self.fixed_version_id, RbTask.tracker]
                   end
           tasklist = RbTask.where("root_id=? and lft>? and rgt<?", self.root_id, self.lft, self.rgt).where(moved).to_a
-          tasklist.each{|task| task.history.save! }
           if tasklist.size > 0
             task_ids = '(' + tasklist.collect{|task| self.class.connection.quote(task.id)}.join(',') + ')'
             self.class.connection.execute("update issues set

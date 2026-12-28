@@ -186,21 +186,6 @@ class RbTask < Issue
     end
   end
 
-  def burndown(sprint = nil, status=nil)
-    sprint ||= self.fixed_version.becomes(RbSprint) if self.fixed_version
-    return nil if sprint.nil? || !sprint.has_burndown?
-
-    self.history.filter(sprint, status).collect{|d|
-      if d.nil? || d[:sprint] != sprint.id || d[:tracker] != :task
-        nil
-      elsif ! d[:status_open]
-        0
-      else
-        d[:hours]
-      end
-    }
-  end
-
   def time_entry_add(params)
     # Will also save time entry if only comment is filled, hours will default to 0. We don't want the user
     # to loose a precious comment if hours is accidently left blank.

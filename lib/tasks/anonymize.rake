@@ -41,8 +41,6 @@ namespace :redmine do
         'Query#filters',
         'Query#group_by',
         'Query#sort_criteria',
-        'RbIssueHistory#',
-        'RbSprintBurndown#',
         'RbRelease#sharing',
         'RbRelease#status',
         'RbReleaseBurndownCache#',

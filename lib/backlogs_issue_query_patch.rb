@@ -52,7 +52,6 @@ module BacklogsIssueQueryPatch
       @backlog_columns_included = true
       
       @available_columns << QueryColumn.new(:story_points, :sortable => "#{Issue.table_name}.story_points")
-      @available_columns << QueryColumn.new(:velocity_based_estimate)
       @available_columns << QueryColumn.new(:position, :sortable => "#{Issue.table_name}.position")
       @available_columns << QueryColumn.new(:remaining_hours, :sortable => "#{Issue.table_name}.remaining_hours")
       @available_columns << QueryColumn.new(:release, :sortable => "#{RbRelease.table_name}.name", :groupable => true)

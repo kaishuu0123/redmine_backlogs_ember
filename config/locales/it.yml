@@ -72,7 +72,6 @@ it:
   field_time_entry_spend_on: "Tempo speso per"
   field_time_entry_user_id: "Id utente registro tempo"
   field_tracker_id: "Id Tracker"
-  field_velocity_based_estimate: "Velocity based estimate"
   label_all_tasks: "Tutti i task"
   label_back_to_project: "Indietro alla pagina del progetto"
   label_backlogs: Backlogs

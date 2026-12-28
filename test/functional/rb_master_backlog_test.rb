@@ -148,15 +148,9 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
 
   test 'the release page shows the velocity of past sprints' do
     past = create_sprint(:name => 'Past', :start => Date.today - 20, :finish => Date.today - 10)
-    story = create_story(:sprint => past, :points => 5)
-    story.update_columns(:created_on => 25.days.ago)
-    story = RbStory.find(story.id)
-    story.init_journal(@user)
-    story.update!(:status => IssueStatus.where(:is_closed => true).first)
-    history = RbIssueHistory.find_by!(:issue_id => story.id)
-    history.history = [history.history.last.merge(:date => Date.today - 15, :sprint => past.id)]
-    history.save!
-    RbSprintBurndown.where(:version_id => past.id).update_all(:burndown => nil)
+    closed = IssueStatus.where(:is_closed => true).first
+    create_story(:sprint => past, :points => 5, :status => closed)
+    create_story(:sprint => past, :points => 8, :subject => 'unfinished')
     release = RbRelease.create!(:project => @project, :name => 'R1', :release_start_date => Date.today,
                                 :release_end_date => Date.today + 30)
     get "/rb/release/#{release.id}"

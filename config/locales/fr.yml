@@ -71,7 +71,6 @@ fr:
   field_time_entry_spend_on: "Entrée temps passé sur"
   field_time_entry_user_id: "ID utilisateur pour les heures saisies"
   field_tracker_id: "ID Tracker"
-  field_velocity_based_estimate: "Estimation basée sur la vélocité"
   label_all_tasks: "Toutes les tâches"
   label_back_to_project: "Retour à la page du projet"
   label_backlogs: Carnets

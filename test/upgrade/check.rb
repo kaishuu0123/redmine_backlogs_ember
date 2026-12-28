@@ -16,10 +16,7 @@ check 'product backlog order', RbStory.product_backlog(project).map(&:id), [3, 2
 check 'sprint backlog', RbSprint.find(1).stories.map(&:id), [1]
 check 'release', Issue.find(1).release.name, 'Release 2014'
 check 'multiview', RbReleaseMultiview.first.releases.map(&:id), [1]
-history = RbIssueHistory.find_by!(:issue_id => 1).history
-# 読み込み時に当日分の行が補われるため、旧データの2行が残っていることを確認する
-check 'history', [history.first(2).map { |h| h[:date] }, history[1][:story_points], history[1][:tracker]], [[Date.new(2014, 2, 23), Date.new(2014, 3, 1)], 5.0, :story]
-check 'sprint burndown data', RbSprintBurndown.first.stories, [1]
+check 'history tables dropped', %w(rb_issue_history rb_sprint_burndown).map { |t| ActiveRecord::Base.connection.table_exists?(t) }, [false, false]
 check 'user preference', User.current.backlogs_preference[:task_color], '#AABBCC'
 check 'project settings', project.rb_project_settings.show_in_scrum_stats, true
 
