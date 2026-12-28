@@ -43,7 +43,7 @@ class RbTaskboardsController < RbApplicationController
   end
 
   def current
-    sprint = @project.active_sprint
+    sprint = @project.board_sprint
     if sprint
       redirect_to controller: 'rb_taskboards', action: 'show', sprint_id: sprint
     else

@@ -106,3 +106,40 @@ it('shows the server message when saving fails', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Save' }));
   expect((await screen.findByRole('alert')).textContent).toContain('Subject is too long');
 });
+
+const backdrop = () => document.querySelector('.rbx-backdrop')!;
+const press = (el: Element) => {
+  fireEvent.mouseDown(el);
+  fireEvent.click(el);
+};
+
+it('closes the dialog on an outside click when nothing was changed', async () => {
+  serve(board());
+  await open();
+  const confirm = vi.spyOn(window, 'confirm');
+  fireEvent.click(screen.getByText('Design form'));
+  press(screen.getByLabelText('Subject'));
+  expect(screen.getByRole('dialog')).toBeTruthy();
+  press(backdrop());
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(confirm).not.toHaveBeenCalled();
+});
+
+it('asks before discarding changes', async () => {
+  serve(board());
+  await open();
+  const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+  fireEvent.click(screen.getByText('Design form'));
+  fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'edited' } });
+
+  // 入力欄で押して外で離した場合は閉じようとしない
+  fireEvent.mouseDown(screen.getByLabelText('Subject'));
+  fireEvent.click(backdrop());
+  expect(confirm).not.toHaveBeenCalled();
+
+  press(backdrop());
+  expect(screen.getByRole('dialog')).toBeTruthy();
+  confirm.mockReturnValue(true);
+  press(backdrop());
+  expect(screen.queryByRole('dialog')).toBeNull();
+});

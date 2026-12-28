@@ -58,8 +58,10 @@ export function IdLink({ id, url, tooltipUrl }: { id: number; url: string; toolt
             className="rbx rbx-tooltip"
             role="tooltip"
             style={{
-              left: Math.max(8, Math.min(tip.x + 10, window.innerWidth - 390)),
+              left: Math.max(8, Math.min(tip.x + 10, window.innerWidth - 470)),
               ...(above ? { bottom: window.innerHeight - tip.y + 10 } : { top: tip.y + 10 }),
+              // 開く側の余白に収まる高さにする (上限は CSS の 70vh)
+              maxHeight: `min(70vh, ${(above ? tip.y : window.innerHeight - tip.y) - 18}px)`,
             }}
             onMouseEnter={() => window.clearTimeout(timer.current)}
             onMouseLeave={leave}

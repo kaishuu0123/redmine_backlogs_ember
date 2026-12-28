@@ -138,3 +138,19 @@ export const taskFound = (story: Item, task: Item, query: string) => matches(sto
 /** ストーリーの行は、ストーリー自身か表示中のタスクが当たれば出す */
 export const storyFound = (story: StoryRow, filter: TaskFilter, query: string) =>
   matches(story, query) || story.tasks.some((t) => taskVisible(t, filter) && matches(t, query));
+
+/** 今日の日付 (ブラウザの現地時刻) を yyyy-mm-dd で返す */
+export function today(): string {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+
+export type Phase = 'upcoming' | 'current' | 'overdue' | 'closed';
+
+/** スプリントが今どの時期か。日付が足りず判断できないときは null */
+export function sprintPhase(sprint: { status: string; sprint_start_date: string | null; effective_date: string | null }, now = today()): Phase | null {
+  if (sprint.status === 'closed') return 'closed';
+  if (sprint.sprint_start_date && now < sprint.sprint_start_date) return 'upcoming';
+  if (sprint.effective_date && now > sprint.effective_date) return 'overdue';
+  return sprint.sprint_start_date && sprint.effective_date ? 'current' : null;
+}

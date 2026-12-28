@@ -1,13 +1,23 @@
-<b><%= I18n.t :field_subject %></b>: <%=h tooltip.subject %><br />
-<b><%= I18n.t :field_tracker_id %></b>: <%=h tooltip.tracker %><br />
-<b><%= I18n.t :story_status %></b>: <%=h status_label_or_default(tooltip) %><br />
-<b><%= I18n.t :field_category %></b>: <%=h tooltip.category %><br />
-<b><%= I18n.t :story_points %></b>: <%=h story_points_or_empty(tooltip) %><br />
-<b><%= I18n.t :story_spent_time %></b>: <%= tooltip.total_spent_hours.round(2) %><br />
-<b><%= I18n.t :story_remaining_hours %></b>: <%=h remaining_hours_or_empty(tooltip) %><br />
-<b><%= I18n.t :field_assigned_to %></b>: <%=h assignee_name_or_empty(tooltip) %><br />
-<b><%= I18n.t :field_project %></b>: <%=h project_name_or_empty(tooltip) %><br />
-<b><%= I18n.t :field_release %></b>: <%=h release_or_empty(tooltip) %><br />
-<div><b><%= I18n.t :field_description %></b>: <%= textilizable tooltip, :description, :attachments => tooltip.attachments%></div>
-
-<%=h custom_fields_or_empty(tooltip) %>
+<%# チケット詳細にならい、見出し (トラッカー #番号と題名)、2 列の属性、説明の順に並べる %>
+<div class="rbx-tip-head">
+  <span><%= tooltip.tracker %> #<%= tooltip.id %></span>
+  <b><%= tooltip.subject %></b>
+</div>
+<div class="rbx-tip-attributes">
+  <% [[:story_status, status_label_or_default(tooltip)],
+      [:story_points, story_points_or_empty(tooltip)],
+      [:field_assigned_to, assignee_name_or_empty(tooltip)],
+      [:story_remaining_hours, remaining_hours_or_empty(tooltip)],
+      [:field_category, tooltip.category],
+      [:story_spent_time, tooltip.total_spent_hours.round(2)],
+      [:field_project, project_name_or_empty(tooltip)],
+      [:field_release, release_or_empty(tooltip)]].each do |label, value| %>
+    <div><b><%= I18n.t label %></b>: <%= value.to_s.presence || '-' %></div>
+  <% end %>
+  <%= custom_fields_or_empty(tooltip) %>
+</div>
+<%# 説明は最後に置き、本文は枠で囲んで項目との切れ目を示す %>
+<div class="rbx-tip-description">
+  <b><%= I18n.t :field_description %></b>
+  <div class="wiki"><%= textilizable tooltip, :description, :attachments => tooltip.attachments %></div>
+</div>

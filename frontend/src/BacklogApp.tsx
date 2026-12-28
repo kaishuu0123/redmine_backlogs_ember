@@ -10,6 +10,7 @@ import { InlineForm } from './Inline';
 import { DropList, SortableCard, collision, useDragPreview, useDragSensors } from './dnd';
 import { readFlag, useBoard, writeFlag } from './hooks';
 import { type Lists, backlogKey, findContainer, matches, storyMoveParams, sumPoints, trackerStyle } from './logic';
+import { PhaseTag } from './PhaseTag';
 import { Switch } from './Switch';
 import type { Backlog, BacklogData, Item } from './types';
 
@@ -266,6 +267,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
                   name
                 )}
                 {backlog.release && <small className="rbx-kind">{labels.release}</small>}
+                {backlog.sprint && <PhaseTag sprint={backlog.sprint} labels={labels} />}
               </h3>
               {dates && (
                 <span className="rbx-dates">

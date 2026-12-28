@@ -7,15 +7,10 @@ import { Dialog, type DialogSpec, type Field } from './Dialog';
 import { IdLink } from './IdLink';
 import { DropList, SortableCard, collision, useDragPreview, useDragSensors } from './dnd';
 import { useBoard } from './hooks';
-import { canDropTask, cellKey, parseCellKey, sumPoints, taskLists, taskMoveParams, trackerStyle, type TaskFilter, showAll, storyVisible, taskVisible, storyFound, taskFound } from './logic';
+import { canDropTask, cellKey, parseCellKey, sumPoints, taskLists, taskMoveParams, trackerStyle, type TaskFilter, showAll, storyVisible, taskVisible, storyFound, taskFound, today } from './logic';
+import { PhaseTag } from './PhaseTag';
 import { Switch } from './Switch';
 import type { Item, StoryRow, TaskboardData } from './types';
-
-/** 今日の日付 (ブラウザの現地時刻) を yyyy-mm-dd で返す */
-function today(): string {
-  const d = new Date();
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-}
 
 /** 列の幅は、ステータスの列に横に並べるカードの枚数で指定する */
 const COL_WIDTHS = [1, 2, 3, 4];
@@ -199,6 +194,10 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
             </a>
           ))}
         </nav>
+        <span className="rbx-dates">
+          {data.sprint.sprint_start_date ?? ''} - {data.sprint.effective_date ?? ''}
+          <PhaseTag sprint={data.sprint} labels={labels} />
+        </span>
         <input type="search" value={query} placeholder={labels.filter} aria-label={labels.filter} onChange={(e) => setQuery(e.target.value)} />
         <Switch label={labels.autorefresh} checked={auto} onChange={toggleAuto} />
         <button type="button" onClick={() => void reload(true)}>

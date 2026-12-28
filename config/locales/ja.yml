@@ -135,6 +135,11 @@ ja:
   error_rb_task_tracker_disabled: "タスク用トラッカー「%{tracker}」がこのプロジェクトで有効になっていないため、タスクを追加できません。プロジェクト設定で有効にしてください。"
   label_rb_multiline: "題名を折り返す"
   label_rb_autorefresh: "自動更新"
+  label_rb_phase_upcoming: "期間開始前"
+  label_rb_phase_current: "期間中"
+  label_rb_phase_overdue: "期間終了"
+  label_rb_phase_closed: "クローズ済み"
+  label_rb_confirm_discard: "変更を破棄して閉じますか？"
   label_close_completed_sprints: 完了したスプリントをクローズ
   label_closed_releases: クローズされたリリース
   label_column_width: 列の幅

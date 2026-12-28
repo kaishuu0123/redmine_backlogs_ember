@@ -37,6 +37,15 @@ export function Dialog({ spec, labels, onClose }: { spec: DialogSpec; labels: La
     form.current?.querySelector<HTMLElement>('input, textarea, select')?.focus();
   }, []);
 
+  // 入力欄で文字を選択して外で指を離しても閉じないように、押し始めた場所を覚えておく
+  const pressedOutside = useRef(false);
+
+  /** うっかり閉じて入力を失わないように、変更があれば確認する (キャンセルボタンは確認しない) */
+  function dismiss() {
+    const dirty = Object.entries(values).some(([k, v]) => v !== initial[k]);
+    if (!dirty || window.confirm(labels.confirm_discard)) onClose();
+  }
+
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     if (!spec.submit || busy) return;
@@ -83,7 +92,16 @@ export function Dialog({ spec, labels, onClose }: { spec: DialogSpec; labels: La
   const side = spec.fields.filter((f) => f.side);
 
   return (
-    <div className="rbx-backdrop" onKeyDown={(e) => e.key === 'Escape' && !e.nativeEvent.isComposing && onClose()}>
+    <div
+      className="rbx-backdrop"
+      onKeyDown={(e) => e.key === 'Escape' && !e.nativeEvent.isComposing && dismiss()}
+      onMouseDown={(e) => {
+        pressedOutside.current = e.target === e.currentTarget;
+        // 確認で「戻る」を選んだ後も Esc が効くように、フォーカスをダイアログに残す
+        if (pressedOutside.current) e.preventDefault();
+      }}
+      onClick={(e) => pressedOutside.current && e.target === e.currentTarget && dismiss()}
+    >
       <form
         ref={form}
         className={`rbx-dialog ${side.length ? 'rbx-wide' : ''}`}
@@ -100,7 +118,7 @@ export function Dialog({ spec, labels, onClose }: { spec: DialogSpec; labels: La
               {spec.link.label} ↗
             </a>
           )}
-          <button type="button" className="rbx-close" aria-label={labels.cancel} onClick={onClose}>
+          <button type="button" className="rbx-close" aria-label={labels.close} onClick={dismiss}>
             ×
           </button>
         </header>

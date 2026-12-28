@@ -60,6 +60,32 @@ class RbTaskboardTest < Redmine::IntegrationTest
     assert_redirected_to "/rb/taskboards/#{@sprint.id}"
   end
 
+  test 'board menu opens the next sprint when none is running' do
+    @sprint.update!(:sprint_start_date => Date.today + 3, :effective_date => Date.today + 10)
+    create_sprint(:name => 'Later', :start => Date.today + 20, :finish => Date.today + 30)
+    get "/rb/projects/#{@project.identifier}/taskboard"
+    assert_redirected_to "/rb/taskboards/#{@sprint.id}"
+    get "/rb/taskboards/#{@sprint.id}"
+    assert_select '#main-menu a.rb-taskboards.selected'
+  end
+
+  test 'board menu is hidden without an open sprint' do
+    Version.where(:project_id => @project.id).update_all(:status => 'closed')
+    get "/projects/#{@project.identifier}"
+    assert_select '#main-menu a.rb-taskboards', 0
+  end
+
+  test 'board menu lists the open sprints when there are several' do
+    Version.where(:project_id => @project.id).where.not(:id => @sprint.id).update_all(:status => 'closed')
+    get "/projects/#{@project.identifier}"
+    assert_select '#main-menu a.rb-taskboards + ul.menu-children', 0
+
+    later = create_sprint(:name => 'Later', :start => Date.today + 20, :finish => Date.today + 30)
+    get "/projects/#{@project.identifier}"
+    assert_select '#main-menu a.rb-taskboards + ul.menu-children a', 2
+    assert_select '#main-menu ul.menu-children a[href=?]', "/rb/taskboards/#{later.id}", :text => /Later/
+  end
+
   test 'create task' do
     assert_difference 'RbTask.count' do
       post '/rb/task', :params => { :project_id => @project.id, :parent_issue_id => @story.id, :subject => 'N', :remaining_hours => '2' }

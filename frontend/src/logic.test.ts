@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { encodeParams } from './api';
-import {
+import { sprintPhase,
   backlogKey, canDropTask, cellKey, matches, moveItem, parseCellKey, positionParams, storyMoveParams, sumPoints,
   taskLists, taskMoveParams,
 } from './logic';
@@ -12,6 +12,15 @@ const item = (id: number, extra: Partial<Item> = {}) =>
      allowed_status_ids: [1, 2], parent_id: 10, ...extra }) as Item;
 const ids = (list: Item[]) => list.map((i) => i.id);
 const backlog = (kind: Backlog['kind'], id: number | null) => ({ kind, id }) as Backlog;
+
+describe('sprint phase', () => {
+  const sprint = { status: 'open', sprint_start_date: '2026-01-05', effective_date: '2026-01-16' };
+  it('follows the dates, including both ends', () => {
+    expect(['2026-01-04', '2026-01-05', '2026-01-16', '2026-01-17'].map((d) => sprintPhase(sprint, d))).toEqual(['upcoming', 'current', 'current', 'overdue']);
+    expect(sprintPhase({ ...sprint, status: 'closed' }, '2026-01-10')).toBe('closed');
+    expect(sprintPhase({ ...sprint, sprint_start_date: null }, '2026-01-10')).toBeNull();
+  });
+});
 
 describe('moveItem', () => {
   const lists = { a: [item(1), item(2), item(3)], b: [item(4)] };

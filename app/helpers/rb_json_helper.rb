@@ -3,6 +3,8 @@ module RbJsonHelper
   # 画面で使う文言。キーは JS 側のキー、値は翻訳キー。
   LABELS = {
     :product_backlog => :backlogs_product_backlog, :sprint => :label_rb_sprint, :release => :label_release,
+    :phase_upcoming => :label_rb_phase_upcoming, :phase_current => :label_rb_phase_current,
+    :phase_overdue => :label_rb_phase_overdue, :phase_closed => :label_rb_phase_closed,
     :new_story => :label_new_story, :new_sprint => :label_new_sprint, :new_task => :label_new_task,
     :close_completed => :label_close_completed_sprints, :confirm_close_completed => :label_rb_confirm_close_completed, :multiline => :label_rb_multiline,
     :autorefresh => :label_rb_autorefresh,
@@ -23,7 +25,7 @@ module RbJsonHelper
     :edit => :button_edit, :open_issue => :label_rb_open_issue, :close => :button_close,
     :show_closed_sprints => :label_show_completed_sprints, :refresh => :label_rb_refresh,
     :filter => :label_filter_plural, :my_items => :label_rb_my_items, :all => :label_all,
-    :confirm_reset => :warning_reset_sprint, :loading => :label_loading,
+    :confirm_reset => :warning_reset_sprint, :confirm_discard => :label_rb_confirm_discard, :loading => :label_loading,
     :none => :label_none, :task_board => :label_task_board, :menu => :label_rb_menu, :column_width => :label_column_width, :me => :label_me,
     :error => :label_rb_error, :no_data => :label_no_data, :reset => :label_reset
   }.freeze
