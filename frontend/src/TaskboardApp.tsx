@@ -272,7 +272,6 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
                         {story.remaining_hours !== null && <span title={labels.remaining_hours}>({story.remaining_hours}h)</span>}
                       </span>
                       <span className="rbx-subject">{story.subject}</span>
-                      <span className="rbx-status">{story.status}</span>
                       {can.create_tasks && story.can_add_task && (
                         <button type="button" className="rbx-add" title={labels.new_task} aria-label={labels.new_task} onClick={() => newTask(story)}>
                           +
