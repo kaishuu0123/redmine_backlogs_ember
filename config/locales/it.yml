@@ -49,8 +49,6 @@ it:
   backlogs_statistics_sizing_consistent_failed: "La dimensione delle storie varia rispetto alle stime"
   backlogs_statistics_sizing_stddev: "Deviazione standard su ore vs. punti: %{value} ore"
   backlogs_statistics_spent_hours_per_point: "%{value} ore spese in media per punto accettato"
-  backlogs_statistics_sprint_notes_available: "Gli sprint chiusi di recente hanno note di analisi"
-  backlogs_statistics_sprint_notes_available_failed: "Sprint chiusi privi di note di analisi"
   backlogs_statistics_sprints: "Misurato su %{value} sprints"
   backlogs_statistics_sprints_estimated: "Gli sprint attivi o chiusi di recente hanno stime per i propri task"
   backlogs_statistics_sprints_estimated_failed: "Sprint attivi o chiusi con storie non stimate"
@@ -71,8 +69,6 @@ it:
   backlogs_story_tracker: "Trackers per le Storie"
   backlogs_task: Task
   backlogs_task_tracker: "Tracker per i Task"
-  backlogs_wiki_template: "Modello per pagina wiki dello sprint"
-  button_edit_wiki: "Modifica pagina wiki"
   comma_delimited_numbers: "numeri separati da virgola"
   current_open_story_points: "Punti storia attualmente aperti:"
   error_blank: "non può essere vuoto"

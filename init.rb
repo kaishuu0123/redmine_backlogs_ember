@@ -31,21 +31,18 @@ Redmine::Plugin.register :redmine_backlogs do
     permission :configure_backlogs,   { :rb_project_settings => :project_settings }
     permission :view_master_backlog,  {
                                         :rb_master_backlogs => [:show, :data, :closed_sprints],
-                                        :rb_wikis           => :show,
                                         :rb_stories         => [:index, :tooltip],
                                         :rb_queries         => [:show, :impediments]
                                       }
 
     permission :view_releases,        {
-                                        :rb_releases => [:index, :show],
-                                        :rb_wikis    => :show
+                                        :rb_releases => [:index, :show]
                                       }
 
     permission :view_taskboards,      {
                                         :rb_taskboards => [:current, :show, :data],
                                         :rb_queries    => :impediments,
-                                        :rb_stories    => :tooltip,
-                                        :rb_wikis      => :show
+                                        :rb_stories    => :tooltip
                                       }
 
     # Release permissions
@@ -58,8 +55,7 @@ Redmine::Plugin.register :redmine_backlogs do
     # :show_sprints and :list_sprints are implicit in :view_master_backlog permission
     permission :create_sprints,      { :rb_sprints => :create }
     permission :update_sprints,      {
-                                        :rb_sprints => [:update, :close],
-                                        :rb_wikis   => [:edit, :update]
+                                        :rb_sprints => [:update, :close]
                                       }
 
     # Story permissions

@@ -266,10 +266,6 @@ module Backlogs
       return !Issue.exists?(["estimated_hours is null and fixed_version_id in (?) and tracker_id = ?", @all_sprints.collect{|s| s.id}, RbTask.tracker])
     end
 
-    def test_sprint_notes_available
-      return !@past_sprints.detect{|s| !s.has_wiki_page}
-    end
-
     def test_active
       return (@project.status != Project::STATUS_ACTIVE || (@active_sprint && @active_sprint.activity))
     end

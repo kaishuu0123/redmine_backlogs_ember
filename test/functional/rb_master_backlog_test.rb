@@ -43,6 +43,11 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
     assert_response :forbidden
   end
 
+  test 'data tells which tracker a new story starts with' do
+    Setting.plugin_redmine_backlogs = Setting.plugin_redmine_backlogs.merge('default_story_tracker' => STORY_TRACKER.to_s)
+    assert_equal STORY_TRACKER, data['default_tracker_id']
+  end
+
   test 'create story' do
     assert_difference 'RbStory.count' do
       post '/rb/story/create', :params => { :project_id => @project.identifier, :subject => 'New', :tracker_id => 2,

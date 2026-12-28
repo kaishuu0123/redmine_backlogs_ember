@@ -45,6 +45,7 @@ class RbMasterBacklogsController < RbApplicationController
       },
       :trackers => story_trackers.map { |t| { :id => t.id, :name => t.name } },
       :statuses => rb_statuses_json(story_trackers),
+      :default_tracker_id => Backlogs.setting[:default_story_tracker].to_i,
       :story_points => rb_story_points_options,
       :can => {
         :create_stories => User.current.allowed_to?(:create_stories, @project),

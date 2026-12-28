@@ -49,8 +49,6 @@ es:
   backlogs_statistics_sizing_consistent_failed: "El tamaño de las historias varía en función del estimado"
   backlogs_statistics_sizing_stddev: "Desviación estándar en horas contra puntos: %{value} horas"
   backlogs_statistics_spent_hours_per_point: "%{value} horas usadas de media por punto aceptado"
-  backlogs_statistics_sprint_notes_available: "Los sprints cerrados recientemente contienen notas retrospectivas y/o de revisión"
-  backlogs_statistics_sprint_notes_available_failed: "Los sprints cerrados no contienen notas retrospectivas y/o de revisión"
   backlogs_statistics_sprints: "Medido sobre %{value} sprints"
   backlogs_statistics_sprints_estimated: "Sprints activos y recientemente cerrados contienen estimaciones de tareas"
   backlogs_statistics_sprints_estimated_failed: "Sprints cerrados o activos contienen historias no estimadas"
@@ -71,8 +69,6 @@ es:
   backlogs_story_tracker: "Seguimiento de historias"
   backlogs_task: Tarea
   backlogs_task_tracker: "Seguimiento de tarea"
-  backlogs_wiki_template: "Plantilla para página de sprint"
-  button_edit_wiki: "Editar wiki"
   comma_delimited_numbers: "Números delimitados por comas"
   current_open_story_points: "Puntos de la historia abierta actual:"
   error_blank: "No puede estar vacío"

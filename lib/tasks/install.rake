@@ -17,7 +17,6 @@ namespace :redmine do
       puts Backlogs.platform_support(true)
 
       # Necessary because adding key-value pairs one by one doesn't seem to work
-      Backlogs.setting[:wiki_template] ||= ''
 
       puts "\n"
       puts "====================================================="

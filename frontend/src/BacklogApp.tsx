@@ -128,7 +128,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
       const project = projects.find((p) => String(p.id) === values.story_project_id) ?? projects[0];
       const trackers = data!.trackers.filter((t) => project.tracker_ids.includes(t.id));
       const list: Field[] = [
-        { name: 'tracker_id', label: labels.tracker, type: 'select', value: String(trackers[0].id), options: trackers.map((t) => ({ value: String(t.id), label: t.name })) },
+        { name: 'tracker_id', label: labels.tracker, type: 'select', value: String((trackers.find((t) => t.id === data!.default_tracker_id) ?? trackers[0]).id), options: trackers.map((t) => ({ value: String(t.id), label: t.name })) },
         { name: 'subject', label: labels.subject, type: 'text', value: '', required: true },
         pointsField(null),
       ];

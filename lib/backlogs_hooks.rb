@@ -222,24 +222,6 @@ module BacklogsHooks
         end
       end
 
-      def view_versions_show_bottom(context={ })
-        begin
-          version = context[:version]
-          project = version.project
-
-          return '' unless Backlogs.configured?(project)
-
-          return '' unless User.current.allowed_to?(:edit_wiki_pages, project)
-
-          link_to(sprite_icon('edit', l(:button_edit_wiki)),
-                  url_for(:controller => 'rb_wikis', :action => 'edit', :sprint_id => version.id, :only_path => true),
-                  :class => 'icon icon-edit rb-edit-sprint-wiki')
-        rescue => e
-          exception(context, e)
-          return ''
-        end
-      end
-
       def view_my_account(context={ })
         begin
           return %{

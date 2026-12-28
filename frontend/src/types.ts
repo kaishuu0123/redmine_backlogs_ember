@@ -83,6 +83,8 @@ export interface BacklogData {
   statuses: Status[];
   story_points: number[];
   new_story_position: 'top' | 'bottom';
+  /** 新しいストーリーで最初に選んでおくトラッカー (未設定は 0) */
+  default_tracker_id?: number;
   can: { create_stories: boolean; update_stories: boolean; create_sprints: boolean; update_sprints: boolean; close_completed: boolean };
   settings: { show_priority: boolean; show_project_name: boolean; autorefresh_wait: number };
   labels: Labels;

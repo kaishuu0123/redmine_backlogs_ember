@@ -49,8 +49,6 @@ de:
   backlogs_statistics_sizing_consistent_failed: "Die Story Größen weichen von den Schätzungen ab"
   backlogs_statistics_sizing_stddev: "Standard Abweichung in Stunden gegenüber den Story Points: %{value} Std."
   backlogs_statistics_spent_hours_per_point: "durchschnittlich %{value} Stunden Aufwand pro angenommenen Scrum Point"
-  backlogs_statistics_sprint_notes_available: "Kürzlich geschlossene Sprints haben Retrospektiven/Review Notizen"
-  backlogs_statistics_sprint_notes_available_failed: "Geschlossene Sprints haben keine Retrospektiven/Review Notizen"
   backlogs_statistics_sprints: "Gemessen während %{value} Sprints"
   backlogs_statistics_sprints_estimated: "Aktive und kürzlich geschlossene Sprints enthalten Schätzungen"
   backlogs_statistics_sprints_estimated_failed: "Aktive oder geschlossene Sprints haben ungeschätzte Stories"
@@ -71,8 +69,6 @@ de:
   backlogs_story_tracker: "Story Tracker"
   backlogs_task: Aufgabe
   backlogs_task_tracker: "Aufgaben Tracker"
-  backlogs_wiki_template: "Vorlage für das Sprint-Wiki"
-  button_edit_wiki: "Wiki Seite bearbeiten"
   comma_delimited_numbers: "Mittels Komma getrennte Zahlenwerte"
   current_open_story_points: "Aktuell noch nicht erledigte bzw. offene Story Points:"
   error_blank: "muss belegt werden"

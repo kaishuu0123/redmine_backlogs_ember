@@ -7,7 +7,7 @@ ja:
   backlogs_burndown_print_width: バーンダウンの印刷の幅
   backlogs_burndown_settings: バーンダウンの設定
   backlogs_card_specification: カード印刷のラベルタイプ
-  backlogs_default_story_tracker: "デフォルトのストーリートラッカー"
+  backlogs_default_story_tracker: "ストーリーのデフォルトトラッカー"
   backlogs_general_settings: 一般設定
   backlogs_impediment: 障害事項
   backlogs_include_sat_and_sun: 土曜と日曜をバーンダウンに含める
@@ -49,8 +49,6 @@ ja:
   backlogs_statistics_sizing_consistent_failed: ストーリーサイズは残り時間に対して乖離しています
   backlogs_statistics_sizing_stddev: "ポイントに対する時間の標準偏差 %{value} 時間"
   backlogs_statistics_spent_hours_per_point: "受理されたポイントに対して平均 %{value} 時間"
-  backlogs_statistics_sprint_notes_available: 最近クローズされたスプリントは、振り返り/レビューノートがあります
-  backlogs_statistics_sprint_notes_available_failed: スプリントは、振り返り/レビューノートを入力せずにクローズされました
   backlogs_statistics_sprints: "%{value} スプリントに渡って測定されています"
   backlogs_statistics_sprints_estimated: アクティブで最近クローズされたスプリントはタスクの残り時間が設定されています
   backlogs_statistics_sprints_estimated_failed: クローズされたもしくはアクティブなスプリントは残り時間がないストーリーが存在します
@@ -69,9 +67,8 @@ ja:
   backlogs_story_follows_task_status: タスクの状態へのストーリーの追従
   backlogs_story_settings: ストーリとタスクの設定
   backlogs_tracker_color: "色"
-  backlogs_story_tracker: ストーリーに利用するトラッカー
+  backlogs_story_tracker: ストーリーとして扱うトラッカー
   backlogs_task: タスク
-  text_rb_status_table: "下の4つの列は、各ステータスをバックログでどう数えるかの確認用です。ステータスの設定から自動で決まり、ここでは変更できません（変更できるのは色だけです）。"
   label_rb_state_new: "未着手"
   text_rb_state_new: "初期ステータス、または進捗率 0%"
   label_rb_state_in_progress: "進行中"
@@ -82,9 +79,12 @@ ja:
   text_rb_state_failure: "終了で進捗率が 100% 未満（却下など）。ポイントを数えない"
   label_rb_role_story: "ストーリー"
   label_rb_role_task: "タスク"
-  backlogs_task_tracker: タスクとして利用のトラッカー
-  backlogs_wiki_template: スプリントのテンプレートのWikiページ
-  button_edit_wiki: Wikiページの編集
+  text_rb_status_table: "ステータスの列は確認用です（この画面では変更できません）。バーンダウンチャートやベロシティで、どのステータスのストーリーポイントを「達成」に数えるかを表します。"
+  text_rb_change_closed: "「終了したチケット」かどうかと、進捗率を変える"
+  text_rb_change_default: "初期ステータスを変える"
+  text_rb_change_ratio: "ステータスに進捗率の欄がないときは「進捗率の算出方法」を「チケットのステータスに連動」にする（Redmine 全体の進捗率の出し方が変わります）"
+  label_rb_tracker_colors: "トラッカーの色とステータスの区分"
+  backlogs_task_tracker: タスクとして扱うトラッカー
   comma_delimited_numbers: "カンマで区切った数字(ex: 1,2,3,5,8,13,...)"
   current_open_story_points: "オープン中のストーリーポイント:"
   error_base: ""

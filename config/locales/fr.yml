@@ -49,8 +49,6 @@ fr:
   backlogs_statistics_sizing_consistent_failed: "La taille des scénarios varie par rapport aux estimations"
   backlogs_statistics_sizing_stddev: "Déviation standard des heures en relation avec les points: %{value} heures"
   backlogs_statistics_spent_hours_per_point: "%{value} heures utilisées par point accepté en moyenne"
-  backlogs_statistics_sprint_notes_available: "Les itérations récemments fermées ont des informations de rétrospective/revue"
-  backlogs_statistics_sprint_notes_available_failed: "Des itérations sont fermées sans information concernant la rétrospective/revue"
   backlogs_statistics_sprints: "Mesuré sur %{value} itérations"
   backlogs_statistics_sprints_estimated: "Des itérations actives et récemments fermées ont des tâches estimées"
   backlogs_statistics_sprints_estimated_failed: "Des itérations actives et fermées ont des scénarios sans estimation"
@@ -71,8 +69,6 @@ fr:
   backlogs_story_tracker: "Tracker de scénarios"
   backlogs_task: Tâches
   backlogs_task_tracker: "Tracker de tâches"
-  backlogs_wiki_template: "Maquette pour page wiki des itérations"
-  button_edit_wiki: "Editer la page du wiki"
   comma_delimited_numbers: "Nombres délimités par des virgules"
   current_open_story_points: "Points des scénarios ouvertes:"
   error_blank: "Ne peut pas être vide"

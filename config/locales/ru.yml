@@ -49,8 +49,6 @@ ru:
   backlogs_statistics_sizing_consistent_failed: "Длительности историй отличаются от их оценок"
   backlogs_statistics_sizing_stddev: "Стандартное отклонение стоимости 1 балла в часах: %{value} часов"
   backlogs_statistics_spent_hours_per_point: "%{value} часов потрачено на 1 балл в среднем"
-  backlogs_statistics_sprint_notes_available: "Недавние спринты закрыты с ретроспективой / заметками"
-  backlogs_statistics_sprint_notes_available_failed: "Недавние спринты закрыты без ретроспективы / заметок"
   backlogs_statistics_sprints: "Измерено по %{value} спринтам"
   backlogs_statistics_sprints_estimated: "Активные и недавно закрытые спринты имеют оценку историй"
   backlogs_statistics_sprints_estimated_failed: "Закрытые или активные спринты содержат неоцененные истории"
@@ -71,8 +69,6 @@ ru:
   backlogs_story_tracker: "Трекеры историй"
   backlogs_task: Задача
   backlogs_task_tracker: "Трекер задач"
-  backlogs_wiki_template: "Шаблон для страницы спринта в Вики"
-  button_edit_wiki: "Редактировать страницу Вики"
   comma_delimited_numbers: "Числа, разделенные запятыми"
   current_open_story_points: "Баллы текущей открытой истории:"
   error_blank: "не может быть пустым"

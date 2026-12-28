@@ -49,8 +49,6 @@ pl-PL:
   backlogs_statistics_sizing_consistent_failed: "Story sizes vary against their estimates"
   backlogs_statistics_sizing_stddev: "Standard deviation on hours vs. points: %{value} hours"
   backlogs_statistics_spent_hours_per_point: "%{value} hours spent per accepted point on average"
-  backlogs_statistics_sprint_notes_available: "Recently closed sprints have retrospective/review notes"
-  backlogs_statistics_sprint_notes_available_failed: "Closed sprints without retrospective/review notes"
   backlogs_statistics_sprints: "Measured over %{value} sprints"
   backlogs_statistics_sprints_estimated: "Active and recently closed sprint have task estimates"
   backlogs_statistics_sprints_estimated_failed: "Closed or active sprints with unestimated stories"
@@ -71,8 +69,6 @@ pl-PL:
   backlogs_story_tracker: "Story trackers"
   backlogs_task: Task
   backlogs_task_tracker: "Task tracker"
-  backlogs_wiki_template: "Szablon dla storn sprintu w wiki"
-  button_edit_wiki: "Edit wiki page"
   comma_delimited_numbers: "Comma delimited numbers"
   current_open_story_points: "Current open story points:"
   error_blank: "nie może być puste"

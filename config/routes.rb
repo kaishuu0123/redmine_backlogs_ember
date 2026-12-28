@@ -15,8 +15,6 @@ scope '/rb', :as => 'rb' do
   delete 'releases_multiview/:release_multiview_id',       :to => 'rb_releases_multiview#destroy'
   match  'releases_multiview/:release_multiview_id/edit',  :to => 'rb_releases_multiview#edit',    :via => [:get, :post]
 
-  get 'wikis/:sprint_id',                        :to => 'rb_wikis#show'
-  get 'wikis/:sprint_id/edit',                   :to => 'rb_wikis#edit'
   get 'issues/backlog/product/:project_id',      :to => 'rb_queries#show'
   get 'issues/backlog/sprint/:sprint_id',        :to => 'rb_queries#show'
   get 'issues/impediments/sprint/:sprint_id',    :to => 'rb_queries#impediments'

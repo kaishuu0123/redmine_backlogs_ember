@@ -106,14 +106,10 @@ class RbScreensTest < Redmine::IntegrationTest
     end
   end
 
-  test 'sprint wiki and version page' do
+  test 'version page has no sprint wiki link' do
     @project.enable_module!(:wiki)
     assert_page "/versions/#{@sprint.id}"
-    assert_select 'a.rb-edit-sprint-wiki'
-    get "/rb/wikis/#{@sprint.id}"
-    assert_response :redirect
-    get "/rb/wikis/#{@sprint.id}/edit"
-    assert_response :redirect
+    assert_select 'a.rb-edit-sprint-wiki', 0
   end
 
   test 'my page block and account preference' do

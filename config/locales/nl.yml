@@ -49,8 +49,6 @@ nl:
   backlogs_statistics_sizing_consistent_failed: "Story sizes zijn stabiel ten opzichte van de schattingen"
   backlogs_statistics_sizing_stddev: "Standaard deviatie uren t.o.v. points: %{value} uren"
   backlogs_statistics_spent_hours_per_point: "%{value} hours spent per accepted point on average"
-  backlogs_statistics_sprint_notes_available: "De recent afgesloten sprints hebben retrospective/review verslagen"
-  backlogs_statistics_sprint_notes_available_failed: "Recent afgesloten sprints missen retrospective/review verslagen"
   backlogs_statistics_sprints: "Gemeten over %{value} sprints"
   backlogs_statistics_sprints_estimated: "De actieve en recent gesloten sprints hebben uren schattingen"
   backlogs_statistics_sprints_estimated_failed: "De actieve of recent gesloten sprints hebben niet overal uren schattingen"
@@ -71,8 +69,6 @@ nl:
   backlogs_story_tracker: "Story trackers"
   backlogs_task: Taak
   backlogs_task_tracker: "Taak tracker"
-  backlogs_wiki_template: "Template voor sprint wiki pagina"
-  button_edit_wiki: "Wijzig wiki page"
   comma_delimited_numbers: "Komma-gescheiden getallen"
   current_open_story_points: "Story points open op dit moment"
   error_blank: "mag niet leeg zijn"

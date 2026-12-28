@@ -61,58 +61,6 @@ class RbSprint < Version
     return stories.inject(0){|sum, story| sum + story.story_points.to_i}
   end
 
-  def has_wiki_page
-    return false if wiki_page_title.blank?
-
-    page = project.wiki.find_page(self.wiki_page_title)
-    return false if !page
-
-    template = find_wiki_template
-    return false if template && page.text == template.text
-
-    return true
-  end
-
-  def find_wiki_template
-    projects = [self.project] + self.project.ancestors
-
-    template = Backlogs.setting[:wiki_template]
-    if template =~ /:/
-      p, template = *template.split(':', 2)
-      projects << Project.find(p)
-    end
-
-    projects.compact!
-
-    projects.each{|p|
-      next unless p.wiki
-      t = p.wiki.find_page(template)
-      return t if t
-    }
-    return nil
-  end
-
-  def wiki_page
-    if ! project.wiki
-      return ''
-    end
-
-    self.update_attribute(:wiki_page_title, Wiki.titleize(self.name)) if wiki_page_title.blank?
-
-    page = project.wiki.find_page(self.wiki_page_title)
-    if !page
-      template = find_wiki_template
-      if template
-      page = WikiPage.new(:wiki => project.wiki, :title => self.wiki_page_title)
-      page.content = WikiContent.new
-      page.content.text = "h1. #{self.name}\n\n#{template.text}"
-      page.save!
-      end
-    end
-
-    return wiki_page_title
-  end
-
   def eta
     return nil if ! self.sprint_start_date
 

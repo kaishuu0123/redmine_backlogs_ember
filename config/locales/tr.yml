@@ -49,8 +49,6 @@ tr:
   backlogs_statistics_sizing_consistent_failed: "Öykü boyutları kendi tahminlerine karşı değişir"
   backlogs_statistics_sizing_stddev: "Saatlik vb. standart sapma puanı: %{value} saat"
   backlogs_statistics_spent_hours_per_point: "Kabul edilen puan başına harcanan saat: %{value}"
-  backlogs_statistics_sprint_notes_available: "Son zamanlarda kapalı sprint/yorum notları var"
-  backlogs_statistics_sprint_notes_available_failed: "Kapatılan sprintlerin geriye dönük/yorum notları yok"
   backlogs_statistics_sprints: "%{value} sprint boyunca ölçüldü"
   backlogs_statistics_sprints_estimated: "Güncel sprint ve yeni kapatılan sprintlerin iş tahminleri var"
   backlogs_statistics_sprints_estimated_failed: "Kapalı veya açık olan değerinin altında puanlanmış sprintler"
@@ -71,8 +69,6 @@ tr:
   backlogs_story_tracker: "Öykü iş tipleri"
   backlogs_task: Görev
   backlogs_task_tracker: "Görev türü"
-  backlogs_wiki_template: "Sprint wiki sayfası için şablon."
-  button_edit_wiki: "Wiki sayfasını düzenle"
   comma_delimited_numbers: "Virgül ile ayrılmış numaralar"
   current_open_story_points: "Şu anki açık Öykü puanları:"
   error_blank: "boş olamaz"
