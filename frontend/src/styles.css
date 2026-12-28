@@ -40,7 +40,7 @@
 .rbx button { cursor: pointer; }
 /* 本体は submit にしか hover がないので足す。:where で詳細度を下げ、テーマの hover があればそちらを優先する */
 :where(.rbx) button:hover:not(:disabled), :where(.rbx) input:where([type='button']):hover { background-color: var(--oc-gray-2, var(--hover)); }
-.rbx-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; align-items: start; }
+.rbx-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 12px; align-items: start; }
 .rbx-backlog { margin-bottom: 12px; background: var(--surface); border: 1px solid var(--row-line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .rbx-backlog header { display: flex; gap: 10px; align-items: center; height: 36px; padding: 0 10px 0 12px; background: var(--bg); border-bottom: 1px solid var(--row-line); border-radius: var(--radius) var(--radius) 0 0; }
 .rbx-backlog header h3 { display: flex; align-items: center; margin: 0; flex: 1; min-width: 0; font-size: 15px; white-space: nowrap; }
@@ -77,7 +77,8 @@
 .rbx-meta { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); }
 .rbx-meta em { font-style: normal; font-size: 13px; }
 .rbx-meta b { color: var(--ink); }
-.rbx-draggable { cursor: grab; touch-action: none; }
+.rbx-draggable { cursor: grab; touch-action: manipulation; -webkit-touch-callout: none; }
+@media (pointer: coarse) { .rbx-draggable { user-select: none; -webkit-user-select: none; } }
 /* ドラッグ中の元の位置は、入る場所を示す点線の枠にする */
 .rbx li.rbx-dragging.rbx-draggable { border: 2px dashed var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); box-shadow: none; }
 .rbx li.rbx-dragging > * { visibility: hidden; }
@@ -107,7 +108,7 @@
 /* かんばんはページ全体でスクロールする (列の見出しは画面の上に残る) */
 .rbx-scroll { width: fit-content; min-width: fit-content; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 /* 狭い画面では、横だけ表の中でスクロールする (ヘッダーごと横にずれないように) */
-@media screen and (max-width: 899px) { .rbx-scroll { min-width: 0; overflow-x: auto; } }
+@media screen and (max-width: 899px) { .rbx-scroll { width: auto; min-width: 0; overflow-x: auto; } }
 /* Redmine の外枠の overflow 指定があると見出しが固定されないので、かんばんのページだけ解除する */
 @media screen and (min-width: 900px) {
   body.controller-rb_taskboards.action-show #wrapper, body.controller-rb_taskboards.action-show #content { overflow: visible; }
@@ -252,3 +253,26 @@
 .rbx button.rbx-icon, .rbx button.rbx-add, .rbx .rbx-dialog button.rbx-close { display: inline-flex; align-items: center; justify-content: center; }
 .rbx-check-menu summary { list-style: none; }
 .rbx-check-menu summary::-webkit-details-marker { display: none; }
+
+/* 狭い画面 (Redmine がスマホ向けの表示に切り替える幅) */
+.rbx button.rbx-more { display: none; }
+@media screen and (max-width: 899px) {
+  .rbx button.rbx-more { display: inline-flex; align-items: center; order: -1; }
+  .rbx .rbx-toolbar:not(.rbx-expanded) > :not(input[type='search'], .rbx-more, .rbx-links, .rbx-dates) { display: none; }
+  .rbx .rbx-toolbar > .rbx-links, .rbx .rbx-toolbar > .rbx-dates { order: -3; }
+  /* 戻るリンクと日付の次の行に、絞り込みとボタンを並べる */
+  .rbx-toolbar > .rbx-dates { margin-right: auto; }
+  .rbx .rbx-toolbar input[type='search'] { order: -2; flex: 1 1 calc(100% - 64px); min-width: 0; margin-left: 0; }
+  /* 名前を 1 行使って出し、日付と操作はその下に置く */
+  .rbx .rbx-backlog header:not(.rbx-editing) { flex-wrap: wrap; height: auto; row-gap: 4px; padding-top: 6px; padding-bottom: 6px; }
+  .rbx .rbx-backlog header:not(.rbx-editing) h3 { flex: 1 0 100%; }
+  .rbx .rbx-backlog header:not(.rbx-editing) .rbx-dates { margin-right: auto; }
+  .rbx .rbx-backlog header:not(.rbx-editing) .rbx-menu { margin-left: auto; }
+  .rbx .rbx-backlog header:not(.rbx-editing) .rbx-primary-link ~ .rbx-menu { margin-left: 0; }
+  /* 表示オプションは、ボタンの位置に関係なく画面からはみ出さない所に開く */
+  .rbx .rbx-toolbar .rbx-check-menu { position: static; }
+  .rbx .rbx-toolbar .rbx-check-menu > div { left: 8px; right: auto; }
+  /* ストーリー列を固定すると、ステータスの列が見えなくなる */
+  .rbx-board .rbx-story-cell { position: static; box-shadow: none; }
+  .rbx-board thead th:first-child { left: auto; box-shadow: none; }
+}

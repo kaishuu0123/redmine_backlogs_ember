@@ -4,7 +4,8 @@ import {
   type DragOverEvent,
   type DragStartEvent,
   KeyboardSensor,
-  PointerSensor,
+  MouseSensor,
+  TouchSensor,
   closestCenter,
   closestCorners,
   pointerWithin,
@@ -21,7 +22,9 @@ import type { Item } from './types';
 export function useDragSensors() {
   return useSensors(
     // クリックで編集できるように、少し動かすまではドラッグ扱いにしない
-    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
+    // 指では、スワイプをスクロールに使えるように、長押ししてからドラッグする
+    useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 8 } }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
       // Enter は編集に使うので、ドラッグの開始/終了は Space
@@ -59,7 +62,8 @@ export function dropTarget(event: DragEndEvent | DragOverEvent, lists: Record<st
   let after = false;
   if (rect) {
     // マウス操作ではポインタの位置、キーボード操作ではカードの中心で判定する
-    const start = event.activatorEvent as Partial<PointerEvent>;
+    const activator = event.activatorEvent as Partial<MouseEvent> & Partial<TouchEvent>;
+    const start: { clientX?: number; clientY?: number } = activator.touches?.[0] ?? activator;
     const x = start.clientX === undefined ? rect.left + rect.width / 2 : start.clientX + event.delta.x;
     const y = start.clientY === undefined ? rect.top + rect.height / 2 : start.clientY + event.delta.y;
     // 横並びの場合は、同じ行にあれば左右で判定する

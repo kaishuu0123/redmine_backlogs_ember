@@ -11,6 +11,7 @@ import { useBoard } from './hooks';
 import { canDropTask, cellKey, parseCellKey, sumPoints, taskLists, taskMoveParams, trackerStyle, type TaskFilter, showAll, storyVisible, taskVisible, storyFound, taskFound, today } from './logic';
 import { PhaseTag } from './PhaseTag';
 import { Switch } from './Switch';
+import { Toolbar } from './Toolbar';
 import type { Item, StoryRow, TaskboardData } from './types';
 import { Icon } from './Icon';
 
@@ -187,7 +188,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
           {w}
         </div>
       ))}
-      <div className="rbx-toolbar" ref={toolbarRef}>
+      <Toolbar label={labels.menu} ref={toolbarRef}>
         <nav className="rbx-links">
           {data.links.map((l) => (
             <a key={l.url} href={l.url}>
@@ -239,7 +240,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
             </button>
           </p>
         </CheckMenu>
-      </div>
+      </Toolbar>
 
       {stories.length === 0 && <p className="nodata">{labels.no_data}</p>}
 

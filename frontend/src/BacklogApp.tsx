@@ -12,6 +12,7 @@ import { readFlag, useBoard, writeFlag } from './hooks';
 import { type Lists, backlogKey, findContainer, matches, storyMoveParams, sumPoints, trackerStyle } from './logic';
 import { PhaseTag } from './PhaseTag';
 import { Switch } from './Switch';
+import { Toolbar } from './Toolbar';
 import type { Backlog, BacklogData, Item } from './types';
 import { Icon } from './Icon';
 
@@ -362,7 +363,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
           {labels.error}: {error}
         </div>
       )}
-      <div className="rbx-toolbar">
+      <Toolbar label={labels.menu}>
         {can.create_sprints && (
           <button type="button" onClick={() => setEditing({ type: 'new-sprint' })}>
             {labels.new_sprint}
@@ -394,7 +395,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
             { label: labels.backlogs, items: [...data.backlogs.releases, data.backlogs.product].map(option) },
           ]}
         />
-      </div>
+      </Toolbar>
       <DndContext
         sensors={sensors}
         collisionDetection={collision}
