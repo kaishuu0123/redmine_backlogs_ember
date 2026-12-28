@@ -83,12 +83,15 @@
 
 /* 付箋 (タスク・ストーリー)。タスクは担当者の色 (--user) */
 .rbx-task, .rbx-note { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 8px; font-size: 12px; line-height: 15px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-.rbx-task { width: 112px; min-height: 112px; border-color: color-mix(in srgb, color-mix(in srgb, var(--user, var(--neutral)) 45%, var(--surface)), var(--muted) 30%); background: color-mix(in srgb, color-mix(in srgb, var(--user, var(--neutral)) 21%, var(--surface)), var(--muted) 2%); box-shadow: 0 1px 3px rgba(16, 24, 40, 0.18), 0 4px 10px rgba(16, 24, 40, 0.12); }
+.rbx-task { width: 112px; height: 112px; border-color: color-mix(in srgb, color-mix(in srgb, var(--user, var(--neutral)) 45%, var(--surface)), var(--muted) 30%); background: color-mix(in srgb, color-mix(in srgb, var(--user, var(--neutral)) 21%, var(--surface)), var(--muted) 2%); box-shadow: 0 1px 3px rgba(16, 24, 40, 0.18), 0 4px 10px rgba(16, 24, 40, 0.12); }
 .rbx-note { box-shadow: 0 1px 3px rgba(16, 24, 40, 0.18), 0 4px 10px rgba(16, 24, 40, 0.12); }
 .rbx-note { width: 200px; min-height: 112px; background: color-mix(in srgb, color-mix(in srgb, var(--tracker) 17%, var(--surface)), var(--muted) 2%); border-color: color-mix(in srgb, color-mix(in srgb, var(--tracker) 35%, var(--surface)), var(--muted) 30%); }
 .rbx-idbar { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
 .rbx-task .rbx-subject, .rbx-note .rbx-subject { flex: 1; }
 .rbx-task .rbx-assignee { max-width: 72px; font-size: 12px; font-weight: 600; }
+/* カードは正方形のまま。長い題名は行数で切る (全文はマウスオーバーで見える) */
+.rbx-task .rbx-subject { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; min-height: 0; }
+.rbx-task:has(.rbx-priority) .rbx-subject { -webkit-line-clamp: 3; }
 .rbx-priority { font-size: 12px; color: var(--muted); }
 .rbx-hours, .rbx-badge { position: absolute; right: 6px; bottom: 6px; min-width: 22px; padding: 0 6px; font-size: 12px; line-height: 18px; text-align: center; border-radius: var(--radius); }
 .rbx-hours { color: var(--danger); background: var(--danger-bg); }
@@ -96,7 +99,7 @@
 .rbx button.rbx-add { align-self: flex-start; width: 24px; height: 22px; padding: 0; color: var(--muted); background: var(--surface); border: 1px dashed var(--control-line); border-radius: var(--radius); }
 
 /* かんばんはページ全体でスクロールする (列の見出しは画面の上に残る) */
-.rbx-scroll { min-width: fit-content; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.rbx-scroll { width: fit-content; min-width: fit-content; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 /* 狭い画面では、横だけ表の中でスクロールする (ヘッダーごと横にずれないように) */
 @media screen and (max-width: 899px) { .rbx-scroll { min-width: 0; overflow-x: auto; } }
 /* Redmine の外枠の overflow 指定があると見出しが固定されないので、かんばんのページだけ解除する */
@@ -107,7 +110,7 @@
   body.controller-rb_taskboards.action-show #main.nosidebar { flex-direction: row; }
 }
 /* ステータス列はカードの枚数に関係なく同じ幅にする */
-.rbx-board { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.rbx-board { border-collapse: collapse; table-layout: fixed; }
 .rbx-board thead th:first-child { width: 221px; }
 .rbx-board th, .rbx-board td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); vertical-align: top; padding: 8px; }
 .rbx-board tr > :last-child { border-right: 0; }
@@ -118,9 +121,9 @@
 .rbx-board td { height: 1px; }
 .rbx-story-cell { font-weight: normal; background: var(--bg); }
 /* 付箋は常に2列。列が狭いときは付箋のほうを縮める */
-.rbx ul.rbx-cell { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); align-content: start; gap: 6px; min-height: 112px; height: 100%; }
+.rbx ul.rbx-cell { display: grid; grid-template-columns: repeat(var(--cols, 2), 112px); align-content: start; gap: 6px; min-height: 112px; height: 100%; }
 .rbx-board td { padding: 8px 6px; }
-.rbx-cell .rbx-task { width: auto; min-width: 0; overflow-wrap: anywhere; }
+.rbx-cell .rbx-task { min-width: 0; overflow-wrap: anywhere; }
 .rbx-cell .rbx-task { padding: 6px; }
 .rbx-cell .rbx-task .rbx-assignee { min-width: 0; max-width: calc(100% - 24px); }
 .rbx-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: flex; align-items: flex-start; justify-content: center; z-index: 1000; overflow: auto; padding: 5vh 12px; }
@@ -164,6 +167,8 @@
 
 /* ツールバー: 左に作成、右に絞り込みと表示の操作 (元の画面の配置) */
 .rbx-toolbar { padding: 6px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
+/* 盤面が画面より広くても、ツールバーは画面内に残す */
+.rbx-toolbar { position: sticky; left: 0; z-index: 2; box-sizing: border-box; max-width: calc(100vw - 56px); }
 .rbx-toolbar input[type='search'] { margin-left: auto; min-width: 220px; }
 .rbx-story .rbx-subject { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rbx-multiline .rbx-story .rbx-subject { white-space: normal; }

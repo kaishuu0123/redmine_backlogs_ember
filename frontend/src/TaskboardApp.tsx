@@ -250,7 +250,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
         onDragEnd={onDragEnd}
       >
         <div className="rbx-scroll">
-          <table className="rbx-board" style={{ minWidth: 221 + data.statuses.length * (colWidth * 88 + 12), '--cols': colWidth } as CSSProperties}>
+          <table className="rbx-board" style={{ width: 221 + data.statuses.length * (colWidth * 118 + 7), '--cols': colWidth } as CSSProperties}>
             <thead>
               <tr>
                 <th>{labels.story_points}: {sumPoints(stories)}</th>
