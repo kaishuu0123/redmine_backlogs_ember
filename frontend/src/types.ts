@@ -1,7 +1,8 @@
 export interface Item {
   id: number;
   subject: string;
-  description: string;
+  /** バックログの一覧では省かれる */
+  description?: string;
   tracker_id: number;
   tracker: string;
   tracker_color: string;

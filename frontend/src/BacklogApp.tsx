@@ -16,6 +16,8 @@ import { Toolbar } from './Toolbar';
 import type { Backlog, BacklogData, Item } from './types';
 import { Icon } from './Icon';
 
+const CLOSED_STEP = 10;
+
 const isoDate = (offset = 0) => {
   const d = new Date();
   d.setDate(d.getDate() + offset);
@@ -47,6 +49,9 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   const [query, setQuery] = useState('');
   const [multiline, setMultiline] = useState(() => readFlag('rbx-multiline'));
   const [closed, setClosed] = useState<Backlog[] | null>(null);
+  // 完了したスプリントは新しいものから少しずつ表示する
+  const [closedLimit, setClosedLimit] = useState(CLOSED_STEP);
+  const [closedMore, setClosedMore] = useState(false);
   const { data, setData, error, setError, reload, mutate, auto, toggleAuto, flashed } = useBoard<BacklogData>(
     `${url}/data`,
     editing !== null || dragging !== null,
@@ -95,9 +100,12 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   const nameOf = (b: Backlog) => b.sprint?.name ?? b.release?.name ?? labels.product_backlog;
   const close = () => setEditing(null);
 
-  async function loadClosed() {
+  async function loadClosed(limit = closedLimit) {
     try {
-      setClosed(await getJson<Backlog[]>(`${url}/closed_sprints`));
+      const result = await getJson<{ sprints: Backlog[]; more: boolean }>(`${url}/closed_sprints?limit=${limit}`);
+      setClosed(result.sprints);
+      setClosedMore(result.more);
+      setClosedLimit(limit);
     } catch (e) {
       setError((e as Error).message);
     }
@@ -438,12 +446,17 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
                 </section>
               )}
               {left.map(renderBacklog)}
-              {closed ? (
-                closed.map(renderBacklog)
-              ) : (
+              {closed?.map(renderBacklog)}
+              {!closed ? (
                 <button type="button" onClick={() => void loadClosed()}>
                   {labels.show_closed_sprints}
                 </button>
+              ) : (
+                closedMore && (
+                  <button type="button" onClick={() => void loadClosed(closedLimit + CLOSED_STEP)}>
+                    {labels.show_more_sprints}
+                  </button>
+                )
               )}
             </div>
           )}

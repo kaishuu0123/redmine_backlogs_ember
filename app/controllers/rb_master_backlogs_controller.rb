@@ -13,7 +13,7 @@ class RbMasterBacklogsController < RbApplicationController
       stories = rb_preload(b[:stories].to_a)
       {
         :kind => 'release', :id => release.id, :release => rb_release_json(release),
-        :stories => stories.map { |s| rb_issue_json(s, :statuses => false) },
+        :stories => stories.map { |s| rb_issue_json(s, :list => true) },
         :accepts_stories => true,
         :can_add_story => true,
         :editable => User.current.allowed_to?(:modify_releases, release.project),
@@ -22,7 +22,7 @@ class RbMasterBacklogsController < RbApplicationController
     }
     product = {
       :kind => 'product', :id => nil,
-      :stories => rb_preload(RbStory.product_backlog(@project).to_a).map { |s| rb_issue_json(s, :statuses => false) },
+      :stories => rb_preload(RbStory.product_backlog(@project).to_a).map { |s| rb_issue_json(s, :list => true) },
       :accepts_stories => true,
       :can_add_story => true,
       :links => product_links
@@ -50,12 +50,19 @@ class RbMasterBacklogsController < RbApplicationController
     }
   end
 
+  # 完了したスプリントは増え続けるので、新しいものから limit 件だけ返す
   def closed_sprints
-    backlogs = RbStory.backlogs_by_sprint(@project, @project.closed_sprints)
-    render :json => backlogs.map { |b| sprint_backlog_json(b) }
+    all = @project.closed_sprints.to_a
+    limit = [params[:limit].to_i, CLOSED_SPRINTS].max
+    newest = all.sort_by { |s| [s.effective_date || s.sprint_start_date || Date.new(0), s.id] }.last(limit).map(&:id).to_set
+    # 並びは設定の順のまま
+    backlogs = RbStory.backlogs_by_sprint(@project, all.select { |s| newest.include?(s.id) })
+    render :json => { :sprints => backlogs.map { |b| sprint_backlog_json(b) }, :more => all.size > limit }
   end
 
   private
+
+  CLOSED_SPRINTS = 10
 
   def rb_view_settings
     {
@@ -70,7 +77,7 @@ class RbMasterBacklogsController < RbApplicationController
     open = sprint.status == 'open'
     {
       :kind => 'sprint', :id => sprint.id, :sprint => rb_sprint_json(sprint),
-      :stories => stories.map { |s| rb_issue_json(s, :statuses => false) },
+      :stories => stories.map { |s| rb_issue_json(s, :list => true) },
       :accepts_stories => sprint.status != 'closed',
       :can_add_story => open,
       :editable => sprint.status != 'closed' && User.current.allowed_to?(:update_sprints, sprint.project),

@@ -37,8 +37,8 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
     assert_no_match(/translation[_ ]missing/i, response.body)
   end
 
-  test 'data leaves out the allowed statuses, which are fetched per story' do
-    assert(data['backlogs']['product']['stories'].none? { |s| s.key?('allowed_status_ids') })
+  test 'data leaves out descriptions and allowed statuses, which are fetched per story' do
+    assert(data['backlogs']['product']['stories'].none? { |s| s.key?('allowed_status_ids') || s.key?('description') })
 
     get "/rb/story/statuses/#{@first.id}", :params => { :project_id => @project.id }
     assert_response :success
@@ -141,7 +141,21 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
     assert_response :success
     assert_equal 'closed', @sprint.reload.status
     get "/rb/master_backlog/#{@project.identifier}/closed_sprints"
-    assert_includes json.map { |b| b['id'] }, @sprint.id
+    assert_includes json['sprints'].map { |b| b['id'] }, @sprint.id
+    assert_not json['more']
+  end
+
+  test 'closed sprints come ten at a time, newest first to be included' do
+    ids = (1..12).map do |i|
+      RbSprint.create!(:project => @project, :name => "Old #{i}", :status => 'closed',
+                       :sprint_start_date => Date.new(2020, i, 1), :effective_date => Date.new(2020, i, 14)).id
+    end
+    get "/rb/master_backlog/#{@project.identifier}/closed_sprints"
+    assert_equal ids.last(10).sort, json['sprints'].map { |b| b['id'] }.sort
+    assert json['more']
+    get "/rb/master_backlog/#{@project.identifier}/closed_sprints", :params => { :limit => 20 }
+    assert_empty ids - json['sprints'].map { |b| b['id'] }
+    assert_not json['more']
   end
 
   test 'reset sprint is not reachable by GET' do

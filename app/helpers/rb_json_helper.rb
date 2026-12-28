@@ -23,7 +23,7 @@ module RbJsonHelper
     :blocks => :field_blocks,
     :save => :button_save, :cancel => :button_cancel, :create => :button_create,
     :edit => :button_edit, :open_issue => :label_rb_open_issue, :close => :button_close,
-    :show_closed_sprints => :label_show_completed_sprints, :refresh => :label_rb_refresh,
+    :show_closed_sprints => :label_show_completed_sprints, :show_more_sprints => :label_rb_show_more_sprints, :refresh => :label_rb_refresh,
     :filter => :label_filter_plural, :my_items => :label_rb_my_items, :all => :label_all,
     :confirm_reset => :warning_reset_sprint, :confirm_discard => :label_rb_confirm_discard, :loading => :label_loading,
     :none => :label_none, :task_board => :label_task_board, :menu => :label_rb_menu, :column_width => :label_column_width, :me => :label_me,
@@ -40,19 +40,20 @@ module RbJsonHelper
   end
 
   # 一覧で 1 件ずつ読まないように、まとめて読み込む
-  def rb_preload(issues)
-    ActiveRecord::Associations::Preloader.new(
-      :records => issues, :associations => [:tracker, :status, :priority, :project, :assigned_to, :category]
-    ).call
+  # :workflow => true は、ステータスの判定で参照するもの (作成者、ブロックしているチケット) も読む
+  def rb_preload(issues, workflow: false)
+    associations = [:tracker, :status, :priority, :project, :assigned_to, :category]
+    associations += [{ :tracker => :default_status }, :author, { :relations_to => { :issue_from => :status } }] if workflow
+    ActiveRecord::Associations::Preloader.new(:records => issues, :associations => associations).call
     issues
   end
 
-  # :statuses => false は、変更できるステータスを省く。ワークフローの判定はチケットごとに
-  # 問い合わせが走るので、件数の多い一覧では必要になったときに取得する
-  def rb_issue_json(issue, statuses: true)
+  # :list => true はバックログの一覧用で、一覧で使わないものを省く。
+  # 説明は件数が多いと大きく、変更できるステータスはチケットごとに問い合わせが走るので編集するときに取得する
+  def rb_issue_json(issue, list: false)
     editable = issue.attributes_editable?(User.current)
     json = {
-      :id => issue.id, :subject => issue.subject, :description => issue.description.to_s,
+      :id => issue.id, :subject => issue.subject,
       :tracker_id => issue.tracker_id, :tracker => issue.tracker.name,
       :tracker_color => Backlogs.tracker_color(issue.tracker_id),
       :status_id => issue.status_id, :status => issue.status.name, :closed => issue.closed?,
@@ -67,7 +68,10 @@ module RbJsonHelper
       :estimated_hours => issue.estimated_hours, :position => issue.position,
       :editable => editable, :url => issue_path(issue)
     }
-    json[:allowed_status_ids] = rb_allowed_status_ids(issue) if statuses
+    unless list
+      json[:description] = issue.description.to_s
+      json[:allowed_status_ids] = rb_allowed_status_ids(issue)
+    end
     json
   end
 

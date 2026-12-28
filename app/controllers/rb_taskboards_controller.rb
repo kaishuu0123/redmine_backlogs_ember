@@ -6,7 +6,10 @@ class RbTaskboardsController < RbApplicationController
 
   def data
     tracker = Tracker.find(RbTask.tracker)
-    stories = @sprint.stories.to_a
+    stories = rb_preload(@sprint.stories.to_a, :workflow => true)
+    # ストーリーごとに読まないように、タスクはまとめて取得する
+    tasks = rb_preload(Issue.visible.where(:parent_id => stories.map(&:id), :tracker_id => tracker.id).order(:lft).to_a, :workflow => true).
+            group_by(&:parent_id)
 
     render :json => {
       :project => { :id => @project.id, :identifier => @project.identifier, :name => @project.name },
@@ -16,7 +19,7 @@ class RbTaskboardsController < RbApplicationController
       :warnings => tracker_warnings(tracker),
       :stories => stories.map { |story|
         rb_issue_json(story).merge(
-          :tasks => story.children.visible.where(:tracker_id => tracker.id).order(:lft).map { |t| rb_issue_json(t) },
+          :tasks => tasks.fetch(story.id, []).map { |t| rb_issue_json(t) },
           :can_add_task => User.current.allowed_to?(:create_tasks, story.project)
         )
       },

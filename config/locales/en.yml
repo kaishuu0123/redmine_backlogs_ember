@@ -209,6 +209,7 @@ en:
   label_velocity: "Velocity"
   label_rb_open_issue: "Open issue"
   label_rb_refresh: "Refresh"
+  label_rb_show_more_sprints: "Show older sprints"
   label_rb_my_items: "Mine"
   label_rb_menu: "Menu"
   label_rb_error: "Error"

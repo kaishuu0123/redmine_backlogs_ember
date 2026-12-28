@@ -211,6 +211,7 @@ ja:
   label_velocity: "ベロシティ"
   label_rb_open_issue: "チケットを開く"
   label_rb_refresh: "更新"
+  label_rb_show_more_sprints: "さらに前のスプリントを表示"
   label_rb_my_items: "自分の担当"
   label_rb_menu: "メニュー"
   label_rb_error: "エラー"
