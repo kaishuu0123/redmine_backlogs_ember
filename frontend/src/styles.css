@@ -37,7 +37,7 @@
 .rbx button { cursor: pointer; }
 .rbx-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; align-items: start; }
 .rbx-backlog { margin-bottom: 12px; background: var(--surface); border: 1px solid var(--row-line); border-radius: var(--radius); box-shadow: var(--shadow); }
-.rbx-backlog header { display: flex; gap: 10px; align-items: center; height: 44px; padding: 0 10px 0 12px; background: var(--bg); border-bottom: 1px solid var(--row-line); border-radius: var(--radius) var(--radius) 0 0; }
+.rbx-backlog header { display: flex; gap: 10px; align-items: center; height: 36px; padding: 0 10px 0 12px; background: var(--bg); border-bottom: 1px solid var(--row-line); border-radius: var(--radius) var(--radius) 0 0; }
 .rbx-backlog header h3 { display: flex; align-items: center; margin: 0; flex: 1; min-width: 0; font-size: 15px; white-space: nowrap; }
 /* 幅が足りないときは名前だけを省略し、種類や時期のタグは残す */
 .rbx-backlog header h3 .rbx-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -180,7 +180,7 @@
 /* Redmine は submit ボタンだけ別の装飾をするので、大きさを揃える */
 .rbx .rbx-inline-actions button, .rbx .rbx-actions button { appearance: none; height: 30px; min-width: 6.5em; margin: 0; padding: 0 12px; line-height: 28px; }
 .rbx .rbx-inline-actions button { height: 24px; min-width: 7em; padding: 0 10px; font-size: 13px; line-height: 22px; }
-.rbx-backlog header.rbx-editing { height: auto; min-height: 44px; padding-top: 5px; padding-bottom: 5px; }
+.rbx-backlog header.rbx-editing { height: auto; min-height: 36px; padding-top: 3px; padding-bottom: 3px; }
 .rbx-backlog header input[type='text'] { font-weight: 600; }
 .rbx-subject, .rbx-meta [data-field], .rbx-dates span { cursor: text; }
 
