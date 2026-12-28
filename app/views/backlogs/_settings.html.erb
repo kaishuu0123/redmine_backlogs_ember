@@ -1,11 +1,36 @@
 <style>
   .rb-settings table { border-collapse: collapse; }
   .rb-settings td, .rb-settings th { padding: 0 1em; text-align: left; vertical-align: top; border: 1px solid #ccc; }
-  .rb-settings td.unfit { text-decoration: line-through; }
-  .rb-settings td.selected { font-weight: bold; }
   .rb-settings td.ok { background-color: #cfc; }
   .rb-settings td.error { background-color: #fcc; }
+  /* 見本は、バックログの行と同じ混ぜ方で見せる */
+  .rb-settings td.rb-color { white-space: nowrap; }
+  .rb-settings td.rb-color input { vertical-align: middle; margin-right: 6px; }
+  .rb-settings .rb-swatch { width: 20px; height: 20px; margin: 0; padding: 0; vertical-align: middle; cursor: pointer; border: 1px solid #a9b0bc; border-radius: 3px; background: color-mix(in srgb, color-mix(in srgb, var(--swatch) 17%, #fff), #667085 2%); }
+  .rb-settings .rb-swatch[aria-pressed="true"] { border: 2px solid var(--swatch); }
+  .rb-settings .rb-role { margin-left: 6px; padding: 0 5px; font-size: 11px; border: 1px solid #a9b0bc; border-radius: 3px; white-space: nowrap; }
+  .rb-settings table.list { width: 100%; }
+  .rb-settings table.list th, .rb-settings table.list td { white-space: normal; text-align: left; vertical-align: top; }
+  .rb-settings table.list th em.info { display: block; margin: 0; padding: 0; font-weight: normal; font-size: 11px; }
+  .rb-settings table.list td.rb-color { white-space: nowrap; width: 1%; }
+  .rb-settings table.list td.name { white-space: nowrap; width: 1%; }
+  .rb-settings .rb-scroll { overflow-x: auto; }
 </style>
+<%= javascript_tag do %>
+  $(function() {
+    function mark(cell) {
+      var value = cell.find('input').val().toLowerCase();
+      cell.find('.rb-swatch').each(function() { $(this).attr('aria-pressed', $(this).data('color') === value); });
+    }
+    $('.rb-settings td.rb-color').each(function() { mark($(this)); });
+    $('.rb-settings .rb-swatch').on('click', function() {
+      var cell = $(this).closest('td');
+      cell.find('input').val($(this).data('color'));
+      mark(cell);
+    });
+    $('.rb-settings td.rb-color input').on('input', function() { mark($(this).closest('td')); });
+  });
+<% end %>
 <div class="rb-settings">
 <h2>Backlogs version <%= Backlogs.version %></h2>
 <div>Redmine version <%= Backlogs.platform_support %></div>
@@ -38,37 +63,48 @@
   <%= content_tag(:label, l(:backlogs_default_story_tracker)) %>
   <%= select_tag("settings[default_story_tracker]", options_from_collection_for_select(Tracker.all, :id, :name, Backlogs.setting[:default_story_tracker])) %>
   
-  <table>
-    <thead>
-      <tr>
-        <th>Tracker</th>
-        <th><%= l(:backlogs_tracker_color) %></th>
-        <th>To&nbsp;do</th>
-        <th>In&nbsp;progress</th>
-        <th>Accepted</th>
-        <th>Rejected</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% Tracker.all.each do |tracker| %>
-        <% states = tracker.issue_statuses.group_by {|status| status.backlog(tracker)} %>
-        <tr>
-          <td class="<%= RbStory.trackers.include?(tracker.id) ? 'selected' : 'not-selected' %> <%= tracker.backlog? ? 'fit' : 'unfit' %>"><%= h tracker.name %></span></td>
-          <td><%= color_field_tag("settings[tracker_colors][#{tracker.id}]", Backlogs.tracker_color(tracker.id), :id => "tracker_color_#{tracker.id}") %></td>
-          <td><%= h((states[:new] || []).join(', ')) %></td>
-          <td><%= h((states[:in_progress] || []).join(', ')) %></td>
-          <td><%= h((states[:success] || []).join(', ')) %></td>
-          <td><%= h((states[:failure] || []).join(', ')) %></td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
 </p>
 
 <p>
   <%= content_tag(:label, l(:backlogs_task_tracker)) %>
   <%= select_tag("settings[task_tracker]", options_from_collection_for_select(Tracker.all, :id, :name, RbTask.tracker)) %>
 </p>
+
+  <p><em class="info"><%= l(:text_rb_status_table) %></em></p>
+  <div class="rb-scroll">
+  <table class="list">
+    <thead>
+      <tr>
+        <th><%= l(:field_tracker) %></th>
+        <th><%= l(:backlogs_tracker_color) %></th>
+        <% [:new, :in_progress, :success, :failure].each do |state| %>
+          <th><%= l("label_rb_state_#{state}") %><br /><em class="info"><%= l("text_rb_state_#{state}") %></em></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% Tracker.sorted.each do |tracker| %>
+        <% states = tracker.issue_statuses.group_by {|status| status.backlog(tracker)} %>
+        <tr>
+          <td class="name">
+            <%= tracker.name %>
+            <% if RbStory.trackers.include?(tracker.id) %><span class="rb-role"><%= l(:label_rb_role_story) %></span><% end %>
+            <% if RbTask.tracker == tracker.id %><span class="rb-role"><%= l(:label_rb_role_task) %></span><% end %>
+          </td>
+          <td class="rb-color">
+            <%= color_field_tag("settings[tracker_colors][#{tracker.id}]", Backlogs.tracker_color(tracker.id), :id => "tracker_color_#{tracker.id}") %>
+            <% Backlogs::TRACKER_COLORS.each do |color| %>
+              <button type="button" class="rb-swatch" data-color="<%= color %>" style="--swatch: <%= color %>" title="<%= color %>" aria-label="<%= color %>"></button>
+            <% end %>
+          </td>
+          <% [:new, :in_progress, :success, :failure].each do |state| %>
+            <td><%= (states[state] || []).join(', ').presence || '-' %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
 
 <p>
   <%= content_tag(:label, l(:backlogs_wiki_template)) %>

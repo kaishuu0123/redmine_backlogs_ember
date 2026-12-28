@@ -71,6 +71,17 @@ ja:
   backlogs_tracker_color: "色"
   backlogs_story_tracker: ストーリーに利用するトラッカー
   backlogs_task: タスク
+  text_rb_status_table: "下の4つの列は、各ステータスをバックログでどう数えるかの確認用です。ステータスの設定から自動で決まり、ここでは変更できません（変更できるのは色だけです）。"
+  label_rb_state_new: "未着手"
+  text_rb_state_new: "初期ステータス、または進捗率 0%"
+  label_rb_state_in_progress: "進行中"
+  text_rb_state_in_progress: "その他の未完了"
+  label_rb_state_success: "達成して終了"
+  text_rb_state_success: "終了で進捗率が 100% か未設定。ポイントを数える"
+  label_rb_state_failure: "未達成で終了"
+  text_rb_state_failure: "終了で進捗率が 100% 未満（却下など）。ポイントを数えない"
+  label_rb_role_story: "ストーリー"
+  label_rb_role_task: "タスク"
   backlogs_task_tracker: タスクとして利用のトラッカー
   backlogs_wiki_template: スプリントのテンプレートのWikiページ
   button_edit_wiki: Wikiページの編集
