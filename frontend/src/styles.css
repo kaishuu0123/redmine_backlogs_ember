@@ -126,6 +126,10 @@
 .rbx-board thead th:last-child { border-top-right-radius: var(--radius); }
 .rbx-board td { height: 1px; }
 .rbx-story-cell { font-weight: normal; background: var(--bg); }
+/* 横に動かしてもストーリーは左に残す。border-collapse の枠線は固定した列に付いてこないので影で引く */
+.rbx-board .rbx-story-cell, .rbx-board thead th:first-child { position: sticky; left: 0; box-shadow: 1px 0 0 var(--line); }
+.rbx-board .rbx-story-cell { z-index: 1; }
+.rbx-board thead th:first-child { z-index: 2; }
 /* 付箋は常に2列。列が狭いときは付箋のほうを縮める */
 .rbx ul.rbx-cell { display: grid; grid-template-columns: repeat(var(--cols, 2), 112px); align-content: start; gap: 6px; min-height: 112px; height: 100%; }
 .rbx-board td { padding: 8px 6px; }
@@ -174,7 +178,7 @@
 /* ツールバー: 左に作成、右に絞り込みと表示の操作 (元の画面の配置) */
 .rbx-toolbar { padding: 6px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
 /* 盤面が画面より広くても、ツールバーは画面内に残す */
-.rbx-toolbar { position: sticky; left: 0; z-index: 2; box-sizing: border-box; }
+.rbx-toolbar { position: sticky; left: 0; z-index: 4; box-sizing: border-box; }
 .rbx-toolbar input[type='search'] { margin-left: auto; min-width: 220px; }
 .rbx-story .rbx-subject { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rbx-multiline .rbx-story .rbx-subject { white-space: normal; }
