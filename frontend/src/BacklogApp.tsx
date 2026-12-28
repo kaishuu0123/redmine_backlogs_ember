@@ -191,6 +191,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
       { name: 'name', label: labels.name, type: 'text', value: sprint?.name ?? '', required: true },
       { name: 'sprint_start_date', label: labels.start_date, type: 'date', value: sprint ? (sprint.sprint_start_date ?? '') : isoDate() },
       { name: 'effective_date', label: labels.end_date, type: 'date', value: sprint ? (sprint.effective_date ?? '') : isoDate(14) },
+      { name: 'description', label: labels.description, type: 'textarea', value: sprint?.description ?? '' },
     ];
   }
 

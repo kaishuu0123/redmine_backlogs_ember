@@ -3,7 +3,7 @@ import type { Params } from './api';
 import type { Field } from './Dialog';
 import type { Labels } from './types';
 
-/** その場編集。Enter で保存、Esc で取り消し。 */
+/** その場編集。Enter で保存、Esc で取り消し。複数行の欄では Enter は改行、Ctrl/⌘+Enter で保存。 */
 export function InlineForm(props: {
   /** 入力中の値で選択肢が変わる場合は関数で渡す */
   fields: Field[] | ((values: Record<string, string>) => Field[]);
@@ -47,7 +47,7 @@ export function InlineForm(props: {
       return;
     }
     if (e.key === 'Escape') props.onClose();
-    else if (e.key === 'Enter' && !(e.target as HTMLElement).closest('button')) {
+    else if (e.key === 'Enter' && !(e.target as HTMLElement).closest(e.ctrlKey || e.metaKey ? 'button' : 'button, textarea')) {
       e.preventDefault();
       form.current?.requestSubmit();
     }
@@ -72,6 +72,8 @@ export function InlineForm(props: {
               </option>
             ))}
           </select>
+        ) : f.type === 'textarea' ? (
+          <textarea key={f.name} rows={3} placeholder={f.label} className={`rbx-field-${f.name}`} {...common} />
         ) : (
           <input key={f.name} type={f.type} step={f.type === 'number' ? 'any' : undefined} className={`rbx-field-${f.name}`} {...common} />
         );

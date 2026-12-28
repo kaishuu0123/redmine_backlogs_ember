@@ -72,7 +72,7 @@
 .rbx-board td { height: 1px; }
 .rbx-story-cell { font-weight: normal; background: var(--bg); }
 /* 付箋は常に2列。列が狭いときは付箋のほうを縮める */
-.rbx ul.rbx-cell { display: grid; grid-template-columns: repeat(2, minmax(0, 140px)); align-content: start; gap: 6px; min-height: 112px; height: 100%; }
+.rbx ul.rbx-cell { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 140px)); align-content: start; gap: 6px; min-height: 112px; height: 100%; }
 .rbx-board td { padding: 8px 6px; }
 .rbx-cell .rbx-task { width: auto; min-width: 0; overflow-wrap: anywhere; }
 .rbx-cell .rbx-task { padding: 6px; }
@@ -130,6 +130,7 @@
 .rbx-inline select, .rbx-toolbar select { padding-right: 24px; cursor: pointer; }
 .rbx-inline input[type='text'] { flex: 1; min-width: 12em; }
 .rbx-inline .rbx-field-story_points { width: 5em; }
+.rbx-inline textarea { flex-basis: 100%; min-width: 0; padding: 4px 6px; border: 1px solid #d0d5dd; border-radius: 6px; font: inherit; font-weight: 400; resize: vertical; }
 .rbx-inline-actions { display: flex; flex-basis: 100%; justify-content: flex-end; gap: 6px; }
 /* Redmine は submit ボタンだけ別の装飾をするので、大きさを揃える */
 .rbx .rbx-inline-actions button, .rbx .rbx-actions button { appearance: none; height: 30px; min-width: 6.5em; margin: 0; padding: 0 12px; line-height: 28px; }
@@ -147,7 +148,8 @@
 .rbx-check-menu label { display: flex; gap: 6px; align-items: center; padding: 3px 0; white-space: nowrap; }
 .rbx-check-menu p { display: flex; gap: 6px; margin: 0 0 8px; }
 /* かんばん: 左に戻る、右に表示の操作（バックログ画面と同じ並び） */
-.rbx-toolbar .rbx-links + .rbx-check-menu { margin-left: auto; }
+.rbx-toolbar .rbx-colwidth { display: flex; gap: 6px; align-items: center; margin-left: auto; white-space: nowrap; }
+.rbx .rbx-toolbar .rbx-colwidth select { margin: 0; padding-right: 24px; }
 .rbx .rbx-toolbar .rbx-links a { padding: 5px 12px; border: 1px solid #d0d5dd; border-radius: 6px; background: #fff; color: var(--ink); white-space: nowrap; }
 .rbx .rbx-toolbar .rbx-links a::before { content: '← '; }
 .rbx .rbx-toolbar .rbx-links a:hover { background: var(--line); text-decoration: none; }

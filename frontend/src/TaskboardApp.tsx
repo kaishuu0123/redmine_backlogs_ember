@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { DndContext, type DragEndEvent, DragOverlay } from '@dnd-kit/core';
 import { useState } from 'react';
 import { send } from './api';
@@ -15,7 +16,28 @@ function today(): string {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
 
+/** 列の幅は、ステータスの列に横に並べるカードの枚数で指定する */
+const COL_WIDTHS = [1, 2, 3, 4];
+const COL_WIDTH_KEY = 'rbx-colwidth';
+const readColWidth = () => {
+  try {
+    const w = Number(window.localStorage.getItem(COL_WIDTH_KEY));
+    return COL_WIDTHS.includes(w) ? w : 2;
+  } catch {
+    return 2;
+  }
+};
+
 export function TaskboardApp({ url, base }: { url: string; base: string }) {
+  const [colWidth, setColWidth] = useState(readColWidth);
+  const changeColWidth = (w: number) => {
+    setColWidth(w);
+    try {
+      window.localStorage.setItem(COL_WIDTH_KEY, String(w));
+    } catch {
+      /* 保存できなくても動作は続ける */
+    }
+  };
   const [dialog, setDialog] = useState<DialogSpec | null>(null);
   const [timeDialog, setTimeDialog] = useState<DialogSpec | null>(null);
   const drag = useDragPreview((task, key) => canDropTask(task, key, data?.stories ?? []), true);
@@ -175,6 +197,16 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
             </a>
           ))}
         </nav>
+        <label className="rbx-colwidth">
+          {labels.column_width}
+          <select value={colWidth} onChange={(e) => changeColWidth(Number(e.target.value))}>
+            {COL_WIDTHS.map((w) => (
+              <option key={w} value={w}>
+                {w}
+              </option>
+            ))}
+          </select>
+        </label>
         <CheckMenu
           label={labels.filter_tasks}
           onToggle={toggleFilter}
@@ -219,7 +251,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
         onDragEnd={onDragEnd}
       >
         <div className="rbx-scroll">
-          <table className="rbx-board" style={{ minWidth: 221 + data.statuses.length * 188 }}>
+          <table className="rbx-board" style={{ minWidth: 221 + data.statuses.length * (colWidth * 88 + 12), '--cols': colWidth } as CSSProperties}>
             <thead>
               <tr>
                 <th>{labels.story_points}: {sumPoints(stories)}</th>
