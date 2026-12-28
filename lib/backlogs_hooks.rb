@@ -222,6 +222,49 @@ module BacklogsHooks
         end
       end
 
+      # ロードマップのサイドバーに、ベロシティとその内訳を出す
+      def view_layouts_base_sidebar(context={})
+        controller = context[:controller]
+        project = context[:project]
+        return '' unless controller.is_a?(VersionsController) && controller.action_name == 'index'
+        return '' unless project && velocity_visible?(project)
+
+        statistics = project.scrum_statistics
+        return '' unless statistics.velocity
+
+        rows = statistics.past_sprints.map do |sprint|
+          content_tag(:li, safe_join([link_to(sprint.name, version_path(sprint.id)), " #{format_points(statistics.accepted_points(sprint))} pt"]))
+        end
+        content_tag(:div,
+                    safe_join([content_tag(:h3, l(:label_velocity)),
+                               content_tag(:p, safe_join([content_tag(:strong, "#{format_points(statistics.velocity)} pt"),
+                                                          tag.br, l(:text_rb_velocity, :count => rows.size)])),
+                               content_tag(:ul, safe_join(rows))]),
+                    :class => 'rb-velocity')
+      end
+
+      # ロードマップの各バージョンの下に、ストーリーポイントを出す
+      def view_projects_roadmap_version_bottom(context={})
+        version = context[:version]
+        return '' unless velocity_visible?(version.project)
+
+        stories = RbStory.where(:fixed_version_id => version.id, :tracker_id => RbStory.trackers)
+        total = stories.sum(:story_points).to_f
+        return '' if total == 0
+
+        done = stories.to_a.select { |s| s.status.backlog(s.tracker) == :success }.sum { |s| s.story_points.to_f }
+        content_tag(:p, l(:label_rb_version_points, :done => format_points(done), :total => format_points(total)), :class => 'rb-version-points')
+      end
+
+      def velocity_visible?(project)
+        project.module_enabled?('backlogs') && Backlogs.configured?(project) &&
+          User.current.allowed_to?(:view_master_backlog, project)
+      end
+
+      def format_points(points)
+        points.round(1).to_s.sub(/\.0\z/, '')
+      end
+
       def view_my_account(context={ })
         begin
           return %{

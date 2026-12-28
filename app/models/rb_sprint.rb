@@ -61,43 +61,5 @@ class RbSprint < Version
     return stories.inject(0){|sum, story| sum + story.story_points.to_i}
   end
 
-  def eta
-    return nil if ! self.sprint_start_date
 
-    dpp = self.project.scrum_statistics.info[:average_days_per_point]
-    return nil if !dpp
-
-    derived_days = if Backlogs.setting[:include_sat_and_sun]
-                     Integer(self.points * dpp)
-                   else
-                     # 5 out of 7 are working days
-                     Integer(self.points * dpp * 7.0/5)
-                   end
-    return self.sprint_start_date + derived_days
-  end
-
-  def activity
-    bd = self.burndown
-
-    # assume a sprint is active if it's only 2 days old
-    return true if bd[:hours_remaining] && bd[:hours_remaining].compact.size <= 2
-
-    return Issue.exists?(['fixed_version_id = ? and ((updated_on between ? and ?) or (created_on between ? and ?))', self.id, -2.days.from_now, Time.now, -2.days.from_now, Time.now])
-  end
-
-  def impediments
-    @impediments ||= Issue.where(
-            ["#{Issue.table_name}.id in (
-              select issue_from_id
-              from issue_relations ir
-              join issues blocked
-                on blocked.id = ir.issue_to_id
-                and blocked.tracker_id in (?)
-                and blocked.fixed_version_id = (?)
-              where ir.relation_type = 'blocks'
-              )",
-            RbStory.trackers + [RbTask.tracker],
-            self.id]
-      ) #.sort {|a,b| a.closed? == b.closed? ?  a.updated_on <=> b.updated_on : (a.closed? ? 1 : -1) }
-  end
 end

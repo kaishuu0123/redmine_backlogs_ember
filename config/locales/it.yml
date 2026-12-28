@@ -2,7 +2,6 @@
 it:
   backlogs_active: attivo
   backlogs_any: qualsiasi
-  backlogs_auto_assign_task: "Assegna automaticamente il task all'utente corrente"
   backlogs_burndown_print_height: "Altezza stampa Burndown"
   backlogs_burndown_print_width: "Larghezza stampa Burndown"
   backlogs_burndown_settings: "Impostazioni Burndown"
@@ -18,15 +17,10 @@ it:
   backlogs_pblpage_settings: "Impostazioni pagina Product Backlog"
   backlogs_points_burn_direction: "Points burn up/down"
   backlogs_product_backlog: "Product backlog"
-  backlogs_scrum_stats_menu_application: "Menu Applicazione"
-  backlogs_scrum_stats_menu_none: "Nessuno"
-  backlogs_scrum_stats_menu_position: "Posizione del menu Statistiche Scrum"
-  backlogs_scrum_stats_menu_top: "Menu superiore"
   backlogs_sharing_enabled: "Abilita condivisione"
   backlogs_sharing_new_sprint: "Condividi i nuovi Sprints"
   backlogs_sharing_new_sprint_explanation: "Nonostante tutte le opzioni elencate qui, i nuovi sprints sono condivisi unicamente in base ai permessi di utenti e progetti. Gli sprint condivisi con tutto il sistema possono essere creati unicamente dagli amministratori, gli sprint condivisi con l'alberatura o gerarchia progetto necessitano di permessi sup progetto gerarchicamente più in alto."
   backlogs_sharing_support: "Condivisione Backlogs"
-  backlogs_show_in_scrum_stats: "Visualizza progetto nelle statistiche Scrum"
   backlogs_show_priority: "Visualizza la priorità del task nella taskboard"
   backlogs_show_redmine_std_header: "Visualizza intestazione redmine nelle pagine backlogs"
   backlogs_show_stories_from_subprojects_in_backlog: "Visualizza le storie dei sottoprogetti nel backlog"
@@ -35,28 +29,6 @@ it:
   backlogs_sprint_sort_order_asc: ascendente
   backlogs_sprint_sort_order_desc: discendente
   backlogs_sprints: Sprints
-  backlogs_statistics_active: "Il progetto mostra attività"
-  backlogs_statistics_active_failed: "Il progetto non mostra attività"
-  backlogs_statistics_committed_velocity_stable: "Committed velocity is stable across sprints"
-  backlogs_statistics_committed_velocity_stable_failed: "Committed velocity is not stable across sprints"
-  backlogs_statistics_hours_per_point: "%{value} ore per punto in media"
-  backlogs_statistics_product_backlog_filled: "il Product Backlog ha storie"
-  backlogs_statistics_product_backlog_filled_failed: "il Product Backlog è vuoto"
-  backlogs_statistics_product_backlog_sized: "Le storie in cima al product backlog hanno dimensione"
-  backlogs_statistics_product_backlog_sized_failed: "La cima del product backlog ha storie non dimensionate"
-  backlogs_statistics_sizing_consistent: "La dimensione delle storie è stabile rispetto alle stime"
-  backlogs_statistics_sizing_consistent_failed: "La dimensione delle storie varia rispetto alle stime"
-  backlogs_statistics_sizing_stddev: "Deviazione standard su ore vs. punti: %{value} ore"
-  backlogs_statistics_spent_hours_per_point: "%{value} ore spese in media per punto accettato"
-  backlogs_statistics_sprints: "Misurato su %{value} sprints"
-  backlogs_statistics_sprints_estimated: "Gli sprint attivi o chiusi di recente hanno stime per i propri task"
-  backlogs_statistics_sprints_estimated_failed: "Sprint attivi o chiusi con storie non stimate"
-  backlogs_statistics_sprints_sized: "Gli sprint attivi o chiusi di recente erano dimensionati"
-  backlogs_statistics_sprints_sized_failed: "Il progetto ha storie non dimensionate su sprint attivi o chiusi di recente"
-  backlogs_statistics_velocity: "Velocità: %{value}"
-  backlogs_statistics_velocity_stddev: "Deviazione standard velocità: %{value} punti"
-  backlogs_statistics_yield: "Il progetto ha una buona media"
-  backlogs_statistics_yield_failed: "Il progetto ha una media bassa"
   backlogs_story: Story
   backlogs_story_close_status: "Quando tutti i task sono chiusi aggiorna la storia a:"
   backlogs_story_follow_task_status_close: "Chiusa quanto tutti i task sono chiusi"
@@ -158,7 +130,6 @@ it:
   label_release_start_date: "Data inizio release"
   label_release_trend_end_date: "Trend estimated end date"
   label_reset: Reset
-  label_scrum_statistics: "Statistiche scrum"
   label_select_all: "Seleziona tutto"
   label_show_completed_sprints: "Mostra gli sprint completati"
   label_sprint_backlog: "sprint backlog"

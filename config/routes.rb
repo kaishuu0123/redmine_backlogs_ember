@@ -18,7 +18,6 @@ scope '/rb', :as => 'rb' do
   get 'issues/backlog/product/:project_id',      :to => 'rb_queries#show'
   get 'issues/backlog/sprint/:sprint_id',        :to => 'rb_queries#show'
   get 'issues/impediments/sprint/:sprint_id',    :to => 'rb_queries#impediments'
-  get 'statistics',                              :to => 'rb_all_projects#statistics'
 
   get 'master_backlog/:project_id',                :to => 'rb_master_backlogs#show'
   get 'master_backlog/:project_id/data',           :to => 'rb_master_backlogs#data'

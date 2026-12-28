@@ -12,7 +12,7 @@ class RbReleasesController < RbApplicationController
   def show
     @remaining_story_points = @release.remaining_story_points
     # 直近のスプリントで受け入れたポイントの平均
-    @velocity = @project.scrum_statistics.statistics[:values]['velocity']&.round(1)
+    @velocity = @project.scrum_statistics.velocity&.round(1)
 
     @sprints = @release.sprints.to_a
   end

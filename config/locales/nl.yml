@@ -2,7 +2,6 @@
 nl:
   backlogs_active: lopend
   backlogs_any: alle
-  backlogs_auto_assign_task: "Automatisch taak toekennen aan huidige gebruiker"
   backlogs_burndown_print_height: "Hoogte voor afdrukken burndown"
   backlogs_burndown_print_width: "Breedte voor afdrukken burndown"
   backlogs_burndown_settings: "Burndown settings"
@@ -18,15 +17,10 @@ nl:
   backlogs_pblpage_settings: "Product backlog page settings"
   backlogs_points_burn_direction: "Points burn omhoog/omlaag"
   backlogs_product_backlog: "Product backlog"
-  backlogs_scrum_stats_menu_application: "Application menu"
-  backlogs_scrum_stats_menu_none: None
-  backlogs_scrum_stats_menu_position: "Position of Scrum Statistics menu"
-  backlogs_scrum_stats_menu_top: "Top menu"
   backlogs_sharing_enabled: "Enable sharing"
   backlogs_sharing_new_sprint: "Share new Sprints"
   backlogs_sharing_new_sprint_explanation: "Although all possible options are available here, new sprints are shared only according to the users and projects permissions. System shared sprints can only be created by admins, hierarchy and tree shared sprints need permissions on the topmost project."
   backlogs_sharing_support: "Backlogs sharing"
-  backlogs_show_in_scrum_stats: "Show project in Scrum statistics"
   backlogs_show_priority: "Show task priority on taskboard"
   backlogs_show_redmine_std_header: "Show redmine header in backlogs"
   backlogs_show_stories_from_subprojects_in_backlog: "Show stories from subprojects in backlog"
@@ -35,28 +29,6 @@ nl:
   backlogs_sprint_sort_order_asc: ascending
   backlogs_sprint_sort_order_desc: descending
   backlogs_sprints: Sprints
-  backlogs_statistics_active: "Project is actief"
-  backlogs_statistics_active_failed: "Project is niet actief"
-  backlogs_statistics_committed_velocity_stable: "Geplande velocity is stabiel over de sprints heen"
-  backlogs_statistics_committed_velocity_stable_failed: "Geplande velocity is niet stabiel over de sprints heen"
-  backlogs_statistics_hours_per_point: "gemiddeld %{value} uren per point"
-  backlogs_statistics_product_backlog_filled: "Product backlog heeft stories"
-  backlogs_statistics_product_backlog_filled_failed: "Product backlog is leeg"
-  backlogs_statistics_product_backlog_sized: "De stories bovenaan de product backlog hebben sizes"
-  backlogs_statistics_product_backlog_sized_failed: "Er zijn stories bovenaan de product backlog zonder sizes"
-  backlogs_statistics_sizing_consistent: "Story sizes zijn niet stabiel ten opzichte van de schattingen"
-  backlogs_statistics_sizing_consistent_failed: "Story sizes zijn stabiel ten opzichte van de schattingen"
-  backlogs_statistics_sizing_stddev: "Standaard deviatie uren t.o.v. points: %{value} uren"
-  backlogs_statistics_spent_hours_per_point: "%{value} hours spent per accepted point on average"
-  backlogs_statistics_sprints: "Gemeten over %{value} sprints"
-  backlogs_statistics_sprints_estimated: "De actieve en recent gesloten sprints hebben uren schattingen"
-  backlogs_statistics_sprints_estimated_failed: "De actieve of recent gesloten sprints hebben niet overal uren schattingen"
-  backlogs_statistics_sprints_sized: "De stories op de actieve en recent gesloten sprints hebben sizes"
-  backlogs_statistics_sprints_sized_failed: "Stories op de actieve of recent gesloten sprints missen sizes"
-  backlogs_statistics_velocity: "Velocity: %{value}"
-  backlogs_statistics_velocity_stddev: "Velocity standaard deviatie: %{value} points"
-  backlogs_statistics_yield: "Project heeft een goede gemiddelde opbrengst"
-  backlogs_statistics_yield_failed: "Project heeft een lage gemiddelde opbrengst"
   backlogs_story: Story
   backlogs_story_close_status: "Status to close story automatically"
   backlogs_story_follow_task_status_close: "Close when all Tasks are closed"
@@ -155,7 +127,6 @@ nl:
   label_release_start_date: "Start datum release"
   label_release_trend_end_date: "Trend estimated end date"
   label_reset: Reset
-  label_scrum_statistics: "Scrum statistieken"
   label_select_all: "Selecteer alles"
   label_show_completed_sprints: "Toon gecompleteerde sprints"
   label_sprint_backlog: "sprint backlog"

@@ -2,7 +2,6 @@
 ru:
   backlogs_active: активный
   backlogs_any: любой
-  backlogs_auto_assign_task: "Автоназначить задачу текущему пользователю"
   backlogs_burndown_print_height: "Высота графика выполнения"
   backlogs_burndown_print_width: "Ширина графика выполнения"
   backlogs_burndown_settings: "Настройки графика выполнения"
@@ -18,15 +17,10 @@ ru:
   backlogs_pblpage_settings: "Настройка страницы бэклога продукта"
   backlogs_points_burn_direction: "Баллов выполнено/осталось"
   backlogs_product_backlog: "Бэклог продукта"
-  backlogs_scrum_stats_menu_application: "Application menu"
-  backlogs_scrum_stats_menu_none: None
-  backlogs_scrum_stats_menu_position: "Position of Scrum Statistics menu"
-  backlogs_scrum_stats_menu_top: "Top menu"
   backlogs_sharing_enabled: "Разрешить совместное использование"
   backlogs_sharing_new_sprint: "Использовать совместно новые спринты"
   backlogs_sharing_new_sprint_explanation: "Несмотря на то, что все возможные опции доступны здесь, новые спринты могут совместно использоваться только в соответствии с правами пользователей и разрешениями проектов. Используемые совместно на уровне системы спринты могут быть созданы только админами. Спринты, используемые совместно на уровне иерархии или дерева требуют разрешений на проекте верхнего уровня."
   backlogs_sharing_support: "Совместное использование бэклогов"
-  backlogs_show_in_scrum_stats: "Показывать проект в Скрам-статистике"
   backlogs_show_priority: "Show task priority on taskboard"
   backlogs_show_redmine_std_header: "Показывать заголовок трекера в бэклогах"
   backlogs_show_stories_from_subprojects_in_backlog: "Показывать в бэклоге истории из подпроектов"
@@ -35,28 +29,6 @@ ru:
   backlogs_sprint_sort_order_asc: "по возрастанию"
   backlogs_sprint_sort_order_desc: "по убыванию"
   backlogs_sprints: Спринты
-  backlogs_statistics_active: "В проекте есть активность"
-  backlogs_statistics_active_failed: "В проекте нет активности"
-  backlogs_statistics_committed_velocity_stable: "Скорость команды стабильна на протяжении спринтов"
-  backlogs_statistics_committed_velocity_stable_failed: "Скорость команды нестабильна на протяжении спринтов"
-  backlogs_statistics_hours_per_point: "%{value} часов на 1 балл в среднем"
-  backlogs_statistics_product_backlog_filled: "Бэклог продукта содержит истории"
-  backlogs_statistics_product_backlog_filled_failed: "Бэклог продукта пуст"
-  backlogs_statistics_product_backlog_sized: "Начало бэклога содержит истории с длительностью"
-  backlogs_statistics_product_backlog_sized_failed: "Начало бэклога содержит истории без длительности"
-  backlogs_statistics_sizing_consistent: "Длительности историй близки к их оценке"
-  backlogs_statistics_sizing_consistent_failed: "Длительности историй отличаются от их оценок"
-  backlogs_statistics_sizing_stddev: "Стандартное отклонение стоимости 1 балла в часах: %{value} часов"
-  backlogs_statistics_spent_hours_per_point: "%{value} часов потрачено на 1 балл в среднем"
-  backlogs_statistics_sprints: "Измерено по %{value} спринтам"
-  backlogs_statistics_sprints_estimated: "Активные и недавно закрытые спринты имеют оценку историй"
-  backlogs_statistics_sprints_estimated_failed: "Закрытые или активные спринты содержат неоцененные истории"
-  backlogs_statistics_sprints_sized: "Активные и недавно закрытые спринты имеют длительность"
-  backlogs_statistics_sprints_sized_failed: "Проект содержит истории без длительности в активных или недавно закрытых спринтах"
-  backlogs_statistics_velocity: "Скорость: %{value}"
-  backlogs_statistics_velocity_stddev: "Стандартное отклонение скорости: %{value} баллов"
-  backlogs_statistics_yield: "Проект имеет хорошую среднюю производительность"
-  backlogs_statistics_yield_failed: "Проект имеет низкую среднюю производительность"
   backlogs_story: История
   backlogs_story_close_status: "Когда все задачи закрыты, менять статус истории на:"
   backlogs_story_follow_task_status_close: "Закрывать когда все задачи закрыты"
@@ -155,7 +127,6 @@ ru:
   label_release_start_date: "Дата начала релиза"
   label_release_trend_end_date: "Trend estimated end date"
   label_reset: Сбросить
-  label_scrum_statistics: Скрам-статистика
   label_select_all: "Выбрать все"
   label_show_completed_sprints: "Показать выполненные спринты"
   label_sprint_backlog: "бэклог спринта"

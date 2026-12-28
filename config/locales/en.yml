@@ -2,7 +2,6 @@
 en:
   backlogs_active: active
   backlogs_any: any
-  backlogs_auto_assign_task: "Auto assign task to current user"
   backlogs_burndown_print_height: "Burndown print height"
   backlogs_burndown_print_width: "Burndown print width"
   backlogs_burndown_settings: "Burndown settings"
@@ -18,15 +17,10 @@ en:
   backlogs_pblpage_settings: "Product backlog page settings"
   backlogs_points_burn_direction: "Points burn up/down"
   backlogs_product_backlog: "Product backlog"
-  backlogs_scrum_stats_menu_application: "Application menu"
-  backlogs_scrum_stats_menu_none: None
-  backlogs_scrum_stats_menu_position: "Position of Scrum Statistics menu"
-  backlogs_scrum_stats_menu_top: "Top menu"
   backlogs_sharing_enabled: "Enable sharing"
   backlogs_sharing_new_sprint: "Share new Sprints"
   backlogs_sharing_new_sprint_explanation: "Although all possible options are available here, new sprints are shared only according to the users and projects permissions. System shared sprints can only be created by admins, hierarchy and tree shared sprints need permissions on the topmost project."
   backlogs_sharing_support: "Backlogs sharing"
-  backlogs_show_in_scrum_stats: "Show project in Scrum statistics"
   backlogs_show_priority: "Show task priority on taskboard"
   backlogs_show_redmine_std_header: "Show redmine header in backlogs"
   backlogs_show_stories_from_subprojects_in_backlog: "Show stories from subprojects in backlog"
@@ -35,28 +29,6 @@ en:
   backlogs_sprint_sort_order_asc: ascending
   backlogs_sprint_sort_order_desc: descending
   backlogs_sprints: Sprints
-  backlogs_statistics_active: "Project show activity"
-  backlogs_statistics_active_failed: "Project shows no activity"
-  backlogs_statistics_committed_velocity_stable: "Committed velocity is stable across sprints"
-  backlogs_statistics_committed_velocity_stable_failed: "Committed velocity is not stable across sprints"
-  backlogs_statistics_hours_per_point: "%{value} hours per point on average"
-  backlogs_statistics_product_backlog_filled: "Product backlog has stories"
-  backlogs_statistics_product_backlog_filled_failed: "Product backlog is empty"
-  backlogs_statistics_product_backlog_sized: "The stories at the top of the product backlog have sizes"
-  backlogs_statistics_product_backlog_sized_failed: "The top of the product backlog has unsized stories"
-  backlogs_statistics_sizing_consistent: "Story sizes are stable against their estimates"
-  backlogs_statistics_sizing_consistent_failed: "Story sizes vary against their estimates"
-  backlogs_statistics_sizing_stddev: "Standard deviation on hours vs. points: %{value} hours"
-  backlogs_statistics_spent_hours_per_point: "%{value} hours spent per accepted point on average"
-  backlogs_statistics_sprints: "Measured over %{value} sprints"
-  backlogs_statistics_sprints_estimated: "Active and recently closed sprint have task estimates"
-  backlogs_statistics_sprints_estimated_failed: "Closed or active sprints with unestimated stories"
-  backlogs_statistics_sprints_sized: "Active and recently closed sprints were sized"
-  backlogs_statistics_sprints_sized_failed: "Project has stories on active or recently closed sprints that were not sized"
-  backlogs_statistics_velocity: "Velocity: %{value}"
-  backlogs_statistics_velocity_stddev: "Velocity standard deviation: %{value} points"
-  backlogs_statistics_yield: "Project has good average yield"
-  backlogs_statistics_yield_failed: "Project has low average yield"
   backlogs_story: Story
   backlogs_story_close_status: "Status for completed stories"
   backlogs_story_follow_task_status_close: "Complete the story when all its tasks are closed"
@@ -82,6 +54,8 @@ en:
   text_rb_change_ratio: "If statuses have no done ratio field, base the done ratio on the issue status (this changes done ratios across Redmine)"
   label_rb_tracker_colors: "Tracker colors and status groups"
   text_rb_story_follow_task_status: "Applies when tasks are updated on the task board or backlog."
+  text_rb_velocity: "Average story points accepted in the last %{count} sprints"
+  label_rb_version_points: "Story points: %{done} of %{total} accepted"
   backlogs_task_tracker: "Task tracker"
   comma_delimited_numbers: "Comma delimited numbers"
   current_open_story_points: "Current open story points:"
@@ -194,7 +168,6 @@ en:
   label_release_start_date: "Release start date"
   label_release_trend_end_date: "Trend estimated end date"
   label_reset: Reset
-  label_scrum_statistics: "Scrum statistics"
   label_select_all: "Select all"
   label_show_completed_sprints: "Show Completed Sprints"
   label_sprint_backlog: "sprint backlog"

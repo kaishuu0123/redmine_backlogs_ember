@@ -2,7 +2,6 @@
 fr:
   backlogs_active: actif
   backlogs_any: tous
-  backlogs_auto_assign_task: "Assigner automatiquement les tâches à l'utilisateur courant"
   backlogs_burndown_print_height: "Hauteur d'impression du Burndown"
   backlogs_burndown_print_width: "Largeur d'impression du Burndown"
   backlogs_burndown_settings: "Préférences Burndown"
@@ -18,15 +17,10 @@ fr:
   backlogs_pblpage_settings: "Préférences du Carnet de produit"
   backlogs_points_burn_direction: "Point du burn Haut/bas"
   backlogs_product_backlog: "Carnet de produit"
-  backlogs_scrum_stats_menu_application: "Application menu"
-  backlogs_scrum_stats_menu_none: None
-  backlogs_scrum_stats_menu_position: "Position du menu des statistiques Scrum"
-  backlogs_scrum_stats_menu_top: "Top menu"
   backlogs_sharing_enabled: "Activer le partage"
   backlogs_sharing_new_sprint: "Partager une nouvelle itération"
   backlogs_sharing_new_sprint_explanation: "Même si toutes les options possibles sont disponibles ici, les nouveaux sprints seront seulement partagés selon les permissions d'utilisateurs et de projets. Les sprints partagés du système ne peuvent être créé que par un admin, Les sprints partagés dans un sous-projet doivent avoir les permissions du projet parent initial."
   backlogs_sharing_support: "Partage de Carnets"
-  backlogs_show_in_scrum_stats: "Afficher le projet dans les statistiques Scrum"
   backlogs_show_priority: "Montrer la priorité de la tâche dans le tableau des tâches"
   backlogs_show_redmine_std_header: "Afficher le header redmine aux Carnets"
   backlogs_show_stories_from_subprojects_in_backlog: "Afficher les scénarios des sous-projets dans le backlog"
@@ -35,28 +29,6 @@ fr:
   backlogs_sprint_sort_order_asc: Ascendant
   backlogs_sprint_sort_order_desc: Descendant
   backlogs_sprints: Itérations
-  backlogs_statistics_active: "Le projet affiche son activité"
-  backlogs_statistics_active_failed: "Le projet n'affiche aucune activité"
-  backlogs_statistics_committed_velocity_stable: "La vélocité est stable dans les itérations"
-  backlogs_statistics_committed_velocity_stable_failed: "La vélocité n'est pas stable dans les itérations"
-  backlogs_statistics_hours_per_point: "%{value} heures par point en moyenne"
-  backlogs_statistics_product_backlog_filled: "Le carnet de produit contient des scénarios"
-  backlogs_statistics_product_backlog_filled_failed: "Le carnet de produit est vide"
-  backlogs_statistics_product_backlog_sized: "Les scénarios en haut du carnet du produit sont estimées"
-  backlogs_statistics_product_backlog_sized_failed: "Les scénarios en haut du carnet du produit ne sont pas estimées"
-  backlogs_statistics_sizing_consistent: "La taille des scénarios est stable par rapport aux estimations"
-  backlogs_statistics_sizing_consistent_failed: "La taille des scénarios varie par rapport aux estimations"
-  backlogs_statistics_sizing_stddev: "Déviation standard des heures en relation avec les points: %{value} heures"
-  backlogs_statistics_spent_hours_per_point: "%{value} heures utilisées par point accepté en moyenne"
-  backlogs_statistics_sprints: "Mesuré sur %{value} itérations"
-  backlogs_statistics_sprints_estimated: "Des itérations actives et récemments fermées ont des tâches estimées"
-  backlogs_statistics_sprints_estimated_failed: "Des itérations actives et fermées ont des scénarios sans estimation"
-  backlogs_statistics_sprints_sized: "Des itérations actives et récemments fermées ont été estimés"
-  backlogs_statistics_sprints_sized_failed: "Des itérations actives et récemments fermées n'ont pas d'estimation"
-  backlogs_statistics_velocity: "Velocité: %{value}"
-  backlogs_statistics_velocity_stddev: "Déviation standard de la vélocité : %{value} points"
-  backlogs_statistics_yield: "Le projet a une bonne productivité"
-  backlogs_statistics_yield_failed: "Le projet a une faible productivité"
   backlogs_story: Scénarios
   backlogs_story_close_status: "Quand les tâches sont fermées, mettre à jour le scénario pour :"
   backlogs_story_follow_task_status_close: "Fermer quand toutes les tâches sont fermées"
@@ -155,7 +127,6 @@ fr:
   label_release_start_date: "Date de début de la release"
   label_release_trend_end_date: "Tendance de la date de fin estimée"
   label_reset: Reinitialiser
-  label_scrum_statistics: "Statistiques Scrum"
   label_select_all: "sélectionner tout"
   label_show_completed_sprints: "Afficher Itérations terminées"
   label_sprint_backlog: "Carnet d'itération"

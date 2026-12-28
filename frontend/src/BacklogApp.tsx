@@ -259,13 +259,15 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
           ) : (
             <>
               <h3>
-                {canEditHeader ? (
-                  <button type="button" className="rbx-title" onClick={() => editHeader('name')}>
-                    {name}
-                  </button>
-                ) : (
-                  name
-                )}
+                <span className="rbx-name">
+                  {canEditHeader ? (
+                    <button type="button" className="rbx-title" onClick={() => editHeader('name')}>
+                      {name}
+                    </button>
+                  ) : (
+                    name
+                  )}
+                </span>
                 {backlog.release && <small className="rbx-kind">{labels.release}</small>}
                 {backlog.sprint && <PhaseTag sprint={backlog.sprint} labels={labels} />}
               </h3>

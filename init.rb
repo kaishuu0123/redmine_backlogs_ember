@@ -16,7 +16,6 @@ Redmine::Plugin.register :redmine_backlogs do
                          :taskboard_card_order          => 'story_follows_tasks',
                          :story_points              => "1,2,4,8,16",
                          :show_project_name         => nil,
-                         :scrum_stats_menu_position => 'top',
                          :show_priority             => nil,
                          :new_story_position        => 'top'
                        },
@@ -77,7 +76,6 @@ Redmine::Plugin.register :redmine_backlogs do
     permission :update_impediments,     { :rb_impediments => :update }
 
     permission :subscribe_to_calendars,  { :rb_calendars  => :ical }
-    permission :view_scrum_statistics,   { :rb_all_projects => :statistics }
   end
 
   menu :project_menu, :rb_master_backlogs, { controller: :rb_master_backlogs, action: :show }, caption: :label_backlogs, after: :roadmap, param: :project_id, if: Proc.new { Backlogs.configured? }
@@ -85,18 +83,6 @@ Redmine::Plugin.register :redmine_backlogs do
     children: Proc.new {|project| BacklogsBoardMenu.items(project) }
   menu :project_menu, :rb_releases, { controller: :rb_releases, action: :index }, caption: :label_release_plural, after: :rb_taskboards, param: :project_id, if: Proc.new { Backlogs.configured? }
 
-  menu :top_menu, :rb_statistics, { :controller => :rb_all_projects, :action => :statistics}, :caption => :label_scrum_statistics,
-    :if => Proc.new {
-      Backlogs.configured? &&
-      User.current.allowed_to?({:controller => :rb_all_projects, :action => :statistics}, nil, :global => true) &&
-      (Backlogs.setting[:scrum_stats_menu_position].nil? || Backlogs.setting[:scrum_stats_menu_position] == 'top')
-    }
-  menu :application_menu, :rb_statistics, { :controller => :rb_all_projects, :action => :statistics}, :caption => :label_scrum_statistics,
-    :if => Proc.new {
-      Backlogs.configured? &&
-      User.current.allowed_to?({:controller => :rb_all_projects, :action => :statistics}, nil, :global => true) &&
-      Backlogs.setting[:scrum_stats_menu_position] == 'application'
-    }
 end
 
 # init.rb は Redmine の PluginLoader により to_prepare の中で読み込まれる。

@@ -25,7 +25,7 @@ check 'project settings', project.rb_project_settings.show_in_scrum_stats, true
 
 # 過去スプリントのベロシティが計算でき、書き込みもできる
 RbStory.find(1).journalized_update_attributes!(:status_id => IssueStatus.where(:is_closed => true).first.id)
-check 'velocity', project.scrum_statistics.statistics[:values].key?('velocity'), true
+check 'velocity', !project.scrum_statistics.velocity.nil?, true
 RbStory.find(2).move_before(RbStory.find(3))
 check 'reorder', RbStory.product_backlog(project).map(&:id), [2, 3]
 puts 'upgrade verification passed'

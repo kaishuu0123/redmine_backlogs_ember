@@ -48,19 +48,26 @@ class RbScreensTest < Redmine::IntegrationTest
     assert_nil RbReleaseMultiview.find_by_id(view.id)
   end
 
-  test 'statistics' do
+  test 'roadmap shows velocity and story points' do
     past = create_sprint(:name => 'Past', :start => Date.today - 20, :finish => Date.today - 10)
-    create_story(:sprint => past)
-    @project.rb_project_settings.update!(:show_in_scrum_stats => true)
-    assert_page '/rb/statistics'
-    assert_select '#projects details'
+    create_story(:sprint => past, :points => 5)
+    sprint = create_sprint(:name => 'Now')
+    create_story(:sprint => sprint, :points => 3)
+    assert_page "/projects/#{@project.identifier}/roadmap"
+    assert_select '#sidebar .rb-velocity li', :text => /Past/
+    assert_select '.rb-version-points', :text => /3/
+
+    @manager.remove_permission!(:view_master_backlog)
+    get "/projects/#{@project.identifier}/roadmap"
+    assert_select '.rb-velocity', 0
   end
 
   test 'project settings' do
+    Setting.plugin_redmine_backlogs = Setting.plugin_redmine_backlogs.merge('sharing_enabled' => 'enabled')
     assert_page "/projects/#{@project.identifier}/settings/backlogs"
-    post "/rb/project/#{@project.identifier}/backlogs", :params => { :settings => { :show_in_scrum_stats => 'enabled' } }
+    post "/rb/project/#{@project.identifier}/backlogs", :params => { :settings => { :show_stories_from_subprojects => 'enabled' } }
     assert_redirected_to "/projects/#{@project.identifier}/settings/backlogs"
-    assert @project.rb_project_settings.reload.show_in_scrum_stats
+    assert @project.rb_project_settings.reload.show_stories_from_subprojects
   end
 
   test 'plugin settings' do

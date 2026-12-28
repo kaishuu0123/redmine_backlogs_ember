@@ -129,12 +129,6 @@
 	<%= check_box_tag("settings[timelog_from_taskboard]",'enabled',Backlogs.setting[:timelog_from_taskboard]) %>
 </p>
 
-<p>
-  <%= content_tag(:label, l(:backlogs_scrum_stats_menu_position)) %>
-  <%= radio_button_tag("settings[scrum_stats_menu_position]", 'top', Backlogs.setting[:scrum_stats_menu_position].nil? || Backlogs.setting[:scrum_stats_menu_position] == 'top') %><%= l(:backlogs_scrum_stats_menu_top) %>
-  <%= radio_button_tag("settings[scrum_stats_menu_position]", 'application', Backlogs.setting[:scrum_stats_menu_position] == 'application') %><%= l(:backlogs_scrum_stats_menu_application) %>
-  <%= radio_button_tag("settings[scrum_stats_menu_position]", 'none', Backlogs.setting[:scrum_stats_menu_position] == 'none') %><%= l(:backlogs_scrum_stats_menu_none) %>
-</p>
 </fieldset>
 
 <fieldset>
@@ -165,12 +159,6 @@
           Backlogs.setting[:story_close_status_id].to_i.nonzero? || IssueStatus.sorted.detect(&:is_closed?)&.id)) %>
   </span>
   <em class="info"><%= l(:text_rb_story_follow_task_status) %></em>
-</p>
-
-<p>
-  <%= content_tag(:label, l(:backlogs_auto_assign_task)) %>
-  <%= check_box_tag("settings[auto_assign_task]", 'enabled',
-      Backlogs.setting[:auto_assign_task]) %>
 </p>
 
 <p>

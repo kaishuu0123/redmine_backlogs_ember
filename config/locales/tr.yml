@@ -2,7 +2,6 @@
 tr:
   backlogs_active: aktif
   backlogs_any: hiçbir
-  backlogs_auto_assign_task: "Geçerli kullanıcıya otomatik görev atama"
   backlogs_burndown_print_height: "Burndown baskı yüksekliği"
   backlogs_burndown_print_width: "Burndown baskı genişliği"
   backlogs_burndown_settings: "Burndown ayarları"
@@ -18,15 +17,10 @@ tr:
   backlogs_pblpage_settings: "Ürün bekleme listesi ayarları"
   backlogs_points_burn_direction: "Puanlar burn up/down"
   backlogs_product_backlog: "Ürün bekleme listesi"
-  backlogs_scrum_stats_menu_application: "Uygulama menüsü"
-  backlogs_scrum_stats_menu_none: Hiçbiri
-  backlogs_scrum_stats_menu_position: "Scrum İstatistik menüsü pozisyonu"
-  backlogs_scrum_stats_menu_top: "Üst menü"
   backlogs_sharing_enabled: "Paylaşımı etkinleştir"
   backlogs_sharing_new_sprint: "Yeni sprintleri paylaş"
   backlogs_sharing_new_sprint_explanation: "Tüm seçenekler mevcut olmasına rağmen yeni sprint, sadece kullanıcı ve proje izinlerine göre paylaşılır. Sistemde paylaşılan sprint sadece yöneticiler tarafından oluşturulabilir, hiyerarşi ve paylaşım ağacı için en üst düzey proje izinleri gerekir."
   backlogs_sharing_support: "Birikmiş işler paylaşımı"
-  backlogs_show_in_scrum_stats: "Scrum istatistiklerinde projeyi göster"
   backlogs_show_priority: "Görev panosu üzerinde görev önceliğini göster"
   backlogs_show_redmine_std_header: "Birikmiş işleri redmine başlığında göster"
   backlogs_show_stories_from_subprojects_in_backlog: "Birikmiş işlerdeki alt projelerden öyküleri göster"
@@ -35,28 +29,6 @@ tr:
   backlogs_sprint_sort_order_asc: artan
   backlogs_sprint_sort_order_desc: azalan
   backlogs_sprints: Sprintler
-  backlogs_statistics_active: "Proje etkinliklerini göster"
-  backlogs_statistics_active_failed: "Proje etkinliklerini gösterme"
-  backlogs_statistics_committed_velocity_stable: "Tanımlanmış geliştirme hızı sprintler genelinde istikrarlı durumda"
-  backlogs_statistics_committed_velocity_stable_failed: "Tanımlanmış geliştirme hızı sprintler genelinde istikrarlı durumda değil"
-  backlogs_statistics_hours_per_point: "Puan başına ortalama %{value} saat"
-  backlogs_statistics_product_backlog_filled: "Ürün defterinde öyküler var"
-  backlogs_statistics_product_backlog_filled_failed: "Ürün defteri boş"
-  backlogs_statistics_product_backlog_sized: "Ürün defterinin başlangıcındaki öykülerin boyut değerleri tanımlanmış"
-  backlogs_statistics_product_backlog_sized_failed: "Ürün defterinin başlangıcında boyut değeri tanımlanmamış öyküler var"
-  backlogs_statistics_sizing_consistent: "Öykü boyutları kendi tahminlerine karşı kararlı"
-  backlogs_statistics_sizing_consistent_failed: "Öykü boyutları kendi tahminlerine karşı değişir"
-  backlogs_statistics_sizing_stddev: "Saatlik vb. standart sapma puanı: %{value} saat"
-  backlogs_statistics_spent_hours_per_point: "Kabul edilen puan başına harcanan saat: %{value}"
-  backlogs_statistics_sprints: "%{value} sprint boyunca ölçüldü"
-  backlogs_statistics_sprints_estimated: "Güncel sprint ve yeni kapatılan sprintlerin iş tahminleri var"
-  backlogs_statistics_sprints_estimated_failed: "Kapalı veya açık olan değerinin altında puanlanmış sprintler"
-  backlogs_statistics_sprints_sized: "Aktif veya yeni kapatılmış boyutlandırılmış sprintler"
-  backlogs_statistics_sprints_sized_failed: "Proje öyküleri aktif veya yeni kapatılan sprintler üzerinden boyutlandırılmamış"
-  backlogs_statistics_velocity: "Hız: %{value}"
-  backlogs_statistics_velocity_stddev: "Hız standart sapması: %{value} puan"
-  backlogs_statistics_yield: "Proje iyi bir ortalama verime sahip"
-  backlogs_statistics_yield_failed: "Proje düşük bir ortalama verime sahip"
   backlogs_story: Öykü
   backlogs_story_close_status: "Tüm Görevler kapatıldığında Öyküyü güncellemek için:"
   backlogs_story_follow_task_status_close: "Tüm Görevler kapalı olduğunda kapat"
@@ -158,7 +130,6 @@ tr:
   label_release_start_date: "Sürüm başlangıç tarihi"
   label_release_trend_end_date: "Tahmini bitiş tarihi eğilimi"
   label_reset: Sıfırla
-  label_scrum_statistics: "Scrum istatistikleri"
   label_select_all: "Tümünü seç"
   label_show_completed_sprints: "Tamamlanan Sprintleri Göster"
   label_sprint_backlog: "birikmiş sprintler"

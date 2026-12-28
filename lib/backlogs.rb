@@ -161,173 +161,41 @@ module Backlogs
     end
   end
 
+  # 終了したスプリントから求めるベロシティと、ポイントあたりの時間
   class Statistics
+    # ベロシティの平均に使うスプリントの数
+    VELOCITY_SPRINTS = 5
+
     def initialize(project)
       @project = project
-      @statistics = {:succeeded => [], :failed => [], :values => {}}
+    end
 
-      @active_sprint = @project.active_sprint
-      @past_sprints = RbSprint.where("project_id = ? and not(effective_date is null or sprint_start_date is null) and effective_date < ?", @project.id, Date.today)
+    # 終了日を過ぎた直近のスプリント (新しい順)
+    def past_sprints
+      @past_sprints ||= RbSprint.where("project_id = ? and not(effective_date is null or sprint_start_date is null) and effective_date < ?", @project.id, Date.today)
         .order("effective_date desc")
-        .limit(5).select(&:has_burndown?)
+        .limit(VELOCITY_SPRINTS).select(&:has_burndown?)
+    end
 
-      @all_sprints = (@past_sprints + [@active_sprint]).compact
+    # そのスプリントで達成したストーリーポイント
+    def accepted_points(sprint)
+      sprint.burndown.direction = :up
+      sprint.burndown.cached_data[:points_accepted][-1].to_f
+    end
 
-      @all_sprints.each{|sprint| sprint.burndown.direction = :up }
-      days = @past_sprints.collect{|s| s.days.size}.sum
-      if days != 0
-        @points_per_day = @past_sprints.collect{|s| s.burndown.cached_data[:points_committed][0]}.compact.sum / days #FIXME this is very expensive
-      end
+    def velocity
+      return nil if past_sprints.empty?
+      past_sprints.sum { |sprint| accepted_points(sprint) } / past_sprints.size
+    end
 
-      if @all_sprints.size != 0
-        @velocity = @past_sprints.collect{|sprint| sprint.burndown.cached_data[:points_accepted][-1].to_f}
-        @velocity_stddev = stddev(@velocity)
-      end
-
-      spent_hours = @past_sprints.collect{|sprint| sprint.spent_hours}
-      @spent_hours_per_point = spent_hours.sum / @velocity.sum unless spent_hours.nil? || @velocity.nil? || @velocity.sum == 0
-
-      @product_backlog = RbStory.product_backlog(@project, 10)
-
-      hours_per_point = []
-      @all_sprints.each {|sprint|
+    def hours_per_point
+      values = (past_sprints + [@project.active_sprint]).compact.filter_map do |sprint|
+        sprint.burndown.direction = :up
         hours = sprint.burndown.cached_data[:hours_remaining][0].to_f
-        next if hours == 0.0
-        hours_per_point << sprint.burndown.cached_data[:points_committed][0].to_f / hours
-      }
-
-      @hours_per_point_stddev = stddev(hours_per_point)
-      @hours_per_point = hours_per_point.sum.to_f / hours_per_point.size unless hours_per_point.size == 0
-
-      Statistics.active_tests.sort.each{|m|
-        r = send(m.intern)
-        next if r.nil? # this test deems itself irrelevant
-        @statistics[r ? :succeeded : :failed] <<
-          (m.to_s.gsub(/^test_/, '') + (r ? '' : '_failed'))
-      }
-      Statistics.stats.sort.each{|m|
-        v = send(m.intern)
-        @statistics[:values][m.to_s.gsub(/^stat_/, '')] = v unless v.nil? || (v.respond_to?(:"nan?") && v.nan?) || (v.respond_to?(:"infinite?") && v.infinite?)
-      }
-
-      if @statistics[:succeeded].size == 0 && @statistics[:failed].size == 0
-        @score = 100 # ?
-      else
-        @score = (@statistics[:succeeded].size * 100) / (@statistics[:succeeded].size + @statistics[:failed].size)
+        sprint.burndown.cached_data[:points_committed][0].to_f / hours unless hours == 0.0
       end
-    end
-
-    attr_reader :statistics, :score
-    attr_reader :active_sprint, :past_sprints
-    attr_reader :hours_per_point
-    attr_reader :spent_hours_per_point
-
-    # 母標準偏差。値が無い場合は NaN (統計値としては表示しない)
-    def stddev(values)
-      return Float::NAN if values.empty?
-      mean = values.sum / values.size.to_f
-      Math.sqrt(values.sum { |v| (v - mean)**2 } / values.size)
-    end
-
-    def self.available
-      return Statistics.instance_methods.select{|m| m =~ /^test_/}.collect{|m| m.split('_', 2).collect{|s| s.intern}}
-    end
-
-    def self.active_tests
-      # test this!
-      return Statistics.instance_methods.select{|m| m =~ /^test_/}.reject{|m| Backlogs.setting["disable_stats_#{m}".intern] }
-    end
-
-    def self.active
-      return Statistics.active_tests.collect{|m| m.split('_', 2).collect{|s| s.intern}}
-    end
-
-    def self.stats
-      return Statistics.instance_methods.select{|m| m =~ /^stat_/}
-    end
-
-    def info_no_active_sprint
-      return !@active_sprint
-    end
-
-    def test_product_backlog_filled
-      return (@project.status != Project::STATUS_ACTIVE || @product_backlog.length != 0)
-    end
-
-    def test_product_backlog_sized
-      return !@product_backlog.detect{|s| s.story_points.blank? }
-    end
-
-    def test_sprints_sized
-      return !Issue.exists?(["story_points is null and fixed_version_id in (?) and tracker_id in (?)", @all_sprints.collect{|s| s.id}, RbStory.trackers])
-    end
-
-    def test_sprints_estimated
-      return !Issue.exists?(["estimated_hours is null and fixed_version_id in (?) and tracker_id = ?", @all_sprints.collect{|s| s.id}, RbTask.tracker])
-    end
-
-    def test_active
-      return (@project.status != Project::STATUS_ACTIVE || (@active_sprint && @active_sprint.activity))
-    end
-
-    def test_yield
-      accepted = []
-      @past_sprints.each {|sprint|
-        bd = sprint.burndown
-        bd.direction = :up
-        c = bd.cached_data[:points_committed][-1]
-        a = bd.cached_data[:points_accepted][-1]
-        next unless c && a && c != 0
-
-        accepted << [(a * 100.0) / c, 100.0].min
-      }
-      return false if accepted == []
-      return (stddev(accepted) < 10) # magic number
-    end
-
-    def test_committed_velocity_stable
-      return (@velocity_stddev && @velocity_stddev < 4) # magic number!
-    end
-
-    def test_sizing_consistent
-      return (@hours_per_point_stddev < 4) # magic number
-    end
-
-    def stat_sprints
-      return @past_sprints.size
-    end
-
-    def stat_velocity
-      return nil unless @velocity && @velocity.size > 0
-      return @velocity.sum / @velocity.size
-    end
-
-    def stat_velocity_stddev
-      return @velocity_stddev unless @velocity_stddev.is_a? Float
-      return '%.2f' % @velocity_stddev
-    end
-
-    def stat_sizing_stddev
-      return @hours_per_point_stddev unless @hours_per_point_stddev.is_a? Float
-      return '%.2f' % @hours_per_point_stddev
-    end
-
-    def stat_hours_per_point
-      return @hours_per_point unless @hours_per_point.is_a? Float
-      return '%.2f' % @hours_per_point
-    end
-
-    def stat_spent_hours_per_point
-      return nil unless @spent_hours_per_point
-      return '%.2f' % @spent_hours_per_point
+      values.sum / values.size unless values.empty?
     end
   end
 
-  # "Global" method for creating Color objects, eg:
-  #   new_color = rgb(params[:new_color])
-  #   style="border: 1px solid <%= rgb(10,50,80).lighten %>"
-  def rgb(*args)
-    Color.parse(*args)
-  end
-  module_function :rgb
 end
