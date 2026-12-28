@@ -134,8 +134,7 @@ ja:
   error_rb_task_tracker_no_workflow: "タスク用トラッカー「%{tracker}」にワークフローがないため、ステータス列を表示できません。管理 > ワークフローで設定してください。"
   error_rb_task_tracker_disabled: "タスク用トラッカー「%{tracker}」がこのプロジェクトで有効になっていないため、タスクを追加できません。プロジェクト設定で有効にしてください。"
   label_rb_multiline: "題名を折り返す"
-  label_rb_enable_autorefresh: "自動更新を有効にする"
-  label_rb_disable_autorefresh: "自動更新を無効にする"
+  label_rb_autorefresh: "自動更新"
   label_close_completed_sprints: 完了したスプリントをクローズ
   label_closed_releases: クローズされたリリース
   label_column_width: 列の幅

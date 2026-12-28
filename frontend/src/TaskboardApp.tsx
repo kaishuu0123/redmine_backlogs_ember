@@ -8,6 +8,7 @@ import { IdLink } from './IdLink';
 import { DropList, SortableCard, collision, useDragPreview, useDragSensors } from './dnd';
 import { useBoard } from './hooks';
 import { canDropTask, cellKey, parseCellKey, sumPoints, taskLists, taskMoveParams, trackerStyle, type TaskFilter, showAll, storyVisible, taskVisible, storyFound, taskFound } from './logic';
+import { Switch } from './Switch';
 import type { Item, StoryRow, TaskboardData } from './types';
 
 /** 今日の日付 (ブラウザの現地時刻) を yyyy-mm-dd で返す */
@@ -199,9 +200,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
           ))}
         </nav>
         <input type="search" value={query} placeholder={labels.filter} aria-label={labels.filter} onChange={(e) => setQuery(e.target.value)} />
-        <button type="button" onClick={toggleAuto}>
-          {auto ? labels.disable_autorefresh : labels.enable_autorefresh}
-        </button>
+        <Switch label={labels.autorefresh} checked={auto} onChange={toggleAuto} />
         <button type="button" onClick={() => void reload(true)}>
           {labels.refresh}
         </button>

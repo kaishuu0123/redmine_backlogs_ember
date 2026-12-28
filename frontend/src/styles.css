@@ -28,10 +28,11 @@
 .rbx-dates { color: var(--muted); font-size: 13px; }
 .rbx-points { min-width: 32px; padding: 1px 6px; text-align: center; font-weight: 600; background: var(--line); border-radius: 10px; }
 .rbx-stories { min-height: 28px; }
-.rbx-story { display: flex; gap: 10px; align-items: center; padding: 6px 10px 6px 6px; background: color-mix(in srgb, var(--tracker) 12%, white); border-left: 4px solid var(--tracker); border-bottom: 1px solid #fff; }
+.rbx-story { display: flex; gap: 10px; align-items: center; padding: 6px 10px; background: color-mix(in srgb, var(--tracker) 18%, white); border-bottom: 1px solid #fff; }
 .rbx-story:last-child { border-bottom: 0; }
-.rbx-story:hover { background: color-mix(in srgb, var(--tracker) 20%, white); }
+.rbx-story:hover { background: color-mix(in srgb, var(--tracker) 28%, white); }
 .rbx-id { color: var(--muted); font-variant-numeric: tabular-nums; }
+.rbx-story .rbx-id { flex: none; min-width: var(--idw); }
 .rbx-subject { overflow-wrap: anywhere; }
 .rbx-story .rbx-subject { flex: 1; }
 .rbx-assignee { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -42,7 +43,7 @@
 /* ドラッグ中の元の位置は、入る場所を示す点線の枠にする */
 .rbx li.rbx-dragging.rbx-draggable { border: 2px dashed var(--accent); background: color-mix(in srgb, var(--accent) 12%, white); box-shadow: none; }
 .rbx li.rbx-dragging > * { visibility: hidden; }
-.rbx-task.rbx-overlay { width: 100%; }
+.rbx-task.rbx-overlay { width: 100%; box-shadow: 0 10px 24px rgba(16, 24, 40, 0.28); }
 .rbx-overlay { box-shadow: 0 8px 20px rgba(16, 24, 40, 0.2); cursor: grabbing; }
 .rbx-closed .rbx-subject { text-decoration: line-through; color: var(--muted); }
 .rbx-over { outline: 2px dashed var(--accent); outline-offset: -2px; }
@@ -50,8 +51,9 @@
 
 /* 付箋 (タスク・ストーリー)。タスクは担当者の色 (--user) */
 .rbx-task, .rbx-note { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 8px; font-size: 13px; line-height: 16px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
-.rbx-task { width: 112px; min-height: 112px; border-top: 4px solid var(--user, #98a2b3); background: color-mix(in srgb, var(--user, #98a2b3) 16%, white); }
-.rbx-note { width: 200px; background: color-mix(in srgb, var(--tracker) 14%, white); border-color: color-mix(in srgb, var(--tracker) 30%, white); border-left: 4px solid var(--tracker); }
+.rbx-task { width: 112px; min-height: 112px; border-color: color-mix(in srgb, var(--user, #98a2b3) 60%, white); background: color-mix(in srgb, var(--user, #98a2b3) 24%, white); box-shadow: 0 1px 3px rgba(16, 24, 40, 0.18), 0 4px 10px rgba(16, 24, 40, 0.12); }
+.rbx-note { box-shadow: 0 1px 3px rgba(16, 24, 40, 0.18), 0 4px 10px rgba(16, 24, 40, 0.12); }
+.rbx-note { width: 200px; min-height: 112px; background: color-mix(in srgb, var(--tracker) 20%, white); border-color: color-mix(in srgb, var(--tracker) 45%, white); }
 .rbx-idbar { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
 .rbx-task .rbx-subject, .rbx-note .rbx-subject { flex: 1; }
 .rbx-task .rbx-assignee { max-width: 72px; font-size: 12px; font-weight: 600; }
@@ -61,7 +63,17 @@
 .rbx-badge { color: #fff; background: var(--ink); }
 .rbx button.rbx-add { align-self: flex-start; width: 24px; height: 22px; padding: 0; color: var(--muted); background: #fff; border: 1px dashed #d0d5dd; border-radius: 6px; }
 
-.rbx-scroll { overflow: auto; max-height: 80vh; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+/* かんばんはページ全体でスクロールする (列の見出しは画面の上に残る) */
+.rbx-scroll { min-width: fit-content; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+/* 狭い画面では、横だけ表の中でスクロールする (ヘッダーごと横にずれないように) */
+@media screen and (max-width: 899px) { .rbx-scroll { min-width: 0; overflow-x: auto; } }
+/* Redmine の外枠の overflow 指定があると見出しが固定されないので、かんばんのページだけ解除する */
+@media screen and (min-width: 900px) {
+  body.controller-rb_taskboards.action-show #wrapper, body.controller-rb_taskboards.action-show #content { overflow: visible; }
+  body.controller-rb_taskboards.action-show #content { display: flow-root; }
+  /* 外枠が右詰め (row-reverse) だと、はみ出した分が左に出てスクロールできない */
+  body.controller-rb_taskboards.action-show #main.nosidebar { flex-direction: row; }
+}
 /* ステータス列はカードの枚数に関係なく同じ幅にする */
 .rbx-board { border-collapse: collapse; width: 100%; table-layout: fixed; }
 .rbx-board thead th:first-child { width: 221px; }
@@ -69,10 +81,12 @@
 .rbx-board tr > :last-child { border-right: 0; }
 .rbx-board tbody tr:last-child > * { border-bottom: 0; }
 .rbx-board thead th { position: sticky; top: 0; vertical-align: middle; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--bg); z-index: 1; }
+.rbx-board thead th:first-child { border-top-left-radius: 9px; }
+.rbx-board thead th:last-child { border-top-right-radius: 9px; }
 .rbx-board td { height: 1px; }
 .rbx-story-cell { font-weight: normal; background: var(--bg); }
 /* 付箋は常に2列。列が狭いときは付箋のほうを縮める */
-.rbx ul.rbx-cell { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 140px)); align-content: start; gap: 6px; min-height: 112px; height: 100%; }
+.rbx ul.rbx-cell { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); align-content: start; gap: 6px; min-height: 112px; height: 100%; }
 .rbx-board td { padding: 8px 6px; }
 .rbx-cell .rbx-task { width: auto; min-width: 0; overflow-wrap: anywhere; }
 .rbx-cell .rbx-task { padding: 6px; }
@@ -119,7 +133,6 @@
 /* ツールバー: 左に作成、右に絞り込みと表示の操作 (元の画面の配置) */
 .rbx-toolbar { padding: 6px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
 .rbx-toolbar input[type='search'] { margin-left: auto; min-width: 220px; }
-.rbx-toolbar button[aria-pressed='true'] { background: var(--line); }
 .rbx-story .rbx-subject { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rbx-multiline .rbx-story .rbx-subject { white-space: normal; }
 
@@ -161,3 +174,10 @@
 /* 自動更新で変わったカード */
 .rbx-flash { animation: rbx-flash 4s ease-in; }
 @keyframes rbx-flash { 0%, 40% { box-shadow: inset 0 0 0 100px rgba(255, 214, 10, 0.55); } 100% { box-shadow: inset 0 0 0 100px rgba(255, 214, 10, 0); } }
+.rbx .rbx-toolbar .rbx-switch { display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; cursor: pointer; }
+.rbx-switch-track { position: relative; width: 32px; height: 18px; border-radius: 9px; background: #d0d5dd; transition: background 0.15s; }
+.rbx-switch-track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.rbx-switch[aria-checked='true'] .rbx-switch-track { background: #475467; }
+.rbx-switch[aria-checked='true'] .rbx-switch-track::after { transform: translateX(14px); }
+.rbx-switch-state { min-width: 2.2em; font-weight: 700; color: #667085; }
+.rbx-switch[aria-checked='true'] .rbx-switch-state { color: var(--ink); }

@@ -5,7 +5,7 @@ module RbJsonHelper
     :product_backlog => :backlogs_product_backlog, :sprint => :label_rb_sprint, :release => :label_release,
     :new_story => :label_new_story, :new_sprint => :label_new_sprint, :new_task => :label_new_task,
     :close_completed => :label_close_completed_sprints, :confirm_close_completed => :label_rb_confirm_close_completed, :multiline => :label_rb_multiline,
-    :enable_autorefresh => :label_rb_enable_autorefresh, :disable_autorefresh => :label_rb_disable_autorefresh,
+    :autorefresh => :label_rb_autorefresh,
     :view_options => :label_view_options, :filter_tasks => :label_filter_tasks, :all_tasks => :label_all_tasks, :my_tasks => :label_my_tasks,
     :sprints => :label_rb_sprints_group, :backlogs => :label_backlogs, :users => :label_user_plural,
     :empty_stories => :label_rb_show_empty_stories, :closed_stories => :label_rb_show_closed_stories,

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { DndContext, type DragEndEvent, DragOverlay } from '@dnd-kit/core';
 import { useState } from 'react';
 import { getJson, send } from './api';
@@ -9,6 +10,7 @@ import { InlineForm } from './Inline';
 import { DropList, SortableCard, collision, useDragPreview, useDragSensors } from './dnd';
 import { readFlag, useBoard, writeFlag } from './hooks';
 import { type Lists, backlogKey, findContainer, matches, storyMoveParams, sumPoints, trackerStyle } from './logic';
+import { Switch } from './Switch';
 import type { Backlog, BacklogData, Item } from './types';
 
 const isoDate = (offset = 0) => {
@@ -55,6 +57,8 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   const lists: Lists = Object.fromEntries(all.map((b) => [backlogKey(b), b.stories]));
   const byKey = new Map(all.map((b) => [backlogKey(b), b]));
   const items = all.flatMap((b) => b.stories);
+  // 番号の列は、表示中でいちばん長い番号 (「#」を含む) の幅に揃える
+  const idWidth = `calc(${Math.max(0, ...items.map((i) => String(i.id).length)) + 1}ch + 0.3em)`;
   const active = items.find((i) => i.id === dragging);
 
   // 非表示にしたバックログはプロジェクトごとにブラウザへ保存する
@@ -379,22 +383,18 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
           </button>
         )}
         <input type="search" value={query} placeholder={labels.filter} aria-label={labels.filter} onChange={(e) => setQuery(e.target.value)} />
-        <button type="button" onClick={toggleAuto}>
-          {auto ? labels.disable_autorefresh : labels.enable_autorefresh}
-        </button>
+        <Switch label={labels.autorefresh} checked={auto} onChange={toggleAuto} />
         <button type="button" onClick={() => void reload(true)}>
           {labels.refresh}
         </button>
-        <button
-          type="button"
-          aria-pressed={multiline}
-          onClick={() => {
+        <Switch
+          label={labels.multiline}
+          checked={multiline}
+          onChange={() => {
             writeFlag('rbx-multiline', !multiline);
             setMultiline(!multiline);
           }}
-        >
-          {labels.multiline}
-        </button>
+        />
         <CheckMenu
           label={labels.view_options}
           onToggle={toggleShown}
@@ -412,7 +412,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
         onDragCancel={drag.onDragCancel}
         onDragEnd={onDragEnd}
       >
-        <div className={`rbx-columns ${multiline ? 'rbx-multiline' : ''} ${showLeft && showRight ? '' : 'rbx-single'}`}>
+        <div className={`rbx-columns ${multiline ? 'rbx-multiline' : ''} ${showLeft && showRight ? '' : 'rbx-single'}`} style={{ '--idw': idWidth } as CSSProperties}>
           {showLeft && (
             <div>
               {newSprint && (
