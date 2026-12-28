@@ -34,8 +34,12 @@
 /* 配置は作り直す前の画面に合わせ、装飾は平らにする */
 .rbx-tooltip, .rbx { color: var(--ink); font-size: 0.8125rem; }
 /* Redmine 6.1 は input / select / button の高さを 24px に固定しているので、中身に合わせる */
-.rbx button:not(.rbx-title, .rbx-icon, .rbx-add), .rbx-toolbar input, .rbx-toolbar select { height: auto; padding: 5px 12px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; }
+/* ボタンの色と枠は指定しない。Redmine 本体やテーマの見た目をそのまま使う */
+.rbx button:not(.rbx-title, .rbx-icon, .rbx-add) { height: auto; padding: 5px 12px; font: inherit; }
+.rbx-toolbar input, .rbx-toolbar select { height: auto; padding: 5px 12px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; }
 .rbx button { cursor: pointer; }
+/* 本体は submit にしか hover がないので足す。:where で詳細度を下げ、テーマの hover があればそちらを優先する */
+:where(.rbx) button:hover:not(:disabled), :where(.rbx) input:where([type='button']):hover { background-color: var(--oc-gray-2, var(--hover)); }
 .rbx-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; align-items: start; }
 .rbx-backlog { margin-bottom: 12px; background: var(--surface); border: 1px solid var(--row-line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .rbx-backlog header { display: flex; gap: 10px; align-items: center; height: 36px; padding: 0 10px 0 12px; background: var(--bg); border-bottom: 1px solid var(--row-line); border-radius: var(--radius) var(--radius) 0 0; }
@@ -46,10 +50,11 @@
 .rbx .rbx-backlog header h3 button.rbx-title { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 .rbx button.rbx-title { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; }
 .rbx-menu { position: relative; display: flex; }
-.rbx button.rbx-icon { flex: none; width: 32px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: var(--radius); background: var(--line); font: inherit; font-size: 18px; line-height: 24px; color: var(--ink); cursor: pointer; }
-.rbx a.rbx-primary-link { flex: none; height: 24px; margin-right: -4px; padding: 0 10px; font-size: 13px; line-height: 24px; white-space: nowrap; color: var(--ink); background: var(--line); border-radius: var(--radius); }
-.rbx a.rbx-primary-link:hover { background: var(--control-line); text-decoration: none; }
-.rbx button.rbx-icon:hover, .rbx .rbx-open > button.rbx-icon { background: var(--control-line); }
+.rbx button.rbx-icon { flex: none; width: 32px; height: 24px; margin: 0; padding: 0; font: inherit; font-size: 18px; line-height: 22px; cursor: pointer; }
+/* リンクはテーマのボタン装飾が当たらないので、本体の色の変数を使う */
+.rbx a.rbx-primary-link { flex: none; box-sizing: border-box; height: 24px; margin-right: -4px; padding: 0 10px; font-size: 13px; line-height: 22px; white-space: nowrap; color: var(--oc-gray-9, var(--ink)); background: var(--oc-white, var(--surface)); border: 1px solid var(--oc-gray-4, var(--control-line)); border-radius: var(--radius); }
+.rbx a.rbx-primary-link:hover { background: var(--oc-gray-2, var(--hover)); text-decoration: none; }
+.rbx button.rbx-icon:hover, .rbx .rbx-open > button.rbx-icon { background: var(--oc-gray-2, var(--hover)); }
 .rbx-menu-items { display: none; position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; min-width: 180px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(16, 24, 40, 0.14); }
 .rbx-kind { margin-left: 8px; padding: 1px 6px; font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--control-line); border-radius: var(--radius); }
 .rbx-menu-header { margin-bottom: 4px; padding: 6px 10px 8px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; white-space: nowrap; }
@@ -177,15 +182,15 @@
 /* その場編集 */
 .rbx-editing.rbx-story { cursor: default; }
 .rbx-inline { display: flex; flex: 1; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
-.rbx-inline input, .rbx-inline select { height: auto; padding: 4px 6px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; }
+.rbx-inline input:not([type='submit'], [type='button']), .rbx-inline select { height: auto; padding: 4px 6px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; }
 .rbx-inline select, .rbx-toolbar select { padding-right: 24px; cursor: pointer; }
 .rbx-inline input[type='text'] { flex: 1; min-width: 12em; }
 .rbx-inline .rbx-field-story_points { width: 5em; }
 .rbx-inline textarea { flex-basis: 100%; min-width: 0; padding: 4px 6px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; font-weight: 400; resize: vertical; }
 .rbx-inline-actions { display: flex; flex-basis: 100%; justify-content: flex-end; gap: 6px; }
 /* Redmine は submit ボタンだけ別の装飾をするので、大きさを揃える */
-.rbx .rbx-inline-actions button, .rbx .rbx-actions button { appearance: none; height: 30px; min-width: 6.5em; margin: 0; padding: 0 12px; line-height: 28px; }
-.rbx .rbx-inline-actions button { height: 24px; min-width: 7em; padding: 0 10px; font-size: 13px; line-height: 22px; }
+.rbx .rbx-inline-actions input, .rbx .rbx-actions button { height: 30px; min-width: 6.5em; margin: 0; padding: 0 12px; line-height: 28px; cursor: pointer; }
+.rbx .rbx-inline-actions input { height: 24px; min-width: 7em; padding: 0 10px; font-size: 13px; line-height: 22px; }
 .rbx-backlog header.rbx-editing { height: auto; min-height: 36px; padding-top: 3px; padding-bottom: 3px; }
 .rbx-backlog header input[type='text'] { font-weight: 600; }
 .rbx-subject, .rbx-meta [data-field], .rbx-dates span { cursor: text; }
@@ -201,8 +206,8 @@
 /* かんばん: 左に戻る、右に表示の操作（バックログ画面と同じ並び） */
 .rbx-toolbar .rbx-colwidth { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
 .rbx .rbx-toolbar .rbx-colwidth select { margin: 0; padding-right: 24px; }
-.rbx .rbx-toolbar .rbx-links a { padding: 5px 12px; border: 1px solid var(--control-line); border-radius: var(--radius); background: var(--surface); color: var(--ink); white-space: nowrap; }
-.rbx .rbx-toolbar .rbx-links a:hover { background: var(--line); text-decoration: none; }
+.rbx .rbx-toolbar .rbx-links a { padding: 5px 12px; border: 1px solid var(--oc-gray-4, var(--control-line)); border-radius: var(--radius); background: var(--oc-white, var(--surface)); color: var(--oc-gray-9, var(--ink)); white-space: nowrap; }
+.rbx .rbx-toolbar .rbx-links a:hover { background: var(--oc-gray-2, var(--hover)); text-decoration: none; }
 .rbx-columns.rbx-single { grid-template-columns: 1fr; }
 
 /* チケット番号の詳細 */

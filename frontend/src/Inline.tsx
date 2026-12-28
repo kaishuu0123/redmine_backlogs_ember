@@ -80,12 +80,9 @@ export function InlineForm(props: {
       })}
       {/* 元の画面と同じく、ボタンは 2 行目に置く */}
       <div className="rbx-inline-actions">
-        <button type="submit" disabled={busy}>
-          {props.labels.save}
-        </button>
-        <button type="button" onClick={props.onClose}>
-          {props.labels.cancel}
-        </button>
+        {/* テーマは input の形のボタンを装飾することが多いので、本体のフォームに合わせる */}
+        <input type="submit" value={props.labels.save} disabled={busy} />
+        <input type="button" value={props.labels.cancel} onClick={props.onClose} />
       </div>
     </form>
   );
