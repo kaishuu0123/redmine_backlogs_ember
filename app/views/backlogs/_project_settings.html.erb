@@ -18,7 +18,7 @@
 <div class="box">
 <% if Backlogs.setting[:sharing_enabled] %>
   <p>
-    <%= content_tag(:label, l(:backlogs_show_stories_from_subprojects_in_backlog)) %>
+    <%= label_tag("settings_show_stories_from_subprojects", l(:backlogs_show_stories_from_subprojects_in_backlog)) %>
     <%= check_box_tag("settings[show_stories_from_subprojects]", 'enabled',
         @project.rb_project_settings.show_stories_from_subprojects) %>
   </p>

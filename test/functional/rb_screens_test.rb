@@ -74,6 +74,10 @@ class RbScreensTest < Redmine::IntegrationTest
     reset!
     log_user('admin', 'admin')
     assert_page '/settings/plugin/redmine_backlogs'
+    radios = css_select('input[type=radio][name^="settings["]')
+    assert radios.any?
+    assert_equal radios.size, css_select('label.inline input[type=radio]').size
+    assert_select 'label[for=settings_show_priority]'
   end
 
   test 'issue screens with hooks' do

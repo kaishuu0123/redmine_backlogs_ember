@@ -61,16 +61,16 @@
 <fieldset>
   <legend><%= l(:label_tracker_plural) %></legend>
 <p>
-  <%= content_tag(:label, l(:backlogs_story_tracker)) %>
+  <%= label_tag("settings_story_trackers", l(:backlogs_story_tracker)) %>
   <%= select_tag("settings[story_trackers]", options_from_collection_for_select(Tracker.all, :id, :name, RbStory.trackers), :multiple => true, :size => Tracker.count.clamp(4, 10), :style => 'min-width: 16em') %>
   <br />
-  <%= content_tag(:label, l(:backlogs_default_story_tracker)) %>
+  <%= label_tag("settings_default_story_tracker", l(:backlogs_default_story_tracker)) %>
   <%= select_tag("settings[default_story_tracker]", options_from_collection_for_select(Tracker.all, :id, :name, Backlogs.setting[:default_story_tracker])) %>
   
 </p>
 
 <p>
-  <%= content_tag(:label, l(:backlogs_task_tracker)) %>
+  <%= label_tag("settings_task_tracker", l(:backlogs_task_tracker)) %>
   <%= select_tag("settings[task_tracker]", options_from_collection_for_select(Tracker.all, :id, :name, RbTask.tracker)) %>
 </p>
 
@@ -125,7 +125,7 @@
 <fieldset>
   <legend><%= l(:backlogs_general_settings) %></legend>
 <p>
-  <%= content_tag(:label, l(:rb_timelog_from_taskboard)) %>
+  <%= label_tag("settings_timelog_from_taskboard", l(:rb_timelog_from_taskboard)) %>
 	<%= check_box_tag("settings[timelog_from_taskboard]",'enabled',Backlogs.setting[:timelog_from_taskboard]) %>
 </p>
 
@@ -134,7 +134,7 @@
 <fieldset>
   <legend><%= l(:backlogs_story_settings) %></legend>
 <p>
-  <%= content_tag(:label, l(:field_story_points)) %>
+  <%= label_tag("settings_story_points", l(:field_story_points)) %>
   <%= text_field_tag("settings[story_points]",
       Backlogs.setting[:story_points]) %>
   <em class="info"><%= l(:comma_delimited_numbers) %><br><%= l(:use_free_text_if_empty) %></em>
@@ -142,16 +142,16 @@
 
 <p>
   <%= content_tag(:label, l(:backlogs_new_story_position)) %>
-  <%= radio_button_tag("settings[new_story_position]", 'top', Backlogs.setting[:new_story_position] != 'bottom') %><%= l(:backlogs_new_story_position_top) %>
-  <%= radio_button_tag("settings[new_story_position]", 'bottom', Backlogs.setting[:new_story_position] == 'bottom') %><%= l(:backlogs_new_story_position_bottom) %>
+  <label class="inline"><%= radio_button_tag("settings[new_story_position]", 'top', Backlogs.setting[:new_story_position] != 'bottom') %><%= l(:backlogs_new_story_position_top) %></label>
+  <label class="inline"><%= radio_button_tag("settings[new_story_position]", 'bottom', Backlogs.setting[:new_story_position] == 'bottom') %><%= l(:backlogs_new_story_position_bottom) %></label>
 </p>
 
 <p>
   <%= content_tag(:label, l(:backlogs_story_follows_task_status)) %>
   <% follow = %w(close loose).include?(Backlogs.setting[:story_follow_task_status]) %>
-  <%= radio_button_tag("settings[story_follow_task_status]", 'nil', !follow) %><%= l(:backlogs_story_follow_task_status_nil) %>
+  <label class="inline"><%= radio_button_tag("settings[story_follow_task_status]", 'nil', !follow) %><%= l(:backlogs_story_follow_task_status_nil) %></label>
   <br />
-  <%= radio_button_tag("settings[story_follow_task_status]", 'close', follow) %><%= l(:backlogs_story_follow_task_status_close) %>
+  <label class="inline"><%= radio_button_tag("settings[story_follow_task_status]", 'close', follow) %><%= l(:backlogs_story_follow_task_status_close) %></label>
   <span id="settings_story_close_status" style="display:block;margin-left:22px">
   <%= l(:backlogs_story_close_status) %>
   <%= select_tag("settings[story_close_status_id]",
@@ -162,7 +162,7 @@
 </p>
 
 <p>
-  <%= content_tag(:label, l(:backlogs_show_priority)) %>
+  <%= label_tag("settings_show_priority", l(:backlogs_show_priority)) %>
   <%= check_box_tag("settings[show_priority]", 'enabled',
       Backlogs.setting[:show_priority]) %>
 </p>
@@ -172,13 +172,13 @@
   <legend><%= l(:label_velocity) %></legend>
 
 <p>
-  <%= content_tag(:label, l(:backlogs_include_sat_and_sun)) %>
+  <%= label_tag("settings_include_sat_and_sun", l(:backlogs_include_sat_and_sun)) %>
   <%= check_box_tag("settings[include_sat_and_sun]", 'enabled',
       Backlogs.setting[:include_sat_and_sun]) %>
 </p>
 
 <p>
-  <%= content_tag(:label, l(:rb_burndown_timezone)) %>
+  <%= label_tag("settings_burndown_timezone", l(:rb_burndown_timezone)) %>
   <%= select_tag("settings[burndown_timezone]",
         time_zone_options_for_select(RbIssueHistory.burndown_timezone(true).name, nil)
       ) %>
@@ -202,7 +202,7 @@
 </p>
 
 <p>
-  <%= content_tag(:label, l(:rb_taskboard_card_order)) %>
+  <%= label_tag("settings_taskboard_card_order", l(:rb_taskboard_card_order)) %>
   <%= select_tag("settings[taskboard_card_order]",
             options_for_select([
                     [l(:rb_task_cards_story_follows_tasks), 'story_follows_tasks'],
@@ -215,7 +215,7 @@
 <fieldset>
   <legend><%= l(:backlogs_pblpage_settings) %></legend>
 <p>
-  <%= content_tag(:label, l(:rb_auto_refresh)) %>
+  <%= label_tag("settings_autorefresh_wait", l(:rb_auto_refresh)) %>
   <%= select_tag("settings[autorefresh_wait]",
             options_for_select([
                     ['1',  '1000'],
@@ -227,16 +227,16 @@
 
 <p>
   <%= content_tag(:label, l(:backlogs_sprint_sort_order)) %>
-  <%= radio_button_tag("settings[sprint_sort_order]", 'asc', Backlogs.setting[:sprint_sort_order].nil?|| Backlogs.setting[:sprint_sort_order] == 'asc') %><%= l(:backlogs_sprint_sort_order_asc) %>
-  <%= radio_button_tag("settings[sprint_sort_order]", 'desc', Backlogs.setting[:sprint_sort_order] == 'desc') %><%= l(:backlogs_sprint_sort_order_desc) %>
+  <label class="inline"><%= radio_button_tag("settings[sprint_sort_order]", 'asc', Backlogs.setting[:sprint_sort_order].nil?|| Backlogs.setting[:sprint_sort_order] == 'asc') %><%= l(:backlogs_sprint_sort_order_asc) %></label>
+  <label class="inline"><%= radio_button_tag("settings[sprint_sort_order]", 'desc', Backlogs.setting[:sprint_sort_order] == 'desc') %><%= l(:backlogs_sprint_sort_order_desc) %></label>
 </p>
 <p>
-  <%= content_tag(:label, l(:rb_show_project_name)) %>
+  <%= label_tag("settings_show_project_name", l(:rb_show_project_name)) %>
   <%= check_box_tag("settings[show_project_name]",'enabled',
             Backlogs.setting[:show_project_name]) %>
 </p>
 <p>
-  <%= content_tag(:label, l(:rb_taskboard_view_story_order)) %>
+  <%= label_tag("settings_taskboard_view_story_order", l(:rb_taskboard_view_story_order)) %>
   <%= select_tag("settings[taskboard_view_story_order]",
             options_for_select([
                   [l(:rb_label_taskboard_view_story_order_by_position), 'position'],
@@ -248,12 +248,12 @@
 <fieldset>
   <legend><%= l(:backlogs_sharing_support) %></legend>
   <p>
-    <%= content_tag(:label, l(:backlogs_sharing_enabled)) %>
+    <%= label_tag("settings_sharing_enabled", l(:backlogs_sharing_enabled)) %>
     <%= check_box_tag("settings[sharing_enabled]", 'enabled',
         Backlogs.setting[:sharing_enabled]) %>
   </p>
   <p>
-    <%= content_tag(:label, l(:backlogs_sharing_new_sprint)) %>
+    <%= label_tag("settings_sharing_new_sprint_sharingmode", l(:backlogs_sharing_new_sprint)) %>
     <%= select_tag("settings[sharing_new_sprint_sharingmode]",
         options_for_select(
           Version::VERSION_SHARINGS.collect {|v| [ # avoid that stupid helper method
