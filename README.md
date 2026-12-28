@@ -4,6 +4,21 @@ REDMINE BACKLOGS
 A Redmine plugin for agile teams. For more information,
 please visit https://backlogs.github.io/www/
 
+SCREENSHOTS
+-----------
+
+### Backlogs
+
+![Backlogs](screenshots/backlogs.png)
+
+### Task board
+
+![Task board](screenshots/taskboard.png)
+
+### Release
+
+![Release](screenshots/release.png)
+
 PROJECT HEALTH
 --------------
 

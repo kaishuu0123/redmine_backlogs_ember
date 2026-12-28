@@ -3,6 +3,20 @@
 バックログとかんばんの画面は React + TypeScript で作り直しています（ソースは `frontend/`、ビルド結果は `assets/`）。
 2.4 系からの移行手順は [UPGRADE_ja.md](UPGRADE_ja.md) を参照してください。
 
+## 画面
+
+### バックログ
+
+![バックログ](screenshots/backlogs.png)
+
+### かんばん
+
+![かんばん](screenshots/taskboard.png)
+
+### リリース
+
+![リリース](screenshots/release.png)
+
 ## 作り直しで落ちた機能
 
 書き換え前（`6e2e5cf9`）のコードと突き合わせた一覧です（2026-12-28 時点）。戻したら行を消してください。
