@@ -12,7 +12,7 @@ ja:
   backlogs_impediment: 障害事項
   backlogs_include_sat_and_sun: 土曜と日曜をバーンダウンに含める
   backlogs_new_story_position: 新しく作成されたストーリーが追加される位置
-  backlogs_new_story_position_bottom: "下に (再起動が必要)"
+  backlogs_new_story_position_bottom: "下に"
   backlogs_new_story_position_top: 上に
   backlogs_not_all_themes_are_supported: 全てテーマがサポートされている訳ではありません
   backlogs_pblpage_settings: プロダクトバックログの画面設定
@@ -22,7 +22,6 @@ ja:
   backlogs_scrum_stats_menu_none: なし
   backlogs_scrum_stats_menu_position: スクラム統計メニューの位置
   backlogs_scrum_stats_menu_top: トップメニュー
-  backlogs_set_start_and_duedates_from_sprint: ストーリの開始と終了日をスプリントから設定
   backlogs_sharing_enabled: 有効化
   backlogs_sharing_new_sprint: 新しいスプリントを共有
   backlogs_sharing_new_sprint_explanation: 新しいスプリントは、ユーザーとプロジェクトのパーミッションに従い共有されます。システムで共有できるスプリントは管理者のみ作成できます。階層とツリーで共有されたスプリントは最上位プロジェクトのパーミッションが必要です。
@@ -65,7 +64,7 @@ ja:
   backlogs_story_follow_task_status_nil: 無効
   backlogs_story_follows_task_loose_explanation: "注意: 全てのチケットの進捗率は0から100の間でなければいけません"
   backlogs_story_follows_task_status: タスクの状態へのストーリーの追従
-  backlogs_story_settings: ストーリとタスクの設定
+  backlogs_story_settings: ストーリーとタスクの設定
   backlogs_tracker_color: "色"
   backlogs_story_tracker: ストーリーとして扱うトラッカー
   backlogs_task: タスク
@@ -85,7 +84,7 @@ ja:
   text_rb_change_ratio: "ステータスに進捗率の欄がないときは「進捗率の算出方法」を「チケットのステータスに連動」にする（Redmine 全体の進捗率の出し方が変わります）"
   label_rb_tracker_colors: "トラッカーの色とステータスの区分"
   backlogs_task_tracker: タスクとして扱うトラッカー
-  comma_delimited_numbers: "カンマで区切った数字(ex: 1,2,3,5,8,13,...)"
+  comma_delimited_numbers: "選択肢にする数字をカンマで区切って入力します（例: 1,2,3,5,8,13）。"
   current_open_story_points: "オープン中のストーリーポイント:"
   error_base: ""
   error_blank: "空白にすることはできません"
@@ -238,7 +237,7 @@ ja:
   rb_task_cards_tasks_follow_story: タスク、ストーリーの順に印刷
   rb_taskboard_card_order: カードの印刷順
   rb_taskboard_view_story_order: "カンバン上のストーリー表示順"
-  rb_timelog_from_taskboard: かんばんのタイムログ
+  rb_timelog_from_taskboard: "タスクの作業時間を記録できるようにする"
   remaining_story_points: 残りのストーリーポイント
   story_description: 説明
   story_estimation_hours: 見積もり(時間)
@@ -248,7 +247,7 @@ ja:
   story_status: ステータス
   today_not_in_release_warning: "警告: 今日はリリース日の範囲に入っています"
   todo_issue_summary: "%{type}: %{summary}"
-  use_free_text_if_empty: もし空なら、ドロップダウンの代わりにテキストフィールドとして利用してください
+  use_free_text_if_empty: "空の場合は、選択肢の代わりに自由入力の欄になります。"
   warning_reset_sprint: |-
       このスプリントをリセットする際の注意！！
 

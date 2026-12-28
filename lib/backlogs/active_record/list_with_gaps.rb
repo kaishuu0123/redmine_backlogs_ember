@@ -30,7 +30,7 @@ module Backlogs
 
       module InstanceMethods
         def move_to_default_position
-          Backlogs.setting[:new_story_position] == 'top' ? move_to_top : move_to_bottom
+          Backlogs.setting[:new_story_position] == 'bottom' ? move_to_bottom : move_to_top
         end
 
         def move_to_top()

@@ -22,7 +22,6 @@ it:
   backlogs_scrum_stats_menu_none: "Nessuno"
   backlogs_scrum_stats_menu_position: "Posizione del menu Statistiche Scrum"
   backlogs_scrum_stats_menu_top: "Menu superiore"
-  backlogs_set_start_and_duedates_from_sprint: "Set story start- and duedate from sprint"
   backlogs_sharing_enabled: "Abilita condivisione"
   backlogs_sharing_new_sprint: "Condividi i nuovi Sprints"
   backlogs_sharing_new_sprint_explanation: "Nonostante tutte le opzioni elencate qui, i nuovi sprints sono condivisi unicamente in base ai permessi di utenti e progetti. Gli sprint condivisi con tutto il sistema possono essere creati unicamente dagli amministratori, gli sprint condivisi con l'alberatura o gerarchia progetto necessitano di permessi sup progetto gerarchicamente più in alto."

@@ -22,7 +22,6 @@ es:
   backlogs_scrum_stats_menu_none: Ninguno
   backlogs_scrum_stats_menu_position: "Posición del menú de estadísticas Scrum"
   backlogs_scrum_stats_menu_top: "Menú superior"
-  backlogs_set_start_and_duedates_from_sprint: "Definir inicio de la historia y la fecha de vencimiento del sprint"
   backlogs_sharing_enabled: "Activar compartir"
   backlogs_sharing_new_sprint: "Compartir los nuevos sprints"
   backlogs_sharing_new_sprint_explanation: "Aunque todas las opciones posibles están disponibles aquí, los nuevos sprints son solo compartidos de acuerdo a los permisos de los usuarios y proyectos. Los sprints compartidos del sistema solo pueden ser creados por admins, los sprints jerárquicos y de árbol necesitan permisos en el proyecto raíz."

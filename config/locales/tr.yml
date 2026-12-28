@@ -22,7 +22,6 @@ tr:
   backlogs_scrum_stats_menu_none: Hiçbiri
   backlogs_scrum_stats_menu_position: "Scrum İstatistik menüsü pozisyonu"
   backlogs_scrum_stats_menu_top: "Üst menü"
-  backlogs_set_start_and_duedates_from_sprint: "Sprint verilerine göre öykü başlangıç ve bitiş tarihlerini ayarla"
   backlogs_sharing_enabled: "Paylaşımı etkinleştir"
   backlogs_sharing_new_sprint: "Yeni sprintleri paylaş"
   backlogs_sharing_new_sprint_explanation: "Tüm seçenekler mevcut olmasına rağmen yeni sprint, sadece kullanıcı ve proje izinlerine göre paylaşılır. Sistemde paylaşılan sprint sadece yöneticiler tarafından oluşturulabilir, hiyerarşi ve paylaşım ağacı için en üst düzey proje izinleri gerekir."

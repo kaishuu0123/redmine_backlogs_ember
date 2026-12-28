@@ -55,7 +55,7 @@ class RbMasterBacklogsController < RbApplicationController
         :close_completed => User.current.allowed_to?(:manage_versions, @project)
       },
       :settings => rb_view_settings,
-      :new_story_position => Backlogs.setting[:new_story_position] == 'top' ? 'top' : 'bottom',
+      :new_story_position => Backlogs.setting[:new_story_position] == 'bottom' ? 'bottom' : 'top',
       :labels => rb_labels
     }
   end

@@ -22,7 +22,6 @@ ru:
   backlogs_scrum_stats_menu_none: None
   backlogs_scrum_stats_menu_position: "Position of Scrum Statistics menu"
   backlogs_scrum_stats_menu_top: "Top menu"
-  backlogs_set_start_and_duedates_from_sprint: "Установить дату начала и окончания истории из спринта"
   backlogs_sharing_enabled: "Разрешить совместное использование"
   backlogs_sharing_new_sprint: "Использовать совместно новые спринты"
   backlogs_sharing_new_sprint_explanation: "Несмотря на то, что все возможные опции доступны здесь, новые спринты могут совместно использоваться только в соответствии с правами пользователей и разрешениями проектов. Используемые совместно на уровне системы спринты могут быть созданы только админами. Спринты, используемые совместно на уровне иерархии или дерева требуют разрешений на проекте верхнего уровня."

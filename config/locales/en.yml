@@ -22,7 +22,6 @@ en:
   backlogs_scrum_stats_menu_none: None
   backlogs_scrum_stats_menu_position: "Position of Scrum Statistics menu"
   backlogs_scrum_stats_menu_top: "Top menu"
-  backlogs_set_start_and_duedates_from_sprint: "Set story start- and duedate from sprint"
   backlogs_sharing_enabled: "Enable sharing"
   backlogs_sharing_new_sprint: "Share new Sprints"
   backlogs_sharing_new_sprint_explanation: "Although all possible options are available here, new sprints are shared only according to the users and projects permissions. System shared sprints can only be created by admins, hierarchy and tree shared sprints need permissions on the topmost project."
@@ -234,7 +233,7 @@ en:
   rb_task_cards_tasks_follow_story: "Story followed by their tasks"
   rb_taskboard_card_order: "Card print order"
   rb_taskboard_view_story_order: "Story order on taskboard"
-  rb_timelog_from_taskboard: "Timelog from taskboard"
+  rb_timelog_from_taskboard: "Allow logging time on tasks"
   remaining_story_points: "Remaining story points"
   story_description: Description
   story_estimation_hours: "Estimation (hours)"

@@ -114,15 +114,6 @@ module BacklogsIssuePatch
             self.start_date = Date.today if self.start_date.blank? && self.status_id != self.tracker.default_status.id
 
             self.tracker = Tracker.find(self.tracker_id) unless self.tracker_id == RbTask.tracker
-          elsif self.is_story? && Backlogs.setting[:set_start_and_duedates_from_sprint]
-            if self.fixed_version
-              self.start_date ||= (self.fixed_version.sprint_start_date || Date.today)
-              self.due_date ||= self.fixed_version.effective_date
-              self.due_date = self.start_date if self.due_date && self.due_date < self.start_date
-            else
-              self.start_date = nil
-              self.due_date = nil
-            end
           end
         end
         self.remaining_hours = self.leaves.sum("COALESCE(remaining_hours, 0)").to_f unless self.leaves.empty?

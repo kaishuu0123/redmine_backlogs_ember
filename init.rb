@@ -17,7 +17,8 @@ Redmine::Plugin.register :redmine_backlogs do
                          :story_points              => "1,2,4,8,16",
                          :show_project_name         => nil,
                          :scrum_stats_menu_position => 'top',
-                         :show_priority             => nil
+                         :show_priority             => nil,
+                         :new_story_position        => 'top'
                        },
            :partial => 'backlogs/settings'
 
