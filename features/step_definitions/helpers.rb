@@ -101,7 +101,7 @@ def set_now(time, options={})
   raise "Unexpected options: #{options.keys.inspect}" unless options.size == 0
 
   msg = "#{msg}: " unless msg == ''
-  tz = RbIssueHistory.burndown_timezone
+  tz = Time
 
   if (time.is_a?(Integer) || time =~ /^[0-9]+$/) && sprint
     day = Integer(time)

@@ -8,7 +8,6 @@ it:
   backlogs_default_story_tracker: "Tracker predefinito per le storie"
   backlogs_general_settings: "Impostazioni generali"
   backlogs_impediment: Impedimento
-  backlogs_include_sat_and_sun: "Includi sabato e domenica nel Burndown"
   backlogs_new_story_position: "Le storie appena create vanno"
   backlogs_new_story_position_bottom: "alla fine (richiede riavvio)"
   backlogs_new_story_position_top: "all'inizio"
@@ -137,11 +136,6 @@ it:
   label_view_options: "Opzioni vista"
   label_webcal: "Webcal Feed"
   rb_auto_refresh: "Aggiorna automaticamente backlogs/taskboard (secondi)"
-  rb_burndown_timezone: "Time zone for burndown day boundary"
-  rb_burndown_timezone_explanation: |-
-      Per supportare i team distribuiti, i calcoli per i grafici burndown usano un concetto comune su quando il giorno inizia.
-      La tua timezone è %{user_timezone}, la timezone del server è %{server_timezone} ed i Burndowns usano %{burndown_timezone} per calcolare i grafici.
-      Nota: I dati storici non sono coinvolti nella modifica di questo setting.
   rb_label_copy_tasks: "Copia tasks"
   rb_label_copy_tasks_all: Tutti
   rb_label_copy_tasks_none: Nessuno

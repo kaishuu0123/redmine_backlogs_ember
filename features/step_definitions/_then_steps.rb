@@ -328,7 +328,7 @@ Then /^show me the sprint burn(.*)$/ do |direction|
   series = burndown.series(false)
   dates = burndown.days
 
-  tz = RbIssueHistory.burndown_timezone
+  tz = Time
   ticks = dates.collect{|d| #Copypasta of tick renderer in _burndown.
     tz.local(d.year, d.mon, d.mday)
   }.collect{|t| t.strftime('%a')[0, 1].downcase + ' ' + t.strftime(::I18n.t('date.formats.short')) }

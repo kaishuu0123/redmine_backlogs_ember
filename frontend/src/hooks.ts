@@ -20,7 +20,7 @@ export const writeFlag = (key: string, value: boolean) => {
 
 /** 画面データの取得と再取得。paused の間は自動更新しない。 */
 /** 間隔が未設定のときの自動更新の間隔 (ミリ秒) */
-const DEFAULT_WAIT = 60000;
+const DEFAULT_WAIT = 10000;
 
 export function useBoard<T extends { settings: { autorefresh_wait: number } }>(url: string, paused: boolean) {
   const [data, setData] = useState<T | null>(null);

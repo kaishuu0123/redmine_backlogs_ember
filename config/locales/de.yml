@@ -8,7 +8,6 @@ de:
   backlogs_default_story_tracker: "Standard Story Tracker"
   backlogs_general_settings: "Allgemeine Einstellungen"
   backlogs_impediment: Hindernis
-  backlogs_include_sat_and_sun: "Samstag und Sonntag im Burndown anzeigen"
   backlogs_new_story_position: "Neue Stories gehen nach"
   backlogs_new_story_position_bottom: "unten (neustart erforderlich)"
   backlogs_new_story_position_top: oben
@@ -134,11 +133,6 @@ de:
   label_view_options: Darstellungsoptionen
   label_webcal: "Webkalender Feed"
   rb_auto_refresh: "Autom. Aktualisierung backlogs/taskboard (in Sekunden)"
-  rb_burndown_timezone: "Zeitzone für Burndown Tagesgrenze"
-  rb_burndown_timezone_explanation: |-
-      Um verteilte Teams zu unterstütyen, berechnet Backlogs die burndown Graphen in einer gemeinsam vereinbarten Zeitzone.
-      Deine Benutzer-Zeitzone ist %{user_timezone}, die des Servers ist %{server_timezone} und Burndown Graphen nutzen %{burndown_timezone} zur berechnung der Tagesgrenze.
-      Achtung: Vergangene Daten werden nicht beeinflusst, wenn man diese Einstellung ändert.
   rb_label_copy_tasks: "Aufgaben kopieren"
   rb_label_copy_tasks_all: Alle
   rb_label_copy_tasks_none: Keine

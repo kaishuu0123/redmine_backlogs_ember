@@ -169,38 +169,15 @@
 </fieldset>
 
 <fieldset>
-  <legend><%= l(:label_velocity) %></legend>
-
-<p>
-  <%= label_tag("settings_include_sat_and_sun", l(:backlogs_include_sat_and_sun)) %>
-  <%= check_box_tag("settings[include_sat_and_sun]", 'enabled',
-      Backlogs.setting[:include_sat_and_sun]) %>
-</p>
-
-<p>
-  <%= label_tag("settings_burndown_timezone", l(:rb_burndown_timezone)) %>
-  <%= select_tag("settings[burndown_timezone]",
-        time_zone_options_for_select(RbIssueHistory.burndown_timezone(true).name, nil)
-      ) %>
-  <span style="display:block;margin-left:12px"><%= l(:rb_burndown_timezone_explanation, {
-    :user_timezone => User.current.time_zone,
-    :server_timezone => ActiveSupport::TimeZone["Etc/GMT-#{Time.now.utc_offset/3600}"],
-    :burndown_timezone => RbIssueHistory.burndown_timezone }).gsub("\n","<br/>").html_safe %></span>
-</p>
-
-</fieldset>
-
-<fieldset>
   <legend><%= l(:backlogs_pblpage_settings) %></legend>
 <p>
   <%= label_tag("settings_autorefresh_wait", l(:rb_auto_refresh)) %>
   <%= select_tag("settings[autorefresh_wait]",
             options_for_select([
-                    ['1',  '1000'],
                     ['10', '10000'],
                     ['30', '30000'],
                     ['60', '60000'],
-                ], Backlogs.setting[:autorefresh_wait]), include_blank: true) %>
+                ], Backlogs.setting[:autorefresh_wait].presence || '10000')) %>
 </p>
 
 <p>
@@ -212,14 +189,6 @@
   <%= label_tag("settings_show_project_name", l(:rb_show_project_name)) %>
   <%= check_box_tag("settings[show_project_name]",'enabled',
             Backlogs.setting[:show_project_name]) %>
-</p>
-<p>
-  <%= label_tag("settings_taskboard_view_story_order", l(:rb_taskboard_view_story_order)) %>
-  <%= select_tag("settings[taskboard_view_story_order]",
-            options_for_select([
-                  [l(:rb_label_taskboard_view_story_order_by_position), 'position'],
-                  [l(:rb_label_taskboard_view_story_order_by_alpha),    'alpha']
-                ], Backlogs.setting[:taskboard_view_story_order])) %>
 </p>
 </fieldset>
 

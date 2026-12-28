@@ -8,7 +8,6 @@ zh:
   backlogs_default_story_tracker: "Default story tracker"
   backlogs_general_settings: 通用配置
   backlogs_impediment: Impediment
-  backlogs_include_sat_and_sun: 燃尽图包含周六和周日
   backlogs_new_story_position: 新故事位置
   backlogs_new_story_position_bottom: "新故事底部 (需要重启)"
   backlogs_new_story_position_top: "新故事顶部 (需要重启)"
@@ -134,11 +133,6 @@ zh:
   label_view_options: "View options"
   label_webcal: "[[Webcal Feed]]"
   rb_auto_refresh: "Auto-refresh backlogs/taskboard (seconds)"
-  rb_burndown_timezone: "Time zone for burndown day boundary"
-  rb_burndown_timezone_explanation: |-
-      To support distributed teams, calculations for burndown graphs use a common concept of when a day begins.
-      Your user timezone is %{user_timezone}, the server timezone is %{server_timezone} and Burndowns use %{burndown_timezone} to calculate the graphs.
-      Note: Historic data is not affected when changing this option.
   rb_label_copy_tasks: "[[Copy tasks]]"
   rb_label_copy_tasks_all: "[[All]]"
   rb_label_copy_tasks_none: "[[None]]"

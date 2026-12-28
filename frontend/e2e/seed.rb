@@ -11,7 +11,7 @@ story, task = trackers[1], trackers[2]
 # 既定のワークフローで全トラッカーの遷移が入っている
 Setting.plugin_redmine_backlogs = ActiveSupport::HashWithIndifferentAccess.new(
   :story_trackers => [story.id.to_s], :task_tracker => task.id.to_s, :story_points => '1,2,3,5,8',
-  :include_sat_and_sun => 'enabled', :story_follow_task_status => 'nil', :story_close_status_id => '0',
+ :story_follow_task_status => 'nil', :story_close_status_id => '0',
   :new_story_position => 'bottom', :timelog_from_taskboard => 'enabled')
 
 Project.find_by(:identifier => 'rb-e2e')&.destroy

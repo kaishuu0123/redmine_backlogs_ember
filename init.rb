@@ -15,7 +15,8 @@ Redmine::Plugin.register :redmine_backlogs do
                          :story_points              => "1,2,4,8,16",
                          :show_project_name         => nil,
                          :show_priority             => nil,
-                         :new_story_position        => 'top'
+                         :new_story_position        => 'top',
+                         :autorefresh_wait          => '10000'
                        },
            :partial => 'backlogs/settings'
 

@@ -8,7 +8,6 @@ tr:
   backlogs_default_story_tracker: "Standart öykü iş tipi"
   backlogs_general_settings: "Genel ayarlar"
   backlogs_impediment: Engel
-  backlogs_include_sat_and_sun: "Burndown içinde Cumartesi ve Pazar dahil"
   backlogs_new_story_position: "Yeni oluşturulan öykülere git"
   backlogs_new_story_position_bottom: "alt (yeniden başlatma gerektirir)"
   backlogs_new_story_position_top: üst
@@ -137,11 +136,6 @@ tr:
   label_view_options: "Ayarları gör"
   label_webcal: "Webcal Beslemesi"
   rb_auto_refresh: "Birikmiş işleri/görev panosunu otomatik yenile (saniye)"
-  rb_burndown_timezone: "burndown gün sınırı için zaman dilimi"
-  rb_burndown_timezone_explanation: |-
-      Dağıtık takımları desteklemek için burndown grafikleri günün ne zaman başladığını ortak bir kavram ile belirler.
-      Kullanıcı saat diliminiz %{user_timezone}, sunucunun kullandığı zaman dilimi %{server_timezone} ve burndown
-      Not: Bu ​​seçeneği değiştirirken tarihi veriler etkilenmez.
   rb_label_copy_tasks: "Görevi kopyala"
   rb_label_copy_tasks_all: Tümü
   rb_label_copy_tasks_none: Hiçbiri

@@ -7,9 +7,6 @@ class RbTaskboardsController < RbApplicationController
   def data
     tracker = Tracker.find(RbTask.tracker)
     stories = @sprint.stories.to_a
-    if Backlogs.setting[:taskboard_view_story_order] == 'alpha'
-      stories = stories.sort_by { |s| s.subject.to_s.downcase }
-    end
 
     render :json => {
       :project => { :id => @project.id, :identifier => @project.identifier, :name => @project.name },

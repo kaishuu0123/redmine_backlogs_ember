@@ -10,7 +10,7 @@ module RbTestSetup
     Backlogs.stubs(:migrated?).returns(true)
     Setting.plugin_redmine_backlogs = ActiveSupport::HashWithIndifferentAccess.new(
       :story_trackers => [STORY_TRACKER.to_s], :task_tracker => TASK_TRACKER.to_s,
-      :story_points => '1,2,3,5,8', :include_sat_and_sun => 'enabled',
+      :story_points => '1,2,3,5,8',
       :story_follow_task_status => 'nil', :story_close_status_id => '0',
       :new_story_position => 'bottom', :timelog_from_taskboard => 'enabled')
     @project = Project.find(1)

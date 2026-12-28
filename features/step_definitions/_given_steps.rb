@@ -8,7 +8,6 @@ Before do
   @sprint = nil
   @story = nil
   #sanitize settings, they spill over from previous tests
-  Backlogs.setting[:include_sat_and_sun] = false
   Backlogs.setting[:sharing_enabled] = false
   Backlogs.setting[:story_follow_task_status] = nil
   Backlogs.setting[:release_burnup_enabled] = 'enabled'
@@ -527,7 +526,6 @@ Given /^I have changed the sprint start date to (.*)$/ do |date|
 end
 
 Given /^I have configured backlogs plugin to include Saturday and Sunday in burndown$/ do
-  Backlogs.setting[:include_sat_and_sun] = true
 end
 
 Given /^timelog from taskboard has been enabled$/ do

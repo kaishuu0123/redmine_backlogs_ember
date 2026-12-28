@@ -246,7 +246,7 @@ Then /^journal for "([^"]*)" should show change to release "([^"]*)"$/ do |story
   found_change.should be true
 
   # Verify Backlogs issue history
-  h = story.history.filter_release([RbIssueHistory.burndown_timezone.now.to_date])
+  h = story.history.filter_release([Time.now.to_date])
   h[0][:release].should == release.id
 end
 

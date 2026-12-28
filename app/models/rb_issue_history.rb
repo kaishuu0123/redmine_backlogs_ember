@@ -13,23 +13,6 @@ class RbIssueHistory < ActiveRecord::Base
   after_initialize :init_history
   after_create :update_parent
 
-  def self.burndown_timezone(recalc=nil)
-    #provide a ActiveSupport::TimeZone to calculate burndown day boundaries. Configured in global settings.
-    #guarantees to return z timezone object, falling back gracefully.
-    #To be backward compatible, fallback to ENV['TZ'] (server_tz) is provided first - that was the old behavior
-    #Not considering ActiveSupport Time.zone (configured in config.time_zone for rails apps) - we provide our own configuration option
-    @burndown_timezone = nil unless recalc.nil?
-    @burndown_timezone ||= begin
-      server_tz = ActiveSupport::TimeZone["Etc/GMT-#{Time.now.utc_offset/3600}"] rescue server_tz = nil
-      fallback_tz = server_tz || ActiveSupport::TimeZone["UTC"]
-      if Backlogs.settings[:burndown_timezone] #backlogs configuration for burndown day boundaries
-        ActiveSupport::TimeZone[Backlogs.settings[:burndown_timezone]] || fallback_tz
-      else
-        fallback_tz
-      end
-    end
-  end
-
   def self.statuses
     Hash.new{|h, k|
       s = IssueStatus.where(:id => k.to_i).take
@@ -354,10 +337,9 @@ class RbIssueHistory < ActiveRecord::Base
       :origin => :default
     }
 
-    #a sprint day lasts from 00:00:00 to 23:59:59 in configured timezone
-    #Get the burndown_timezone || server-tz || utc as ActiveSupport::TimeZone object
+    # 日付の区切りはサーバーのタイムゾーン
     todo = []
-    _today = self.class.burndown_timezone.now.to_date # current date in terms of burndown day boundary
+    _today = Date.today
     todo << _today.yesterday if self.history.size == 0
     todo << _today if self.history.size == 0 || self.history[-1][:date] != _today
     if todo.size > 0

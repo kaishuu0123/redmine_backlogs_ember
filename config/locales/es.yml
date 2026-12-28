@@ -8,7 +8,6 @@ es:
   backlogs_default_story_tracker: "Tracker de historia por defecto"
   backlogs_general_settings: "Configuración general"
   backlogs_impediment: Impedimento
-  backlogs_include_sat_and_sun: "Incluir sábado y domingo en el Burndown"
   backlogs_new_story_position: "Las nuevas historias creadas se ubican en"
   backlogs_new_story_position_bottom: "final (necesita reiniciar)"
   backlogs_new_story_position_top: inicio
@@ -134,11 +133,6 @@ es:
   label_view_options: "Ver opciones"
   label_webcal: "Fuente webcal"
   rb_auto_refresh: "Autorefrescar backlogs/tablero de tareas (segundos)"
-  rb_burndown_timezone: "Zona horaria para el límite diario del Burndown"
-  rb_burndown_timezone_explanation: |-
-      Para soportar equipos distribuidos, los cálculos para las gráficas del Burndown usan un concepto común de cuando comienza el día.
-      La zona horaria de su usuario es %{user_timezone}, la zona horaria del servidor es %{server_timezone} y los Burndowns usan %{burndown_timezone} para calcular las gráficas.
-      Nota: los datos históricos no son afectados al cambiar esta opción.
   rb_label_copy_tasks: "Copiar tareas"
   rb_label_copy_tasks_all: Todos
   rb_label_copy_tasks_none: Ninguno

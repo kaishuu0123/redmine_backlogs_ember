@@ -8,7 +8,6 @@ fr:
   backlogs_default_story_tracker: "Tracker défaut de scénarios"
   backlogs_general_settings: "Préférences générales"
   backlogs_impediment: Obstacle
-  backlogs_include_sat_and_sun: "Inclure Le samedi et dimanche dans le Burndown"
   backlogs_new_story_position: "Les nouveaux scénarios créés s'affichent"
   backlogs_new_story_position_bottom: "en bas"
   backlogs_new_story_position_top: "en haut"
@@ -134,11 +133,6 @@ fr:
   label_view_options: "Options d'affichage"
   label_webcal: "Fil Calendrier Web"
   rb_auto_refresh: "Auto-Rafraichir carnets/tableau des tâches (seconds)"
-  rb_burndown_timezone: "Fuseau horaire pour le calcul de Burndown"
-  rb_burndown_timezone_explanation: |-
-      Afin de supporter les équipes mondiales, les calculs de graphes de Burndown utilisent un début de journée commun.
-      Votre fuseau horaire est %{user_timezone}, le fuseau horaire du server est %{server_timezone} et les Burndowns utilisent %{burndown_timezone} pour calculer les graphes.
-      Note: l'historique des données n'est pas modifié quand cette option est modifiée.
   rb_label_copy_tasks: "Copier les tâches"
   rb_label_copy_tasks_all: Tous
   rb_label_copy_tasks_none: Aucun
