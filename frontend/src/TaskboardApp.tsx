@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { DndContext, type DragEndEvent, DragOverlay } from '@dnd-kit/core';
 import { useState } from 'react';
 import { send } from './api';
+import { useViewportWidth } from './useViewportWidth';
 import { CheckMenu } from './CheckMenu';
 import { Dialog, type DialogSpec, type Field } from './Dialog';
 import { IdLink } from './IdLink';
@@ -27,6 +28,7 @@ const readColWidth = () => {
 
 export function TaskboardApp({ url, base }: { url: string; base: string }) {
   const [colWidth, setColWidth] = useState(readColWidth);
+  const toolbarRef = useViewportWidth();
   const changeColWidth = (w: number) => {
     setColWidth(w);
     try {
@@ -185,7 +187,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
           {w}
         </div>
       ))}
-      <div className="rbx-toolbar">
+      <div className="rbx-toolbar" ref={toolbarRef}>
         <nav className="rbx-links">
           {data.links.map((l) => (
             <a key={l.url} href={l.url}>

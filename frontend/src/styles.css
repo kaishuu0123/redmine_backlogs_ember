@@ -168,7 +168,7 @@
 /* ツールバー: 左に作成、右に絞り込みと表示の操作 (元の画面の配置) */
 .rbx-toolbar { padding: 6px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
 /* 盤面が画面より広くても、ツールバーは画面内に残す */
-.rbx-toolbar { position: sticky; left: 0; z-index: 2; box-sizing: border-box; max-width: calc(100vw - 56px); }
+.rbx-toolbar { position: sticky; left: 0; z-index: 2; box-sizing: border-box; }
 .rbx-toolbar input[type='search'] { margin-left: auto; min-width: 220px; }
 .rbx-story .rbx-subject { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rbx-multiline .rbx-story .rbx-subject { white-space: normal; }
