@@ -40,3 +40,44 @@ it('creates a story with the CSRF token', async () => {
   expect((init!.headers as Record<string, string>)['X-CSRF-Token']).toBe('tok');
   expect(String(init!.body)).toContain('subject=hello');
 });
+
+const stub = (body: object) =>
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json(body)));
+
+const story = (id: number, subject: string, points: number) => ({
+  id, subject, tracker_id: 2, tracker: 'Story', tracker_color: '#999999', status_id: 1, status: 'New', closed: false,
+  story_points: points, assignee: null, project: 'P', project_id: 1, editable: true, url: `/issues/${id}`,
+});
+const filled = {
+  ...data,
+  backlogs: { ...data.backlogs, product: { ...data.backlogs.product, stories: [story(1, 'Alpha', 3), story(2, 'Beta', 5)] } },
+  labels: { ...data.labels, filter: 'Filter', multiline: 'Wrap', autorefresh: 'Auto', total_points: 'Total' },
+};
+
+it('totals the points and narrows stories by the filter text', async () => {
+  window.localStorage.clear();
+  stub(filled);
+  const { container } = render(<BacklogApp url="/rb/master_backlog/p" base="/rb" />);
+  await screen.findByText('Alpha');
+  expect(container.querySelector('.rbx-menu-header')!.textContent).toBe('Total: 8');
+  fireEvent.change(screen.getByLabelText('Filter'), { target: { value: 'bet' } });
+  expect(screen.queryByText('Alpha')).toBeNull();
+  expect(screen.getByText('Beta')).toBeTruthy();
+});
+
+it('keeps the toolbar switches on after reopening', async () => {
+  window.localStorage.clear();
+  stub(filled);
+  const view = render(<BacklogApp url="/rb/master_backlog/p" base="/rb" />);
+  for (const name of ['Auto', 'Wrap']) {
+    const toggle = await screen.findByRole('switch', { name });
+    expect(toggle.getAttribute('aria-checked')).toBe('false');
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-checked')).toBe('true');
+  }
+  view.unmount();
+  render(<BacklogApp url="/rb/master_backlog/p" base="/rb" />);
+  for (const name of ['Auto', 'Wrap']) {
+    expect((await screen.findByRole('switch', { name })).getAttribute('aria-checked')).toBe('true');
+  }
+});

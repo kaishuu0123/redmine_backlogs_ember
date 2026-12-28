@@ -172,4 +172,32 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
     assert_response :success
     assert_equal 'R1b', release.reload.name
   end
+
+  test 'every label the screens use is provided' do
+    used = Dir[File.expand_path('../../frontend/src/*.tsx', __dir__)]
+             .reject { |f| f.end_with?('.test.tsx') }
+             .flat_map { |f| File.read(f).scan(/\blabels\.([a-z_]+)/).flatten }.uniq
+    assert used.any?
+    assert_equal [], used.map(&:to_sym) - RbJsonHelper::LABELS.keys
+  end
+
+  test 'sprint description is saved and returned' do
+    put "/rb/sprint/#{@sprint.id}/update", :params => { :description => "goal\nsecond line" }
+    assert_response :success
+    assert_equal "goal\nsecond line", data['backlogs']['sprints'].find { |b| b['id'] == @sprint.id }['sprint']['description']
+  end
+
+  test 'close completed sprints needs permission and leaves running ones open' do
+    past = create_sprint(:name => 'Past', :start => Date.today - 20, :finish => Date.today - 10)
+    @manager.remove_permission!(:manage_versions)
+    put "/rb/sprints/#{@project.identifier}/close_completed"
+    assert_response :forbidden
+    assert_equal 'open', past.reload.status
+
+    @manager.add_permission!(:manage_versions)
+    put "/rb/sprints/#{@project.identifier}/close_completed"
+    assert_response :success
+    assert_equal 'closed', past.reload.status
+    assert_equal 'open', @sprint.reload.status
+  end
 end

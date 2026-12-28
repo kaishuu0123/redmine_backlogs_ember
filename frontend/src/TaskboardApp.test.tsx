@@ -1,0 +1,108 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { TaskboardApp } from './TaskboardApp';
+
+const item = (id: number, subject: string, more: object = {}) => ({
+  id, subject, description: '', tracker_id: 3, tracker: 'Task', tracker_color: '#999999', status_id: 1, status: 'New',
+  closed: false, allowed_status_ids: [1], story_points: null, priority: null, assigned_to_id: null, assignee: null,
+  color: null, project_id: 1, project: 'P', parent_id: null, remaining_hours: null, editable: true, url: `/issues/${id}`,
+  ...more,
+});
+
+const board = (more: object = {}) => ({
+  project: { id: 1, identifier: 'p', name: 'P' },
+  sprint: { id: 7 },
+  statuses: [{ id: 1, name: 'New', closed: false }],
+  default_status_id: 1,
+  warnings: [],
+  stories: [
+    { ...item(10, 'Login'), can_add_task: true, tasks: [item(11, 'Design form', { assigned_to_id: 5, assignee: 'Me' })] },
+    { ...item(20, 'Report'), can_add_task: true, tasks: [item(21, 'Export CSV', { assigned_to_id: 6, assignee: 'Other' })] },
+  ],
+  user_id: 5,
+  user_name: 'Me',
+  users: [{ id: 5, name: 'Me', color: null, me: true }, { id: 6, name: 'Other', color: null, me: false }],
+  can: { create_tasks: true, update_tasks: true, update_remaining_hours: true, log_time: false, log_time_for_others: false },
+  settings: { show_priority: false, autorefresh_wait: 0 },
+  links: [],
+  labels: {
+    filter: 'Filter', column_width: 'Width', new_task: 'New task', my_tasks: 'My tasks', all_tasks: 'All tasks',
+    subject: 'Subject', assignee: 'Assignee', me: 'me', save: 'Save', error: 'Error',
+  },
+  ...more,
+});
+
+/** GET には画面データを、変更には write の応答を返す */
+function serve(data: object, write: () => Response = () => Response.json({ item: {} })) {
+  const fetch = vi.fn(async (_url: string, init?: RequestInit) => (init?.method ? write() : Response.json(data)));
+  vi.stubGlobal('fetch', fetch);
+  return fetch;
+}
+
+const open = async () => {
+  const view = render(<TaskboardApp url="/rb/taskboards/7" base="/rb" />);
+  await screen.findByText('Design form');
+  return view;
+};
+
+beforeEach(() => window.localStorage.clear());
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+it('narrows the lanes and tasks by the filter text', async () => {
+  serve(board());
+  await open();
+  fireEvent.change(screen.getByLabelText('Filter'), { target: { value: 'csv' } });
+  expect(screen.queryByText('Login')).toBeNull();
+  expect(screen.getByText('Export CSV')).toBeTruthy();
+});
+
+it('shows only my tasks, then everything again', async () => {
+  serve(board());
+  await open();
+  fireEvent.click(screen.getByRole('button', { name: 'My tasks' }));
+  expect(screen.queryByText('Export CSV')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'All tasks' }));
+  expect(screen.getByText('Export CSV')).toBeTruthy();
+});
+
+it('remembers the column width', async () => {
+  serve(board());
+  const view = await open();
+  fireEvent.change(screen.getByLabelText('Width'), { target: { value: '3' } });
+  view.unmount();
+  await open();
+  expect((screen.getByLabelText('Width') as HTMLSelectElement).value).toBe('3');
+});
+
+it('creates a task under the story, assigned to me', async () => {
+  const fetch = serve(board());
+  await open();
+  fireEvent.click(screen.getAllByRole('button', { name: 'New task' })[0]);
+  fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'Write docs' } });
+  fireEvent.change(screen.getByLabelText('Assignee'), { target: { value: 'me' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+  await waitFor(() => expect(fetch.mock.calls.some(([, init]) => init?.method === 'POST')).toBe(true));
+  const body = String(fetch.mock.calls.find(([, init]) => init?.method === 'POST')![1]!.body);
+  expect(body).toContain('parent_issue_id=10');
+  expect(body).toContain('assigned_to_id=5');
+});
+
+it('offers no add button without the permission', async () => {
+  serve(board({ can: { create_tasks: false, update_tasks: false } }));
+  await open();
+  expect(screen.queryByRole('button', { name: 'New task' })).toBeNull();
+});
+
+it('shows the server message when saving fails', async () => {
+  serve(board(), () => Response.json({ errors: ['Subject is too long'] }, { status: 422 }));
+  await open();
+  fireEvent.click(screen.getByText('Design form'));
+  fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'x' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+  expect((await screen.findByRole('alert')).textContent).toContain('Subject is too long');
+});
