@@ -5,7 +5,6 @@ zh:
   backlogs_burndown_print_height: 燃尽图打印高度
   backlogs_burndown_print_width: 燃尽图打印宽度
   backlogs_burndown_settings: 燃尽图配置
-  backlogs_card_specification: 卡片类型
   backlogs_default_story_tracker: "Default story tracker"
   backlogs_general_settings: 通用配置
   backlogs_impediment: Impediment
@@ -24,7 +23,6 @@ zh:
   backlogs_show_priority: "Show task priority on taskboard"
   backlogs_show_redmine_std_header: "Show redmine header in backlogs"
   backlogs_show_stories_from_subprojects_in_backlog: "Show stories from subprojects in backlog"
-  backlogs_sprint_card_settings: "Card printing"
   backlogs_sprint_sort_order: "Sort Sprints by start date"
   backlogs_sprint_sort_order_asc: ascending
   backlogs_sprint_sort_order_desc: descending
@@ -100,7 +98,6 @@ zh:
   label_no_data_to_show: "No data to show"
   label_no_end: "no end"
   label_no_start: "no start"
-  label_not_prioritized: 未授予优先级
   label_points: 点
   label_points_accepted: "points accepted"
   label_points_added: "points added"
@@ -113,7 +110,6 @@ zh:
   label_points_to_accept: "points not accepted"
   label_points_to_resolve: "points not resolved"
   label_product_backlog: "产品 backlog"
-  label_product_cards: "[[Product backlog cards]]"
   label_release: Release
   label_release_end_date: "Release end date"
   label_release_new: "New release"
@@ -130,7 +126,6 @@ zh:
   label_select_all: 全选
   label_show_completed_sprints: "Show Completed Sprints"
   label_sprint_backlog: "冲刺 backlog"
-  label_sprint_cards: "[[Sprint cards]]"
   label_sprint_impediments: 冲刺障碍
   label_sprint_name: "冲刺 \"{{name}}\""
   label_stories: 任务
@@ -156,10 +151,6 @@ zh:
   rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Show burndown chart in issues sidebar"
   rb_show_project_name: "Show project name in backlogs"
-  rb_task_cards_stories_then_tasks: "First all stories, then all tasks"
-  rb_task_cards_story_follows_tasks: "Tasks followed by their story"
-  rb_task_cards_tasks_follow_story: "Story followed by their tasks"
-  rb_taskboard_card_order: "Card print order"
   rb_timelog_from_taskboard: "Timelog from taskboard"
   remaining_story_points: "Remaining story points"
   story_description: Description

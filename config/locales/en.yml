@@ -5,7 +5,6 @@ en:
   backlogs_burndown_print_height: "Burndown print height"
   backlogs_burndown_print_width: "Burndown print width"
   backlogs_burndown_settings: "Burndown settings"
-  backlogs_card_specification: "Label types for card printing"
   backlogs_default_story_tracker: "Default story tracker"
   backlogs_general_settings: "General settings"
   backlogs_impediment: Impediment
@@ -24,7 +23,6 @@ en:
   backlogs_show_priority: "Show priority on stories and tasks"
   backlogs_show_redmine_std_header: "Show redmine header in backlogs"
   backlogs_show_stories_from_subprojects_in_backlog: "Show stories from subprojects in backlog"
-  backlogs_sprint_card_settings: "Card printing"
   backlogs_sprint_sort_order: "Sort Sprints by start date"
   backlogs_sprint_sort_order_asc: ascending
   backlogs_sprint_sort_order_desc: descending
@@ -138,7 +136,6 @@ en:
   label_no_data_to_show: "No data to show"
   label_no_end: "no end"
   label_no_start: "no start"
-  label_not_prioritized: "not prioritized"
   label_total_points: "Total points"
   label_points: points
   label_points_accepted: "points accepted"
@@ -152,7 +149,6 @@ en:
   label_points_to_accept: "points not accepted"
   label_points_to_resolve: "points not resolved"
   label_product_backlog: "product backlog"
-  label_product_cards: "Product backlog cards"
   label_release: Release
   label_release_end_date: "Release end date"
   label_release_multiview: "Release multiview"
@@ -171,7 +167,6 @@ en:
   label_select_all: "Select all"
   label_show_completed_sprints: "Show Completed Sprints"
   label_sprint_backlog: "sprint backlog"
-  label_sprint_cards: "Sprint cards"
   label_sprint_impediments: "Sprint Impediments"
   label_sprint_name: "Sprint \"%{name}\""
   label_sprint_close: "Close Sprint"
@@ -200,10 +195,6 @@ en:
   rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Show burndown chart in issues sidebar"
   rb_show_project_name: "Show project name in backlogs"
-  rb_task_cards_stories_then_tasks: "First all stories, then all tasks"
-  rb_task_cards_story_follows_tasks: "Tasks followed by their story"
-  rb_task_cards_tasks_follow_story: "Story followed by their tasks"
-  rb_taskboard_card_order: "Card print order"
   rb_taskboard_view_story_order: "Story order on taskboard"
   rb_timelog_from_taskboard: "Allow logging time on tasks"
   remaining_story_points: "Remaining story points"

@@ -140,17 +140,6 @@ class RbScreensTest < Redmine::IntegrationTest
     assert_includes response.body, 'BEGIN:VCALENDAR'
   end
 
-  test 'card pdfs' do
-    name = BacklogsPrintableCards::CardPageLayout.available.first
-    assert name, 'no label stock available'
-    Backlogs.setting[:card_spec] = name
-    ["/rb/stories/#{@project.identifier}.pdf", "/rb/stories/#{@project.identifier}/#{@sprint.id}.pdf"].each do |path|
-      get path
-      assert_response :success, path
-      assert response.body.start_with?('%PDF'), path
-    end
-  end
-
   test 'assets are served' do
     %w(javascripts/redmine_backlogs.js stylesheets/redmine_backlogs.css).each do |file|
       asset = Rails.application.assets.load_path.find("plugin_assets/redmine_backlogs/#{File.basename(file)}")

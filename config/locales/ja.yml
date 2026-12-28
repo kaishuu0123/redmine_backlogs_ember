@@ -5,7 +5,6 @@ ja:
   backlogs_burndown_print_height: バーンダウンの印刷の高さ
   backlogs_burndown_print_width: バーンダウンの印刷の幅
   backlogs_burndown_settings: バーンダウンの設定
-  backlogs_card_specification: カード印刷のラベルタイプ
   backlogs_default_story_tracker: "ストーリーのデフォルトトラッカー"
   backlogs_general_settings: 一般設定
   backlogs_impediment: 障害事項
@@ -24,7 +23,6 @@ ja:
   backlogs_show_priority: ストーリーとタスクに優先度を表示する
   backlogs_show_redmine_std_header: バックログにRedmineのヘッダを表示
   backlogs_show_stories_from_subprojects_in_backlog: バックログでサブプロジェクトのストーリーを表示する
-  backlogs_sprint_card_settings: カード印刷
   backlogs_sprint_sort_order: スプリントを開始日でソート
   backlogs_sprint_sort_order_asc: 昇順
   backlogs_sprint_sort_order_desc: 降順
@@ -142,7 +140,6 @@ ja:
   label_no_data_to_show: 表示するデータがありません
   label_no_end: 終了日未設定
   label_no_start: 開始日未設定
-  label_not_prioritized: 優先度が未設定
   label_total_points: 合計ポイント
   label_points: ポイント
   label_points_accepted: 進行中のポイント
@@ -156,7 +153,6 @@ ja:
   label_points_to_accept: 着手すべきポイント
   label_points_to_resolve: 解決すべきポイント
   label_product_backlog: プロダクトバックログ
-  label_product_cards: プロダクトバックログカード
   label_release: リリース
   label_release_end_date: リリース日
   label_release_multiview: "リリースマルチビュー"
@@ -175,7 +171,6 @@ ja:
   label_select_all: 全て選択
   label_show_completed_sprints: 完了したスプリントを表示
   label_sprint_backlog: スプリントバックログ
-  label_sprint_cards: スプリントカード
   label_sprint_impediments: スプリント障害事項
   label_sprint_name: "スプリント: %{name}"
   label_sprint_close: "スプリントを閉じる"
@@ -204,10 +199,6 @@ ja:
   rb_release_burnup_enabled: "リリースバーンアップチャート (実験的機能)"
   rb_show_burndown_in_sidebar: バーンダウンチャートをチケットのサイドバーに表示
   rb_show_project_name: バックログにプロジェクト名を表示
-  rb_task_cards_stories_then_tasks: 全てのストーリーを印刷した後、全てのタスクを印刷
-  rb_task_cards_story_follows_tasks: ストーリー、タスクの順に印刷
-  rb_task_cards_tasks_follow_story: タスク、ストーリーの順に印刷
-  rb_taskboard_card_order: カードの印刷順
   rb_taskboard_view_story_order: "カンバン上のストーリー表示順"
   rb_timelog_from_taskboard: "タスクの作業時間を記録できるようにする"
   remaining_story_points: 残りのストーリーポイント

@@ -5,7 +5,6 @@ de:
   backlogs_burndown_print_height: "Burndown Druck Höhe"
   backlogs_burndown_print_width: "Burndown Druck Breite"
   backlogs_burndown_settings: Burndown
-  backlogs_card_specification: "Etikettenart für den Kartendruck"
   backlogs_default_story_tracker: "Standard Story Tracker"
   backlogs_general_settings: "Allgemeine Einstellungen"
   backlogs_impediment: Hindernis
@@ -24,7 +23,6 @@ de:
   backlogs_show_priority: "Show task priority on taskboard"
   backlogs_show_redmine_std_header: "Zeige den regulären Header an"
   backlogs_show_stories_from_subprojects_in_backlog: "Zeige Stories von Unterprojekten im Backlog"
-  backlogs_sprint_card_settings: "Sprintkarten drucken"
   backlogs_sprint_sort_order: "Sortiere Sprints"
   backlogs_sprint_sort_order_asc: aufsteigend
   backlogs_sprint_sort_order_desc: absteigend
@@ -100,7 +98,6 @@ de:
   label_no_data_to_show: "Keine Daten anzuzeigen"
   label_no_end: "Kein Ende"
   label_no_start: "Kein Start"
-  label_not_prioritized: "nicht priorisiert"
   label_points: Punkte
   label_points_accepted: "Punkte akzeptiert"
   label_points_added: "Punkte hinzugefügt"
@@ -113,7 +110,6 @@ de:
   label_points_to_accept: "Punkte nicht akzeptiert"
   label_points_to_resolve: "Punkte nicht erfüllt"
   label_product_backlog: "Produkt Backlog"
-  label_product_cards: "Produkt Backlog Karten"
   label_release: Release
   label_release_end_date: "Release Abgabedatum"
   label_release_new: "Neues Release"
@@ -130,7 +126,6 @@ de:
   label_select_all: "Alle auswählen"
   label_show_completed_sprints: "Zeige abgeschlossene Sprints"
   label_sprint_backlog: "Sprint Backlog"
-  label_sprint_cards: "Sprint Karten"
   label_sprint_impediments: "Sprint Blockaden"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Stories
@@ -156,10 +151,6 @@ de:
   rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Zeige Burndown Diagramm in Tickets-Seitenleiste"
   rb_show_project_name: "Projektnamen in Backlogs-Sicht anzeigen"
-  rb_task_cards_stories_then_tasks: "Zuerst alle Stories, dann alle Tasks"
-  rb_task_cards_story_follows_tasks: "Tasks gefolgt von deren Stories"
-  rb_task_cards_tasks_follow_story: "Story gefolgt von deren Tasks"
-  rb_taskboard_card_order: "Druckreihenfolge für Karten"
   rb_timelog_from_taskboard: "Zeiterfassung im Taskboard"
   remaining_story_points: "Verbleibende Storypunkte"
   story_description: Beschreibung

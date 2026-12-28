@@ -11,9 +11,7 @@ Redmine::Plugin.register :redmine_backlogs do
                          :story_trackers            => nil,
                          :default_story_tracker     => nil,
                          :task_tracker              => nil,
-                         :card_spec                 => nil,
                          :story_close_status_id     => '0',
-                         :taskboard_card_order          => 'story_follows_tasks',
                          :story_points              => "1,2,4,8,16",
                          :show_project_name         => nil,
                          :show_priority             => nil,
@@ -31,7 +29,7 @@ Redmine::Plugin.register :redmine_backlogs do
     permission :configure_backlogs,   { :rb_project_settings => :project_settings }
     permission :view_master_backlog,  {
                                         :rb_master_backlogs => [:show, :data, :closed_sprints],
-                                        :rb_stories         => [:index, :tooltip],
+                                        :rb_stories         => :tooltip,
                                         :rb_queries         => [:show, :impediments]
                                       }
 
@@ -105,8 +103,7 @@ end
   'BacklogsMyControllerPatch',
   'BacklogsIssuesControllerPatch',
   'BacklogsProjectsHelperPatch',
-  'BacklogsHooks',
-  'BacklogsPrintableCards'
+  'BacklogsHooks'
 ].each(&:constantize)
 
 manage_versions = Redmine::AccessControl.permission(:manage_versions)

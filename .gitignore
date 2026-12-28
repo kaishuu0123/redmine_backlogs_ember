@@ -18,4 +18,3 @@ redmine_backlogs
 frontend/node_modules/
 frontend/test-results/
 frontend/playwright-report/
-lib/ttf/fallback.ttf

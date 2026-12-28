@@ -37,7 +37,6 @@ Feature: Sidebar, which requires javascript to show
       And I should see "Story A" within "#content"
       And I should see "Task board" within "#sidebar"
       And I should see "Burndown" within "#sidebar"
-      And I should see "Sprint cards" within "#sidebar"
       And I should see "Wiki" within "#sidebar"
       And I should see "Impediments" within "#sidebar"
       And I should see the mini-burndown-chart in the sidebar
@@ -66,15 +65,6 @@ Feature: Sidebar, which requires javascript to show
      When I follow "Product backlog"
       And I should see "Issues" within "#content"
       And I should see "Story 1" within "#content"
-
-#  TODO:
-#  @javascript
-#  Scenario: Open backlog cards using the sidebar
-#     Given I am viewing the issues list
-#     Then I should see "Product backlog cards" within "#sidebar"
-#     When I follow "Product backlog cards"
-#      And I should see "Issues" within "#content"
-#      And I should see "Story 1" within "#content"
 
 #  @javascript
 #  Scenario: Check the url of the javascript snippet which loads the rb sidebar features - when using a relative url not on /

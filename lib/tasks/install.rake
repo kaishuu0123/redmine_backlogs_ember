@@ -24,26 +24,6 @@ namespace :redmine do
       puts "====================================================="
       puts "Installing to the #{ENV['RAILS_ENV']} environment."
 
-      if ! ['no', 'false'].include?("#{ENV['labels']}".downcase)
-        print "Fetching card labels from https://gitlab.gnome.org..."
-        STDOUT.flush
-        begin
-          BacklogsPrintableCards::CardPageLayout.update
-          print "done!\n"
-        rescue Exception => fetch_error
-          print "\nCard labels could not be fetched (#{fetch_error}). Please try again later. Proceeding anyway...\n"
-        end
-      else
-        if ! File.exist?(File.dirname(__FILE__) + '/../labels/labels.yaml')
-          print "Default labels installed\n"
-          FileUtils.cp(File.dirname(__FILE__) + '/../labels/labels.yaml.default', File.dirname(__FILE__) + '/../labels/labels.yaml')
-        end
-      end
-
-      if BacklogsPrintableCards::CardPageLayout.selected.blank? && BacklogsPrintableCards::CardPageLayout.available.size > 0
-        Backlogs.setting[:card_spec] = BacklogsPrintableCards::CardPageLayout.available[0]
-      end
-
       trackers = Tracker.all
 
       if ENV['story_trackers'] && ENV['story_trackers'] != ''

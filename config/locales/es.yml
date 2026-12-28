@@ -5,7 +5,6 @@ es:
   backlogs_burndown_print_height: "Altura de impresión del Burndown"
   backlogs_burndown_print_width: "Anchura de impresión del Burndown"
   backlogs_burndown_settings: "Configuración del Burndown"
-  backlogs_card_specification: "Tipos de etiqueta para impresión de tarjetas"
   backlogs_default_story_tracker: "Tracker de historia por defecto"
   backlogs_general_settings: "Configuración general"
   backlogs_impediment: Impedimento
@@ -24,7 +23,6 @@ es:
   backlogs_show_priority: "Mostrar prioridad de tarea en el tablero de tareas"
   backlogs_show_redmine_std_header: "Mostar el encabezado de Redmine en Backlogs"
   backlogs_show_stories_from_subprojects_in_backlog: "Mostrar las historias de los subproyectos en el Backlog"
-  backlogs_sprint_card_settings: "Impresión de tarjetas"
   backlogs_sprint_sort_order: "Ordenar sprints por fecha de inicio"
   backlogs_sprint_sort_order_asc: ascendente
   backlogs_sprint_sort_order_desc: descendente
@@ -100,7 +98,6 @@ es:
   label_no_data_to_show: "No hay datos para mostrar"
   label_no_end: "sin final"
   label_no_start: "sin inicio"
-  label_not_prioritized: "no priorizado"
   label_points: puntos
   label_points_accepted: "puntos aceptados"
   label_points_added: "puntos añadidos"
@@ -113,7 +110,6 @@ es:
   label_points_to_accept: "puntos no aceptados"
   label_points_to_resolve: "puntos no resueltos"
   label_product_backlog: "backlog del producto"
-  label_product_cards: "Tarjetas del backlog del producto"
   label_release: Release
   label_release_end_date: "Fecha final de la release"
   label_release_new: "Nueva release"
@@ -130,7 +126,6 @@ es:
   label_select_all: "Seleccionar todas"
   label_show_completed_sprints: "Mostrar sprints completados"
   label_sprint_backlog: "Backlog del sprint"
-  label_sprint_cards: "Tarjetas del sprint"
   label_sprint_impediments: "Impedimentos del sprint"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Historias
@@ -156,10 +151,6 @@ es:
   rb_release_burnup_enabled: "Habilitar gráfica release burnup (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Mostrar gráfica de burndown en la barra lateral de las peticiones"
   rb_show_project_name: "Mostrar el nombre del proyecto en backlogs"
-  rb_task_cards_stories_then_tasks: "Primero todas las historias, luego todas las tareas"
-  rb_task_cards_story_follows_tasks: "Tareas seguidas por sus historias"
-  rb_task_cards_tasks_follow_story: "Historia seguida por sus tareas"
-  rb_taskboard_card_order: "Orden de la impresión de tarjetas"
   rb_timelog_from_taskboard: "Timelog para el tablero de tareas"
   remaining_story_points: "Puntos de historia pendientes"
   story_description: Descripción

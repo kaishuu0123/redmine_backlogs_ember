@@ -5,7 +5,6 @@ nl:
   backlogs_burndown_print_height: "Hoogte voor afdrukken burndown"
   backlogs_burndown_print_width: "Breedte voor afdrukken burndown"
   backlogs_burndown_settings: "Burndown settings"
-  backlogs_card_specification: "Label type voor kaartjes"
   backlogs_default_story_tracker: "Default story tracker"
   backlogs_general_settings: "General settings"
   backlogs_impediment: Impediment
@@ -24,7 +23,6 @@ nl:
   backlogs_show_priority: "Show task priority on taskboard"
   backlogs_show_redmine_std_header: "Show redmine header in backlogs"
   backlogs_show_stories_from_subprojects_in_backlog: "Show stories from subprojects in backlog"
-  backlogs_sprint_card_settings: "Card printing"
   backlogs_sprint_sort_order: "Sort Sprints by start date"
   backlogs_sprint_sort_order_asc: ascending
   backlogs_sprint_sort_order_desc: descending
@@ -100,7 +98,6 @@ nl:
   label_no_data_to_show: "No data to show"
   label_no_end: "no end"
   label_no_start: "no start"
-  label_not_prioritized: "geen prioriteit"
   label_points: points
   label_points_accepted: "points geaccepteerd"
   label_points_added: "points added"
@@ -113,7 +110,6 @@ nl:
   label_points_to_accept: "points niet geaccepteerd"
   label_points_to_resolve: "points niet opgelost"
   label_product_backlog: "product backlog"
-  label_product_cards: "Product backlog kaarten"
   label_release: Release
   label_release_end_date: "Einddatum release"
   label_release_new: "Nieuwe release"
@@ -130,7 +126,6 @@ nl:
   label_select_all: "Selecteer alles"
   label_show_completed_sprints: "Toon gecompleteerde sprints"
   label_sprint_backlog: "sprint backlog"
-  label_sprint_cards: "Sprint kaarten"
   label_sprint_impediments: "Sprint Impediments"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Stories
@@ -156,10 +151,6 @@ nl:
   rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Toon burndown grafiek in de issues zijbalk"
   rb_show_project_name: "Show project name in backlogs"
-  rb_task_cards_stories_then_tasks: "Eerst alle stories, dan alle taken"
-  rb_task_cards_story_follows_tasks: "Taken gevolgd door hun bijbehorende story"
-  rb_task_cards_tasks_follow_story: "Story gevolg door de bijbehorende taken"
-  rb_taskboard_card_order: "Afdruk volgorde taakbord kaarten"
   rb_timelog_from_taskboard: "Tijd-schrijven via taakbord"
   remaining_story_points: "resterende story points"
   story_description: Omschrijving

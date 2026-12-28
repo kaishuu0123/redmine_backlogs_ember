@@ -230,8 +230,6 @@ Given /^the (.*) project has the backlogs plugin enabled$/ do |project_id|
 
   Backlogs.setting[:show_in_scrum_stats] = true
   Backlogs.setting[:show_stories_from_subprojects] = true #db is default true
-  Backlogs.setting[:card_spec] = 'Zweckform 3474'
-  BacklogsPrintableCards::CardPageLayout.selected.should_not be_nil
 end
 
 Given /^no versions or issues exist$/ do
@@ -474,11 +472,6 @@ Given /^I am viewing the issue named "([^\"]*)"$/ do |name|
   issue = Issue.find_by_subject(name)
   visit url_for(:controller => 'issues', :action=>'show', :id => issue.id, :project_id => @project, :only_path=>true)
   verify_request_status(200)
-end
-
-Given /^I have selected card label stock (.+)$/ do |stock|
-  Backlogs.setting[:card_spec] = stock
-  BacklogsPrintableCards::CardPageLayout.selected.should_not be_nil
 end
 
 Given /^I have set my API access key$/ do

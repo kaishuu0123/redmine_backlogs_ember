@@ -5,7 +5,6 @@ ru:
   backlogs_burndown_print_height: "Высота графика выполнения"
   backlogs_burndown_print_width: "Ширина графика выполнения"
   backlogs_burndown_settings: "Настройки графика выполнения"
-  backlogs_card_specification: "Тип заголовков для печати карт"
   backlogs_default_story_tracker: "Default story tracker"
   backlogs_general_settings: "Общие настройки"
   backlogs_impediment: Задержка
@@ -24,7 +23,6 @@ ru:
   backlogs_show_priority: "Show task priority on taskboard"
   backlogs_show_redmine_std_header: "Показывать заголовок трекера в бэклогах"
   backlogs_show_stories_from_subprojects_in_backlog: "Показывать в бэклоге истории из подпроектов"
-  backlogs_sprint_card_settings: "Печать карт спринта"
   backlogs_sprint_sort_order: "Сортировать спринты по дате начала"
   backlogs_sprint_sort_order_asc: "по возрастанию"
   backlogs_sprint_sort_order_desc: "по убыванию"
@@ -100,7 +98,6 @@ ru:
   label_no_data_to_show: "Нет информации"
   label_no_end: "нет окончания"
   label_no_start: "нет начала"
-  label_not_prioritized: "не приоритезированы"
   label_points: баллы
   label_points_accepted: "баллов принято"
   label_points_added: "баллов добавлено"
@@ -113,7 +110,6 @@ ru:
   label_points_to_accept: "баллов не принято"
   label_points_to_resolve: "баллов не решено"
   label_product_backlog: "Бэклог продукта"
-  label_product_cards: "Карты бэклога продукта"
   label_release: Релиз
   label_release_end_date: "Дата окончания релиза"
   label_release_new: "Новый релиз"
@@ -130,7 +126,6 @@ ru:
   label_select_all: "Выбрать все"
   label_show_completed_sprints: "Показать выполненные спринты"
   label_sprint_backlog: "бэклог спринта"
-  label_sprint_cards: "Карты спринта"
   label_sprint_impediments: "Задержки спринта"
   label_sprint_name: "Спринт %{name}"
   label_stories: Истории
@@ -156,10 +151,6 @@ ru:
   rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Показывать график выполнения в боковой колонке задач"
   rb_show_project_name: "Показывать имя проекта в бэклоге"
-  rb_task_cards_stories_then_tasks: "Сначала все истории, затем все задачи"
-  rb_task_cards_story_follows_tasks: "История следует за своими задачами"
-  rb_task_cards_tasks_follow_story: "Задачи следуют за своей историей"
-  rb_taskboard_card_order: "Порядок печати карт"
   rb_timelog_from_taskboard: "Записывать время с доски задач"
   remaining_story_points: "Оставшиеся баллы истории"
   story_description: Описание

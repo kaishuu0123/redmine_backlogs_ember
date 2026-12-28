@@ -5,7 +5,6 @@ fr:
   backlogs_burndown_print_height: "Hauteur d'impression du Burndown"
   backlogs_burndown_print_width: "Largeur d'impression du Burndown"
   backlogs_burndown_settings: "Préférences Burndown"
-  backlogs_card_specification: "Types d'étiquettes pour impression de cartes"
   backlogs_default_story_tracker: "Tracker défaut de scénarios"
   backlogs_general_settings: "Préférences générales"
   backlogs_impediment: Obstacle
@@ -24,7 +23,6 @@ fr:
   backlogs_show_priority: "Montrer la priorité de la tâche dans le tableau des tâches"
   backlogs_show_redmine_std_header: "Afficher le header redmine aux Carnets"
   backlogs_show_stories_from_subprojects_in_backlog: "Afficher les scénarios des sous-projets dans le backlog"
-  backlogs_sprint_card_settings: "Impression de carte"
   backlogs_sprint_sort_order: "Trier les itérations par date de début"
   backlogs_sprint_sort_order_asc: Ascendant
   backlogs_sprint_sort_order_desc: Descendant
@@ -100,7 +98,6 @@ fr:
   label_no_data_to_show: "Pas de donnée à afficher"
   label_no_end: "pas de fin"
   label_no_start: "pas de début"
-  label_not_prioritized: "non priorisés"
   label_points: points
   label_points_accepted: "points acceptés"
   label_points_added: "points ajoutés"
@@ -113,7 +110,6 @@ fr:
   label_points_to_accept: "points non acceptés"
   label_points_to_resolve: "points non résolus"
   label_product_backlog: "Carnet de produit"
-  label_product_cards: "Cartes du carnet de produit"
   label_release: Release
   label_release_end_date: "Date de fin de release"
   label_release_new: "Nouvelle release"
@@ -130,7 +126,6 @@ fr:
   label_select_all: "sélectionner tout"
   label_show_completed_sprints: "Afficher Itérations terminées"
   label_sprint_backlog: "Carnet d'itération"
-  label_sprint_cards: "Cartes d'itération"
   label_sprint_impediments: "Bloquants de l'Itération"
   label_sprint_name: "Itération \"%{name}\""
   label_stories: Scénarios
@@ -156,10 +151,6 @@ fr:
   rb_release_burnup_enabled: "Autoriser le graphe Burnup (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Afficher le burndown dans la barre des demandes"
   rb_show_project_name: "Afficher le nom du projet dans le carnet"
-  rb_task_cards_stories_then_tasks: "Tous les scénarios d'abord, les tâches ensuite"
-  rb_task_cards_story_follows_tasks: "Tâches suivies par leur scénarios"
-  rb_task_cards_tasks_follow_story: "Scénarios suivis par leur tâche"
-  rb_taskboard_card_order: "Ordre des cartes pour l'impression"
   rb_timelog_from_taskboard: "Journal depuis le tableau des tâches"
   remaining_story_points: "Points restants du scénario"
   story_description: Description

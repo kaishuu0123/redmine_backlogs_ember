@@ -24,7 +24,7 @@ module Backlogs
   module_function :os
 
   def gems
-    installed = {'nokogiri' => false, 'icalendar' => false, 'prawn' => false}
+    installed = {'nokogiri' => false, 'icalendar' => false}
     installed.keys.each{|gem|
       begin
         require gem

@@ -191,28 +191,6 @@
 </fieldset>
 
 <fieldset>
-  <legend><%= l(:backlogs_sprint_card_settings) %></legend>
-<p>
-  <%= content_tag(:label, l(:backlogs_card_specification)) %>
-  <% if Backlogs.gems.values.reject{|installed| installed}.size == 0 %>
-    <%= select_tag("settings[card_spec]", options_for_select(BacklogsPrintableCards::CardPageLayout.available.collect{|label| [label, label]}, Backlogs.setting[:card_spec])) %>
-  <% else %>
-    <b>Please install all required gems</b>
-  <% end %>
-</p>
-
-<p>
-  <%= label_tag("settings_taskboard_card_order", l(:rb_taskboard_card_order)) %>
-  <%= select_tag("settings[taskboard_card_order]",
-            options_for_select([
-                    [l(:rb_task_cards_story_follows_tasks), 'story_follows_tasks'],
-                    [l(:rb_task_cards_tasks_follow_story), 'tasks_follow_story'],
-                    [l(:rb_task_cards_stories_then_tasks), 'stories_then_tasks']
-                ], Backlogs.setting[:taskboard_card_order])) %>
-</p>
-</fieldset>
-
-<fieldset>
   <legend><%= l(:backlogs_pblpage_settings) %></legend>
 <p>
   <%= label_tag("settings_autorefresh_wait", l(:rb_auto_refresh)) %>

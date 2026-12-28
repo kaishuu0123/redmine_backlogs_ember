@@ -110,9 +110,6 @@ class RbMasterBacklogsController < RbApplicationController
 
   def product_links
     links = [link(:label_stories, url_for(:controller => 'rb_queries', :action => 'show', :project_id => @project, :only_path => true))]
-    if BacklogsPrintableCards::CardPageLayout.selected
-      links << link(:label_product_cards, url_for(:controller => 'rb_stories', :action => 'index', :project_id => @project.identifier, :format => 'pdf', :only_path => true))
-    end
     links
   end
 
@@ -124,9 +121,6 @@ class RbMasterBacklogsController < RbApplicationController
     end
     if stories.any?
       links << link(:label_stories_tasks, url_for(:controller => 'rb_queries', :action => 'show', :project_id => @project.id, :sprint_id => sprint, :only_path => true))
-      if BacklogsPrintableCards::CardPageLayout.selected
-        links << link(:label_sprint_cards, url_for(:controller => 'rb_stories', :action => 'index', :project_id => @project.identifier, :sprint_id => sprint, :format => 'pdf', :only_path => true))
-      end
     end
     links << link(:label_version, version_path(sprint.id))
     links

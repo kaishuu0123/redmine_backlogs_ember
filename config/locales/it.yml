@@ -5,7 +5,6 @@ it:
   backlogs_burndown_print_height: "Altezza stampa Burndown"
   backlogs_burndown_print_width: "Larghezza stampa Burndown"
   backlogs_burndown_settings: "Impostazioni Burndown"
-  backlogs_card_specification: "Tipi di etichetta per la stampa delle tessere"
   backlogs_default_story_tracker: "Tracker predefinito per le storie"
   backlogs_general_settings: "Impostazioni generali"
   backlogs_impediment: Impedimento
@@ -24,7 +23,6 @@ it:
   backlogs_show_priority: "Visualizza la priorità del task nella taskboard"
   backlogs_show_redmine_std_header: "Visualizza intestazione redmine nelle pagine backlogs"
   backlogs_show_stories_from_subprojects_in_backlog: "Visualizza le storie dei sottoprogetti nel backlog"
-  backlogs_sprint_card_settings: "Stampa tessere"
   backlogs_sprint_sort_order: "Ordina gli Sprint per data di inizio"
   backlogs_sprint_sort_order_asc: ascendente
   backlogs_sprint_sort_order_desc: discendente
@@ -101,7 +99,6 @@ it:
   label_no_data_to_show: "Nessun dato da visualizzare"
   label_no_end: "nessuna fine"
   label_no_start: "nessun inizio"
-  label_not_prioritized: "non prioritizzato"
   label_points: punti
   label_points_accepted: "points accettati"
   label_points_added: "points aggiunti"
@@ -114,7 +111,6 @@ it:
   label_points_to_accept: "punti non accettati"
   label_points_to_resolve: "punti non risolti"
   label_product_backlog: "product backlog"
-  label_product_cards: "Tessere del product backlog"
   label_release: Release
   label_release_end_date: "Data fine release"
   label_release_multiview: "Vista multipla release"
@@ -133,7 +129,6 @@ it:
   label_select_all: "Seleziona tutto"
   label_show_completed_sprints: "Mostra gli sprint completati"
   label_sprint_backlog: "sprint backlog"
-  label_sprint_cards: "Tessere Sprint"
   label_sprint_impediments: "Impedimenti Sprint"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Stories
@@ -159,10 +154,6 @@ it:
   rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Visualizza il grafico burndown nella sidebar"
   rb_show_project_name: "Visualizza il nome del progetto in backlogs"
-  rb_task_cards_stories_then_tasks: "Prima tutte le storie, poi tutti i task"
-  rb_task_cards_story_follows_tasks: "I Task seguiti dalle proprie storie"
-  rb_task_cards_tasks_follow_story: "Le Storie seguite dai propri task"
-  rb_taskboard_card_order: "Ordine di stampa delle tessere"
   rb_timelog_from_taskboard: "Registro del tempo dalla taskboard"
   remaining_story_points: "Punti storia rimanenti"
   story_description: Descrizione

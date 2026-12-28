@@ -5,7 +5,6 @@ tr:
   backlogs_burndown_print_height: "Burndown baskı yüksekliği"
   backlogs_burndown_print_width: "Burndown baskı genişliği"
   backlogs_burndown_settings: "Burndown ayarları"
-  backlogs_card_specification: "Kart baskı için etiket tipleri"
   backlogs_default_story_tracker: "Standart öykü iş tipi"
   backlogs_general_settings: "Genel ayarlar"
   backlogs_impediment: Engel
@@ -24,7 +23,6 @@ tr:
   backlogs_show_priority: "Görev panosu üzerinde görev önceliğini göster"
   backlogs_show_redmine_std_header: "Birikmiş işleri redmine başlığında göster"
   backlogs_show_stories_from_subprojects_in_backlog: "Birikmiş işlerdeki alt projelerden öyküleri göster"
-  backlogs_sprint_card_settings: "Kart yazdırma"
   backlogs_sprint_sort_order: "Sprintleri başlangıç tarihine göre sırala"
   backlogs_sprint_sort_order_asc: artan
   backlogs_sprint_sort_order_desc: azalan
@@ -101,7 +99,6 @@ tr:
   label_no_data_to_show: "Gösterilecek veri yok"
   label_no_end: "son yok"
   label_no_start: "başlangıç yok"
-  label_not_prioritized: "öncelikli değil"
   label_points: puanlar
   label_points_accepted: "kabul edilen puanlar"
   label_points_added: "eklenen puanlar"
@@ -114,7 +111,6 @@ tr:
   label_points_to_accept: "kabul edilen puanlar"
   label_points_to_resolve: "çözülmeyen puanlar"
   label_product_backlog: "birikmiş iş ürünü"
-  label_product_cards: "Birikmiş iş ürünü kartları"
   label_release: Sürüm
   label_release_end_date: "Sürüm sonu tarihi"
   label_release_multiview: "Çoklu görüntü sürümü"
@@ -133,7 +129,6 @@ tr:
   label_select_all: "Tümünü seç"
   label_show_completed_sprints: "Tamamlanan Sprintleri Göster"
   label_sprint_backlog: "birikmiş sprintler"
-  label_sprint_cards: "Sprint kartları"
   label_sprint_impediments: "Sprint engelleri"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Öyküler
@@ -159,10 +154,6 @@ tr:
   rb_release_burnup_enabled: "Burnup grafiği sürümünü etkinleştir (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Konu çubuğunda burndown grafiğini göster"
   rb_show_project_name: "Birikmiş işlerde proje adını göster"
-  rb_task_cards_stories_then_tasks: "Önce tüm öyküler, sonra tüm görevler"
-  rb_task_cards_story_follows_tasks: "Öyküleri tarafından takip edilen görevler"
-  rb_task_cards_tasks_follow_story: "Görevleri tarafından takip edilen hikaye"
-  rb_taskboard_card_order: "Kart baskı düzeni"
   rb_timelog_from_taskboard: "Görev panosu zaman günlüğü"
   remaining_story_points: "Kalan öykü puanları"
   story_description: Açıklama
