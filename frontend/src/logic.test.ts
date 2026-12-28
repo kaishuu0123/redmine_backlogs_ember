@@ -4,7 +4,7 @@ import {
   backlogKey, canDropTask, cellKey, matches, moveItem, parseCellKey, positionParams, storyMoveParams, sumPoints,
   taskLists, taskMoveParams,
 } from './logic';
-import { changedIds, itemSignatures, showAll, storyVisible } from './logic';
+import { changedIds, itemSignatures, showAll, storyVisible, storyFound, taskFound } from './logic';
 import type { Backlog, Item, StoryRow } from './types';
 
 const item = (id: number, extra: Partial<Item> = {}) =>
@@ -99,4 +99,19 @@ it('detects added and changed tickets', () => {
   const before = itemSignatures({ a: [{ id: 1, subject: 'x' }, { id: 2, subject: 'y' }] });
   const after = itemSignatures({ a: [{ id: 1, subject: 'x' }, { id: 2, subject: 'z' }, { id: 3, subject: 'n' }] });
   expect([...changedIds(before, after)]).toEqual([2, 3]);
+});
+
+describe('taskboard search', () => {
+  const item = (id: number, subject: string) => ({ id, subject, assignee: null, project: 'p', assigned_to_id: null }) as unknown as Item;
+  const story = { ...item(1, 'export'), closed: false, tasks: [item(2, 'design'), item(3, 'review')] } as unknown as StoryRow;
+
+  it('keeps the lane and only the matching task when a task matches', () => {
+    expect(storyFound(story, showAll, 'design')).toBe(true);
+    expect(story.tasks.map((t) => taskFound(story, t, 'design'))).toEqual([true, false]);
+  });
+
+  it('keeps every task when the story itself matches, and hides the lane when nothing does', () => {
+    expect(story.tasks.map((t) => taskFound(story, t, 'export'))).toEqual([true, true]);
+    expect(storyFound(story, showAll, 'nothing')).toBe(false);
+  });
 });

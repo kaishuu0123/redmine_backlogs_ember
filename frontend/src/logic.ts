@@ -131,3 +131,10 @@ export const taskVisible = (task: { assigned_to_id: number | null }, filter: Tas
 export const storyVisible = (story: { closed: boolean; tasks: { assigned_to_id: number | null }[] }, filter: TaskFilter) =>
   (filter.closedStories || !story.closed) &&
   (story.tasks.some((t) => taskVisible(t, filter)) || (filter.emptyStories && story.tasks.length === 0));
+
+/** 文字での絞り込み。ストーリーが当たればそのタスクはすべて、当たらなければ当たったタスクだけを出す */
+export const taskFound = (story: Item, task: Item, query: string) => matches(story, query) || matches(task, query);
+
+/** ストーリーの行は、ストーリー自身か表示中のタスクが当たれば出す */
+export const storyFound = (story: StoryRow, filter: TaskFilter, query: string) =>
+  matches(story, query) || story.tasks.some((t) => taskVisible(t, filter) && matches(t, query));

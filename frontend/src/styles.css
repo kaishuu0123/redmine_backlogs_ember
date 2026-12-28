@@ -148,7 +148,7 @@
 .rbx-check-menu label { display: flex; gap: 6px; align-items: center; padding: 3px 0; white-space: nowrap; }
 .rbx-check-menu p { display: flex; gap: 6px; margin: 0 0 8px; }
 /* かんばん: 左に戻る、右に表示の操作（バックログ画面と同じ並び） */
-.rbx-toolbar .rbx-colwidth { display: flex; gap: 6px; align-items: center; margin-left: auto; white-space: nowrap; }
+.rbx-toolbar .rbx-colwidth { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
 .rbx .rbx-toolbar .rbx-colwidth select { margin: 0; padding-right: 24px; }
 .rbx .rbx-toolbar .rbx-links a { padding: 5px 12px; border: 1px solid #d0d5dd; border-radius: 6px; background: #fff; color: var(--ink); white-space: nowrap; }
 .rbx .rbx-toolbar .rbx-links a::before { content: '← '; }

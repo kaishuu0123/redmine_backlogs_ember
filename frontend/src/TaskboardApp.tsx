@@ -7,7 +7,7 @@ import { Dialog, type DialogSpec, type Field } from './Dialog';
 import { IdLink } from './IdLink';
 import { DropList, SortableCard, collision, useDragPreview, useDragSensors } from './dnd';
 import { useBoard } from './hooks';
-import { canDropTask, cellKey, parseCellKey, sumPoints, taskLists, taskMoveParams, trackerStyle, type TaskFilter, showAll, storyVisible, taskVisible } from './logic';
+import { canDropTask, cellKey, parseCellKey, sumPoints, taskLists, taskMoveParams, trackerStyle, type TaskFilter, showAll, storyVisible, taskVisible, storyFound, taskFound } from './logic';
 import type { Item, StoryRow, TaskboardData } from './types';
 
 /** 今日の日付 (ブラウザの現地時刻) を yyyy-mm-dd で返す */
@@ -43,6 +43,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
   const drag = useDragPreview((task, key) => canDropTask(task, key, data?.stories ?? []), true);
   const dragging = drag.dragging;
   const [filter, setFilter] = useState<TaskFilter>(showAll);
+  const [query, setQuery] = useState('');
   const { data, setData, error, reload, mutate, auto, toggleAuto, flashed } = useBoard<TaskboardData>(`${url}/data`, dialog !== null || timeDialog !== null || dragging !== null);
   const sensors = useDragSensors();
 
@@ -197,6 +198,13 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
             </a>
           ))}
         </nav>
+        <input type="search" value={query} placeholder={labels.filter} aria-label={labels.filter} onChange={(e) => setQuery(e.target.value)} />
+        <button type="button" onClick={toggleAuto}>
+          {auto ? labels.disable_autorefresh : labels.enable_autorefresh}
+        </button>
+        <button type="button" onClick={() => void reload(true)}>
+          {labels.refresh}
+        </button>
         <label className="rbx-colwidth">
           {labels.column_width}
           <select value={colWidth} onChange={(e) => changeColWidth(Number(e.target.value))}>
@@ -208,7 +216,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
           </select>
         </label>
         <CheckMenu
-          label={labels.filter_tasks}
+          label={labels.view_options}
           onToggle={toggleFilter}
           groups={[
             {
@@ -232,12 +240,6 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
             </button>
           </p>
         </CheckMenu>
-        <button type="button" onClick={toggleAuto}>
-          {auto ? labels.disable_autorefresh : labels.enable_autorefresh}
-        </button>
-        <button type="button" onClick={() => void reload(true)}>
-          {labels.refresh}
-        </button>
       </div>
 
       {stories.length === 0 && <p className="nodata">{labels.no_data}</p>}
@@ -261,7 +263,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
               </tr>
             </thead>
             <tbody>
-              {stories.filter((story) => storyVisible(story, filter)).map((story) => (
+              {stories.filter((story) => storyVisible(story, filter) && storyFound(story, filter, query)).map((story) => (
                 <tr key={story.id} data-story={story.id}>
                   <th className={`rbx-story-cell ${story.closed ? 'rbx-closed' : ''}`}>
                     <div className={`rbx-note ${flashed.has(story.id) ? 'rbx-flash' : ''}`} style={trackerStyle(story)} title={story.tracker}>
@@ -290,7 +292,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
                           grid
                           disabled={!!active && !canDropTask(active, key, stories)}
                         >
-                          {shown[key].filter((task) => taskVisible(task, filter)).map((task) => (
+                          {shown[key].filter((task) => taskVisible(task, filter) && taskFound(story, task, query)).map((task) => (
                             <SortableCard
                               key={task.id}
                               id={task.id}
