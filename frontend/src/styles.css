@@ -33,7 +33,8 @@
 .rbx-toolbar .rbx-links { margin: 0; }
 /* 配置は作り直す前の画面に合わせ、装飾は平らにする */
 .rbx-tooltip, .rbx { color: var(--ink); font-size: 0.8125rem; }
-.rbx button:not(.rbx-title, .rbx-icon, .rbx-add), .rbx-toolbar input, .rbx-toolbar select { padding: 5px 12px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; }
+/* Redmine 6.1 は input / select / button の高さを 24px に固定しているので、中身に合わせる */
+.rbx button:not(.rbx-title, .rbx-icon, .rbx-add), .rbx-toolbar input, .rbx-toolbar select { height: auto; padding: 5px 12px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; }
 .rbx button { cursor: pointer; }
 .rbx-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; align-items: start; }
 .rbx-backlog { margin-bottom: 12px; background: var(--surface); border: 1px solid var(--row-line); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -139,7 +140,7 @@
 .rbx-dialog-body > aside { flex: 0 1 240px; padding: 16px 20px 6px; background: var(--bg); border-left: 1px solid var(--line); }
 .rbx-field { display: block; margin-bottom: 12px; }
 .rbx-field > span { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
-.rbx .rbx-field input, .rbx .rbx-field textarea, .rbx .rbx-field select { width: 100%; margin: 0; padding: 7px 10px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; }
+.rbx .rbx-field input, .rbx .rbx-field textarea, .rbx .rbx-field select { height: auto; width: 100%; margin: 0; padding: 7px 10px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; }
 .rbx .rbx-field select { padding-right: 28px; }
 .rbx .rbx-field textarea { resize: vertical; line-height: 1.6; }
 .rbx .rbx-field-subject input { font-size: 16px; font-weight: 600; }
@@ -176,7 +177,7 @@
 /* その場編集 */
 .rbx-editing.rbx-story { cursor: default; }
 .rbx-inline { display: flex; flex: 1; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
-.rbx-inline input, .rbx-inline select { padding: 4px 6px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; }
+.rbx-inline input, .rbx-inline select { height: auto; padding: 4px 6px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; }
 .rbx-inline select, .rbx-toolbar select { padding-right: 24px; cursor: pointer; }
 .rbx-inline input[type='text'] { flex: 1; min-width: 12em; }
 .rbx-inline .rbx-field-story_points { width: 5em; }

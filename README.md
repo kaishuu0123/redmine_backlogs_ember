@@ -1,7 +1,7 @@
 REDMINE BACKLOGS EMBER
 ----------------------
 
-A Redmine plugin for agile teams, for Redmine 7.0 / RedMica 4.2.
+A Redmine plugin for agile teams, for Redmine 6.1, 7.0 and RedMica 4.2.
 
 It is a largely rewritten fork of [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs).
 The name comes from the embers still glowing in a backlog, the large log at the back of a fire.
@@ -9,11 +9,12 @@ The name comes from the embers still glowing in a backlog, the large log at the 
 TESTED VERSIONS
 ---------------
 
-As of 2026-12-28, with Ruby 3.4.13 and Rails 8.1.4.1.
+As of 2026-12-28, with Ruby 3.4.13 (Rails 7.2.4 on Redmine 6.1, Rails 8.1.4.1 on the others).
 
 | Application | SQLite 3.46 | MySQL 8.4.13 | PostgreSQL 17.12 |
 |---|---|---|---|
 | Redmine 7.0.4 | tests | tests, real data upgrade | tests |
+| Redmine 6.1.7 | tests, upgrade check, browser tests | tests, upgrade check | tests, upgrade check |
 | RedMica 4.2.2 | tests, upgrade check, browser tests | tests, upgrade check | tests, upgrade check |
 
 - tests: Ruby functional tests (53)
@@ -21,7 +22,7 @@ As of 2026-12-28, with Ruby 3.4.13 and Rails 8.1.4.1.
 - real data upgrade: a copy of a real Redmine 2.6.10 database (MariaDB 10.5.12)
 - browser tests: Playwright (2 scenarios, Chromium)
 
-Running Redmine 7.0 on **MariaDB has not been tested**. Redmine 6.x and earlier are not supported.
+Running Redmine 7.0 on **MariaDB has not been tested**. Redmine 6.0 and earlier are not supported.
 
 INSTALLATION
 ------------

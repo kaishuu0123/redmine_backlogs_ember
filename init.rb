@@ -1,7 +1,7 @@
 require 'redmine'
 
 Redmine::Plugin.register :redmine_backlogs_ember do
-  requires_redmine :version_or_higher => '7.0'
+  requires_redmine :version_or_higher => '6.1'
   name 'Redmine Backlogs Ember'
   author "friflaj,Mark Maglana,John Yani,mikoto20000,Frank Blendinger,Bo Hansen,stevel,Patrick Atamaniuk"
   description 'A plugin for agile teams'

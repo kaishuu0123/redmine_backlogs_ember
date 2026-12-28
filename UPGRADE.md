@@ -1,6 +1,6 @@
-# Installing and upgrading (Redmine 7.0 / RedMica 4.2)
+# Installing and upgrading (Redmine 6.1, 7.0 / RedMica 4.2)
 
-For Redmine 7.0 / RedMica 4.2 on MySQL or PostgreSQL. See [Tested versions](README.md#tested-versions).
+For Redmine 6.1, 7.0 / RedMica 4.2 on MySQL or PostgreSQL. See [Tested versions](README.md#tested-versions).
 
 日本語版: [UPGRADE_ja.md](UPGRADE_ja.md)
 
@@ -58,7 +58,7 @@ Also set `encoding: utf8mb4` in `config/database.yml`. If the connection stays o
 ### Steps
 
 1. Back up the database and the attachment files. Work on a copy from here on.
-2. Set up Redmine 7.0 and restore the database following Redmine's own instructions.
+2. Set up Redmine 6.1 or 7.0 and restore the database following Redmine's own instructions.
    - Whether Redmine's own migrations from your old version succeed has to be checked separately from this plugin.
 3. Remove the old `plugins/redmine_backlogs` and put this plugin in `plugins/redmine_backlogs_ember` (the directory name is fixed). The two cannot be installed together.
 4. Run:

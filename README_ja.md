@@ -1,4 +1,4 @@
-# Redmine Backlogs Ember（Redmine 7.0 / RedMica 4.2 対応）
+# Redmine Backlogs Ember（Redmine 6.1・7.0 / RedMica 4.2 対応）
 
 [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs) を大きく作り直したフォークです。
 名前は、暖炉の奥の太い薪 (backlog) に残る火 (ember) から取っています。
@@ -8,11 +8,12 @@
 
 ## 検証したバージョン
 
-2026-12-28 時点。Ruby 3.4.13、Rails 8.1.4.1 を使っています。
+2026-12-28 時点。Ruby 3.4.13 を使っています (Rails は Redmine 6.1 が 7.2.4、ほかは 8.1.4.1)。
 
 | 本体 | SQLite 3.46 | MySQL 8.4.13 | PostgreSQL 17.12 |
 |---|---|---|---|
 | Redmine 7.0.4 | テスト | テスト、実データ移行 | テスト |
+| Redmine 6.1.7 | テスト、移行検証、ブラウザ | テスト、移行検証 | テスト、移行検証 |
 | RedMica 4.2.2 | テスト、移行検証、ブラウザ | テスト、移行検証 | テスト、移行検証 |
 
 - テスト: Ruby の機能テスト (53 件)
@@ -20,7 +21,7 @@
 - 実データ移行: Redmine 2.6.10 (MariaDB 10.5.12) の実データの複製からの移行
 - ブラウザ: Playwright (2 シナリオ、Chromium)
 
-**MariaDB 上で Redmine 7.0 を動かす構成は未検証**です。Redmine 6.x 以前には対応していません。
+**MariaDB 上で Redmine 7.0 を動かす構成は未検証**です。Redmine 6.0 以前には対応していません。
 
 ## インストール
 
