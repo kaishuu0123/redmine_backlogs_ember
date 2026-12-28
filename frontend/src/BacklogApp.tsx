@@ -40,7 +40,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   const [hidden, setHidden] = useState<string[] | null>(null);
   const drag = useDragPreview((story, key) => {
     const target = data && [...data.backlogs.sprints, ...data.backlogs.releases, data.backlogs.product, ...(closed ?? [])].find((x) => backlogKey(x) === key);
-    return !!target && target.accepts_project_ids.includes(story.project_id);
+    return !!target && target.accepts_stories;
   });
   const dragging = drag.dragging;
   const [query, setQuery] = useState('');
@@ -120,24 +120,13 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
       ? { name: 'story_points', label: labels.story_points, type: 'select', value: current === null ? '' : String(current), options: pointOptions(current) }
       : { name: 'story_points', label: labels.story_points, type: 'number', value: current === null ? '' : String(current) };
 
-  const creatableProjects = (backlog: Backlog) =>
-    data!.projects.filter((p) => backlog.create_project_ids.includes(p.id) && p.tracker_ids.length);
-
   function newStoryForm(backlog: Backlog) {
-    const projects = creatableProjects(backlog);
-    const fields = (values: Record<string, string>): Field[] => {
-      const project = projects.find((p) => String(p.id) === values.story_project_id) ?? projects[0];
-      const trackers = data!.trackers.filter((t) => project.tracker_ids.includes(t.id));
-      const list: Field[] = [
-        { name: 'tracker_id', label: labels.tracker, type: 'select', value: String((trackers.find((t) => t.id === data!.default_tracker_id) ?? trackers[0]).id), options: trackers.map((t) => ({ value: String(t.id), label: t.name })) },
-        { name: 'subject', label: labels.subject, type: 'text', value: '', required: true },
-        pointsField(null),
-      ];
-      if (projects.length > 1) {
-        list.unshift({ name: 'story_project_id', label: labels.project, type: 'select', value: String(projects[0].id), options: projects.map((p) => ({ value: String(p.id), label: p.name })) });
-      }
-      return list;
-    };
+    const trackers = data!.trackers.filter((t) => data!.project.tracker_ids.includes(t.id));
+    const fields = (): Field[] => [
+      { name: 'tracker_id', label: labels.tracker, type: 'select', value: String((trackers.find((t) => t.id === data!.default_tracker_id) ?? trackers[0]).id), options: trackers.map((t) => ({ value: String(t.id), label: t.name })) },
+      { name: 'subject', label: labels.subject, type: 'text', value: '', required: true },
+      pointsField(null),
+    ];
     return (
       <li key="new" className="rbx-story rbx-editing">
         <InlineForm
@@ -149,7 +138,6 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
           onSave={(_, values) =>
             mutate(() =>
               send('POST', `${base}/story/create`, {
-                story_project_id: projects[0].id,
                 ...values,
                 project_id: data!.project.id,
                 fixed_version_id: backlog.kind === 'sprint' ? backlog.id : undefined,
@@ -164,8 +152,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
 
   // そのプロジェクトで使える種別。現在の種別は必ず含める
   function trackerOptions(story: Item) {
-    const ids = data!.projects.find((p) => p.id === story.project_id)?.tracker_ids;
-    const options = data!.trackers.filter((t) => !ids || ids.includes(t.id)).map((t) => ({ value: String(t.id), label: t.name }));
+    const options = data!.trackers.filter((t) => data!.project.tracker_ids.includes(t.id)).map((t) => ({ value: String(t.id), label: t.name }));
     if (!options.some((o) => o.value === String(story.tracker_id))) options.unshift({ value: String(story.tracker_id), label: story.tracker });
     return options;
   }
@@ -251,7 +238,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
         : null;
     const dragged = items.find((i) => i.id === dragging);
     const refused =
-      !!dragged && findContainer(lists, dragged.id) !== key && !backlog.accepts_project_ids.includes(dragged.project_id);
+      !!dragged && findContainer(lists, dragged.id) !== key && !backlog.accepts_stories;
     return (
       <section key={key} className={`rbx-backlog rbx-${backlog.kind}`} data-backlog={key} aria-label={name}>
         <header className={editingHeader ? 'rbx-editing' : ''}>
@@ -294,7 +281,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
             <div className="rbx-menu-header">
               {labels.total_points}: <b>{sumPoints(backlog.stories)}</b>
             </div>
-            {can.create_stories && backlog.create_project_ids.length > 0 && (
+            {can.create_stories && backlog.can_add_story && data!.project.tracker_ids.length > 0 && (
               <button type="button" onClick={() => setEditing({ type: 'new-story', key })}>
                 {labels.new_story}
               </button>
@@ -353,7 +340,6 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
           {story.subject}
         </span>
         <span className="rbx-meta">
-          {data!.settings.show_project_name && <em>{story.project}</em>}
           {data!.settings.show_priority && <em>{story.priority}</em>}
           <em data-field="status_id">{story.status}</em>
           <b className="rbx-points" data-field="story_points">{story.story_points ?? '-'}</b>

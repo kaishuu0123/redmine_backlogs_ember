@@ -5,13 +5,8 @@ class RbMasterBacklogsController < RbApplicationController
   end
 
   def data
-    sharing = !!Backlogs.setting[:sharing_enabled]
-    droppable_sprints = droppable_map(@project.droppable_sprints)
-    droppable_releases = droppable_map(@project.droppable_releases)
-    pbl_project_ids = @project.projects_in_shared_product_backlog.map(&:id)
-
-    sprints = RbStory.backlogs_by_sprint(@project, @project.open_shared_sprints).map { |b|
-      sprint_backlog_json(b, droppable_sprints, sharing)
+    sprints = RbStory.backlogs_by_sprint(@project, @project.open_sprints).map { |b|
+      sprint_backlog_json(b)
     }
     releases = RbStory.backlogs_by_release(@project, @project.open_releases_by_date).map { |b|
       release = b[:release]
@@ -19,8 +14,8 @@ class RbMasterBacklogsController < RbApplicationController
       {
         :kind => 'release', :id => release.id, :release => rb_release_json(release),
         :stories => stories.map { |s| rb_issue_json(s) },
-        :accepts_project_ids => sharing ? droppable_releases.fetch(release.id, []) : [release.project_id],
-        :create_project_ids => create_project_ids(release.shared_to_projects(@project), sharing),
+        :accepts_stories => true,
+        :can_add_story => true,
         :editable => User.current.allowed_to?(:modify_releases, release.project),
         :links => [link(:label_release, rbx_path('release', release.id))]
       }
@@ -28,21 +23,16 @@ class RbMasterBacklogsController < RbApplicationController
     product = {
       :kind => 'product', :id => nil,
       :stories => RbStory.product_backlog(@project).to_a.map { |s| rb_issue_json(s) },
-      :accepts_project_ids => pbl_project_ids,
-      :create_project_ids => create_project_ids(@project.projects_in_shared_product_backlog, sharing),
+      :accepts_stories => true,
+      :can_add_story => true,
       :links => product_links
     }
 
     story_trackers = RbStory.trackers(:type => :trackers)
-    projects = Project.where(:id => [@project.id] | sprints.flat_map { |b| b[:create_project_ids] } |
-                                    releases.flat_map { |b| b[:create_project_ids] } | product[:create_project_ids]).to_a
-
     render :json => {
-      :project => { :id => @project.id, :identifier => @project.identifier, :name => @project.name },
+      :project => { :id => @project.id, :identifier => @project.identifier, :name => @project.name,
+                    :tracker_ids => (story_trackers & @project.trackers.to_a).map(&:id) },
       :backlogs => { :sprints => sprints, :releases => releases, :product => product },
-      :projects => projects.map { |p|
-        { :id => p.id, :name => p.name, :tracker_ids => (story_trackers & p.trackers.to_a).map(&:id) }
-      },
       :trackers => story_trackers.map { |t| { :id => t.id, :name => t.name } },
       :statuses => rb_statuses_json(story_trackers),
       :default_tracker_id => Backlogs.setting[:default_story_tracker].to_i,
@@ -61,10 +51,8 @@ class RbMasterBacklogsController < RbApplicationController
   end
 
   def closed_sprints
-    droppable = droppable_map(@project.droppable_sprints)
-    sharing = !!Backlogs.setting[:sharing_enabled]
-    backlogs = RbStory.backlogs_by_sprint(@project, @project.closed_shared_sprints)
-    render :json => backlogs.map { |b| sprint_backlog_json(b, droppable, sharing) }
+    backlogs = RbStory.backlogs_by_sprint(@project, @project.closed_sprints)
+    render :json => backlogs.map { |b| sprint_backlog_json(b) }
   end
 
   private
@@ -72,31 +60,19 @@ class RbMasterBacklogsController < RbApplicationController
   def rb_view_settings
     {
       :show_priority => !!Backlogs.setting[:show_priority],
-      :show_project_name => !!Backlogs.setting[:show_project_name] || !!Backlogs.setting[:sharing_enabled],
       :autorefresh_wait => Backlogs.setting[:autorefresh_wait].to_i
     }
   end
 
-  def droppable_map(rows)
-    rows.to_a.each_with_object(Hash.new { |h, k| h[k] = [] }) { |row, map|
-      row['list'].to_s.split(',').each { |id| map[id.to_i] << row['project'].to_i }
-    }
-  end
-
-  def create_project_ids(projects, sharing)
-    list = sharing ? projects.to_a : [@project]
-    list.select { |p| User.current.allowed_to?(:create_stories, p) }.map(&:id)
-  end
-
-  def sprint_backlog_json(backlog, droppable, sharing)
+  def sprint_backlog_json(backlog)
     sprint = backlog[:sprint]
     stories = backlog[:stories].to_a
     open = sprint.status == 'open'
     {
       :kind => 'sprint', :id => sprint.id, :sprint => rb_sprint_json(sprint),
       :stories => stories.map { |s| rb_issue_json(s) },
-      :accepts_project_ids => sprint.status == 'closed' ? [] : (sharing ? droppable.fetch(sprint.id, []) : [sprint.project_id]),
-      :create_project_ids => open ? create_project_ids(sprint.shared_to_projects(@project), sharing) : [],
+      :accepts_stories => sprint.status != 'closed',
+      :can_add_story => open,
       :editable => sprint.status != 'closed' && User.current.allowed_to?(:update_sprints, sprint.project),
       :links => sprint_links(sprint, stories),
       :can_close => sprint.open? && stories.none? { |s| !s.closed? } && User.current.allowed_to?(:update_sprints, sprint.project),

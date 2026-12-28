@@ -20,7 +20,7 @@ check 'release', Issue.find(1).release.name, 'Release 2014'
 check 'multiview', RbReleaseMultiview.first.releases.map(&:id), [1]
 check 'history tables dropped', %w(rb_issue_history rb_sprint_burndown).map { |t| ActiveRecord::Base.connection.table_exists?(t) }, [false, false]
 check 'user preference', User.current.backlogs_preference[:task_color], '#AABBCC'
-check 'project settings', project.rb_project_settings.show_in_scrum_stats, true
+check 'project settings kept', ActiveRecord::Base.connection.select_value('select count(*) from rb_project_settings').to_i, 1
 
 # 過去スプリントのベロシティが計算でき、書き込みもできる
 RbStory.find(1).journalized_update_attributes!(:status_id => IssueStatus.where(:is_closed => true).first.id)

@@ -9,10 +9,6 @@ class RbSprintsController < RbApplicationController
     sprint = RbSprint.new(rb_sprint_params)
 
     #share the sprint according to the global setting
-    default_sharing = Backlogs.setting[:sharing_new_sprint_sharingmode]
-    if default_sharing && sprint.allowed_sharings.include?(default_sharing)
-      sprint.sharing = default_sharing
-    end
 
     save_and_render(sprint)
   end

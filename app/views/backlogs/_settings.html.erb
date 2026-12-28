@@ -188,32 +188,9 @@
   <label class="inline"><%= radio_button_tag("settings[sprint_sort_order]", 'asc', Backlogs.setting[:sprint_sort_order].nil?|| Backlogs.setting[:sprint_sort_order] == 'asc') %><%= l(:backlogs_sprint_sort_order_asc) %></label>
   <label class="inline"><%= radio_button_tag("settings[sprint_sort_order]", 'desc', Backlogs.setting[:sprint_sort_order] == 'desc') %><%= l(:backlogs_sprint_sort_order_desc) %></label>
 </p>
-<p>
-  <%= label_tag("settings_show_project_name", l(:rb_show_project_name)) %>
-  <%= check_box_tag("settings[show_project_name]",'enabled',
-            Backlogs.setting[:show_project_name]) %>
-</p>
 </fieldset>
 
-<fieldset>
-  <legend><%= l(:backlogs_sharing_support) %></legend>
-  <p>
-    <%= label_tag("settings_sharing_enabled", l(:backlogs_sharing_enabled)) %>
-    <%= check_box_tag("settings[sharing_enabled]", 'enabled',
-        Backlogs.setting[:sharing_enabled]) %>
-  </p>
-  <p>
-    <%= label_tag("settings_sharing_new_sprint_sharingmode", l(:backlogs_sharing_new_sprint)) %>
-    <%= select_tag("settings[sharing_new_sprint_sharingmode]",
-        options_for_select(
-          Version::VERSION_SHARINGS.collect {|v| [ # avoid that stupid helper method
-              Version::VERSION_SHARINGS.include?(v)?l("label_version_sharing_#{v}"):"none",
-              v
-            ]},
-          Backlogs.setting[:sharing_new_sprint_sharingmode]))
-    %><span style="margin-left: 12px;"><%= l(:backlogs_sharing_new_sprint_explanation) %></span>
-  </p>
-</fieldset>
+
 </div>
 
 <script>

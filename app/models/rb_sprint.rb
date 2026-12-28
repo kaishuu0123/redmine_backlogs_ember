@@ -31,28 +31,6 @@ class RbSprint < Version
   scope :by_date, -> { order(by_date_clause) }
   scope :in_project, lambda {|project| where(:project_id => project) }
 
-  #depending on sharing mode
-  #return array of projects where this sprint is visible
-  def shared_to_projects(scope_project)
-    @shared_projects ||=
-      begin
-        # Project used when fetching tree sharing
-        r = self.project.root? ? self.project : self.project.root
-        # Project used for other sharings
-        p = self.project
-        Project.visible.joins('LEFT OUTER JOIN versions ON versions.project_id = projects.id').
-          includes(:versions).
-          where(["#{Version.table_name}.id = #{id}" +
-          " OR (#{Project.table_name}.status <> #{Project::STATUS_ARCHIVED} AND (" +
-          " 'system' = ? " +
-          " OR (#{Project.table_name}.lft >= #{r.lft} AND #{Project.table_name}.rgt <= #{r.rgt} AND ? = 'tree')" +
-          " OR (#{Project.table_name}.lft > #{p.lft} AND #{Project.table_name}.rgt < #{p.rgt} AND ? IN ('hierarchy', 'descendants'))" +
-          " OR (#{Project.table_name}.lft < #{p.lft} AND #{Project.table_name}.rgt > #{p.rgt} AND ? = 'hierarchy')" +
-          "))",sharing,sharing,sharing,sharing]).order('lft').distinct
-      end
-    @shared_projects
-  end
-
   def stories
     return RbStory.sprint_backlog(self)
   end

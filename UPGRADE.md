@@ -10,6 +10,7 @@ For Redmine 6.1, 7.0 / RedMica 4.2 on MySQL or PostgreSQL. See [Tested versions]
 - Burndown charts (sprint and release) and their XML / CSV downloads have been removed. Velocity is the only metric.
   - Migration 052 drops the daily history tables (`rb_issue_history`, `rb_sprint_burndown`). You need a database backup to get them back.
   - The "velocity based on remaining hours" line on issues has been removed.
+- Backlogs sharing (subproject stories in the backlog, sprints and releases shared across projects) has been removed. Each project’s backlog and task board show only that project’s stories. If you used sharing, what you see will change. No data is deleted. The "Show project name in backlogs" setting is gone too.
 - Other tables and data that are no longer used are kept.
 - Built JS / CSS is included in `assets/`, so Node.js is not needed in production.
 

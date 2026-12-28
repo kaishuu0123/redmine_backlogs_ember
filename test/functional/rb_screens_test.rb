@@ -62,14 +62,6 @@ class RbScreensTest < Redmine::IntegrationTest
     assert_select '.rb-velocity', 0
   end
 
-  test 'project settings' do
-    Setting.plugin_redmine_backlogs_ember = Setting.plugin_redmine_backlogs_ember.merge('sharing_enabled' => 'enabled')
-    assert_page "/projects/#{@project.identifier}/settings/backlogs"
-    post "/rb/project/#{@project.identifier}/backlogs", :params => { :settings => { :show_stories_from_subprojects => 'enabled' } }
-    assert_redirected_to "/projects/#{@project.identifier}/settings/backlogs"
-    assert @project.rb_project_settings.reload.show_stories_from_subprojects
-  end
-
   test 'plugin settings' do
     reset!
     log_user('admin', 'admin')

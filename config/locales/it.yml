@@ -15,13 +15,8 @@ it:
   backlogs_pblpage_settings: "Impostazioni pagina Product Backlog"
   backlogs_points_burn_direction: "Points burn up/down"
   backlogs_product_backlog: "Product backlog"
-  backlogs_sharing_enabled: "Abilita condivisione"
-  backlogs_sharing_new_sprint: "Condividi i nuovi Sprints"
-  backlogs_sharing_new_sprint_explanation: "Nonostante tutte le opzioni elencate qui, i nuovi sprints sono condivisi unicamente in base ai permessi di utenti e progetti. Gli sprint condivisi con tutto il sistema possono essere creati unicamente dagli amministratori, gli sprint condivisi con l'alberatura o gerarchia progetto necessitano di permessi sup progetto gerarchicamente più in alto."
-  backlogs_sharing_support: "Condivisione Backlogs"
   backlogs_show_priority: "Visualizza la priorità del task nella taskboard"
   backlogs_show_redmine_std_header: "Visualizza intestazione redmine nelle pagine backlogs"
-  backlogs_show_stories_from_subprojects_in_backlog: "Visualizza le storie dei sottoprogetti nel backlog"
   backlogs_sprint_sort_order: "Ordina gli Sprint per data di inizio"
   backlogs_sprint_sort_order_asc: ascendente
   backlogs_sprint_sort_order_desc: discendente
@@ -142,11 +137,8 @@ it:
   rb_label_link_to_original: "Includi collegamento a storia originale"
   rb_label_timelog_disable: Disable
   rb_label_timelog_enable: Enable
-  rb_project_settings_update_error: "Errore durante l'aggiornamento delle impostazioni"
-  rb_project_settings_updated: "Impostazioni aggiornate"
   rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Visualizza il grafico burndown nella sidebar"
-  rb_show_project_name: "Visualizza il nome del progetto in backlogs"
   rb_timelog_from_taskboard: "Registro del tempo dalla taskboard"
   remaining_story_points: "Punti storia rimanenti"
   story_description: Descrizione

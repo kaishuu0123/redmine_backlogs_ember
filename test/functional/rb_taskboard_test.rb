@@ -210,14 +210,15 @@ class RbTaskboardTest < Redmine::IntegrationTest
     assert_nil @task.reload.fixed_version_id
   end
 
-  test 'shared sprints across a project tree' do
-    Backlogs.setting[:sharing_enabled] = 'enabled'
-    @project.rb_project_settings.update!(:show_stories_from_subprojects => true)
-    @sprint.update!(:sharing => 'descendants')
+  test 'subproject stories stay out of the parent backlog, even with old sharing data' do
+    child = @project.children.visible.first
+    child.trackers = @project.trackers
+    child.enable_module!(:backlogs)
+    theirs = RbStory.create!(:project => child, :author => User.find(2), :tracker_id => @story.tracker_id,
+                             :priority => IssuePriority.first, :subject => 'Child story')
+    Setting.plugin_redmine_backlogs_ember = Setting.plugin_redmine_backlogs_ember.merge('sharing_enabled' => 'enabled')
     get "/rb/master_backlog/#{@project.identifier}/data"
     assert_response :success
-    backlog = json['backlogs']['sprints'].find { |b| b['id'] == @sprint.id }
-    assert_includes backlog['accepts_project_ids'], @project.id
-    assert_includes backlog['accepts_project_ids'], @project.children.visible.first.id
+    assert_not_includes json['backlogs']['product']['stories'].map { |x| x['id'] }, theirs.id
   end
 end

@@ -43,10 +43,7 @@ class RbReleasesController < RbApplicationController
   end
 
   def update
-    attribs = params.to_unsafe_h.slice('name', 'description', 'status', 'release_start_date', 'release_end_date', 'planned_velocity', 'sharing')
-    if attribs.key?('sharing') && !@release.allowed_sharings.include?(attribs['sharing'])
-      attribs.delete('sharing')
-    end
+    attribs = params.to_unsafe_h.slice('name', 'description', 'status', 'release_start_date', 'release_end_date', 'planned_velocity')
     if @release.update(attribs)
       render :json => { :release => rb_release_json(@release) }
     else
@@ -62,7 +59,7 @@ class RbReleasesController < RbApplicationController
   private
 
   def release_params
-    params.require(:release).permit(:name, :description, :status, :release_start_date, :release_end_date, :planned_velocity, :sharing)
+    params.require(:release).permit(:name, :description, :status, :release_start_date, :release_end_date, :planned_velocity)
   end
 
 end

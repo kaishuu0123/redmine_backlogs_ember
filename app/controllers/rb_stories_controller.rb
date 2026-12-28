@@ -16,9 +16,8 @@ class RbStoriesController < RbApplicationController
 
   def create
     attribs = story_attributes
-    target = params[:story_project_id].presence || @project.id
     story = RbStory.new
-    story.project = Project.find(target)
+    story.project = @project
     return unless authorize_issue_action(story, :create_stories)
 
     story.author = User.current
@@ -78,7 +77,7 @@ class RbStoriesController < RbApplicationController
 
   def release_allowed?(story, release_id = story.release_id)
     return true if release_id.blank? || release_id.to_i == story.release_id_was.to_i && !story.new_record?
-    return true if story.project.shared_releases.any? { |r| r.id == release_id.to_i }
+    return true if story.project.releases.any? { |r| r.id == release_id.to_i }
 
     rb_error(l(:error_rb_invalid_release))
     false

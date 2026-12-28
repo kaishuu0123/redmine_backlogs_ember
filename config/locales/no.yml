@@ -16,13 +16,8 @@
   backlogs_pblpage_settings: "Product backlog page settings"
   backlogs_points_burn_direction: "Poeng burn opp/ned"
   backlogs_product_backlog: "Produkt backlog"
-  backlogs_sharing_enabled: "Enable sharing"
-  backlogs_sharing_new_sprint: "Share new Sprints"
-  backlogs_sharing_new_sprint_explanation: "Although all possible options are available here, new sprints are shared only according to the users and projects permissions. System shared sprints can only be created by admins, hierarchy and tree shared sprints need permissions on the topmost project."
-  backlogs_sharing_support: "Backlogs sharing"
   backlogs_show_priority: "Show task priority on taskboard"
   backlogs_show_redmine_std_header: "Show redmine header in backlogs"
-  backlogs_show_stories_from_subprojects_in_backlog: "Show stories from subprojects in backlog"
   backlogs_sprint_sort_order: "Sort Sprints by start date"
   backlogs_sprint_sort_order_asc: ascending
   backlogs_sprint_sort_order_desc: descending
@@ -140,11 +135,8 @@
   rb_label_link_to_original: "Inkluder lenke til orginal story"
   rb_label_timelog_disable: Deaktiver
   rb_label_timelog_enable: Aktiver
-  rb_project_settings_update_error: "Error while updating settings"
-  rb_project_settings_updated: "Settings updated"
   rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Show burndown chart in issues sidebar"
-  rb_show_project_name: "Show project name in backlogs"
   rb_timelog_from_taskboard: "Tidslog fra taskboard"
   remaining_story_points: "gjenværende storypoeng"
   story_description: Beskrivelse

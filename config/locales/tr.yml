@@ -15,13 +15,8 @@ tr:
   backlogs_pblpage_settings: "Ürün bekleme listesi ayarları"
   backlogs_points_burn_direction: "Puanlar burn up/down"
   backlogs_product_backlog: "Ürün bekleme listesi"
-  backlogs_sharing_enabled: "Paylaşımı etkinleştir"
-  backlogs_sharing_new_sprint: "Yeni sprintleri paylaş"
-  backlogs_sharing_new_sprint_explanation: "Tüm seçenekler mevcut olmasına rağmen yeni sprint, sadece kullanıcı ve proje izinlerine göre paylaşılır. Sistemde paylaşılan sprint sadece yöneticiler tarafından oluşturulabilir, hiyerarşi ve paylaşım ağacı için en üst düzey proje izinleri gerekir."
-  backlogs_sharing_support: "Birikmiş işler paylaşımı"
   backlogs_show_priority: "Görev panosu üzerinde görev önceliğini göster"
   backlogs_show_redmine_std_header: "Birikmiş işleri redmine başlığında göster"
-  backlogs_show_stories_from_subprojects_in_backlog: "Birikmiş işlerdeki alt projelerden öyküleri göster"
   backlogs_sprint_sort_order: "Sprintleri başlangıç tarihine göre sırala"
   backlogs_sprint_sort_order_asc: artan
   backlogs_sprint_sort_order_desc: azalan
@@ -142,11 +137,8 @@ tr:
   rb_label_link_to_original: "Özgün öykü için bağlantı ekle"
   rb_label_timelog_disable: Devre dışı bırak
   rb_label_timelog_enable: Etkinleştir
-  rb_project_settings_update_error: "Ayarlar güncellenirken hata oluştu"
-  rb_project_settings_updated: "Ayarlar güncellendi"
   rb_release_burnup_enabled: "Burnup grafiği sürümünü etkinleştir (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Konu çubuğunda burndown grafiğini göster"
-  rb_show_project_name: "Birikmiş işlerde proje adını göster"
   rb_timelog_from_taskboard: "Görev panosu zaman günlüğü"
   remaining_story_points: "Kalan öykü puanları"
   story_description: Açıklama

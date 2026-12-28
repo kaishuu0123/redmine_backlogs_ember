@@ -155,7 +155,7 @@ module BacklogsIssuePatch
       end
 
       def assignable_releases
-        project.shared_releases
+        project.releases
       end
 
       def release_id=(rid)

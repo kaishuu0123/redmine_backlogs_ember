@@ -25,33 +25,27 @@ class RbStory < Issue
   end
 
   def self.__find_options_sprint_condition(project_id, sprint_ids)
-    if Backlogs.settings[:sharing_enabled]
-      ["
-        tracker_id in (?)
-        and fixed_version_id IN (?)", self.trackers, sprint_ids]
-    else
-      ["
-        issues.project_id = ?
-        and tracker_id in (?)
-        and fixed_version_id IN (?)", project_id, self.trackers, sprint_ids]
-    end
+    ["
+      issues.project_id = ?
+      and tracker_id in (?)
+      and fixed_version_id IN (?)", project_id, self.trackers, sprint_ids]
   end
 
   def self.__find_options_release_condition(project_id, release_ids)
     ["
-      issues.project_id in (#{Project.find(project_id).projects_in_shared_product_backlog.map{|p| p.id}.join(',')})
+      issues.project_id = ?
       and tracker_id in (?)
       and fixed_version_id is NULL
-      and release_id in (?)", self.trackers, release_ids]
+      and release_id in (?)", project_id, self.trackers, release_ids]
   end
 
   def self.__find_options_pbl_condition(project_id)
     ["
-      issues.project_id in (#{Project.find(project_id).projects_in_shared_product_backlog.map{|p| p.id}.join(',')})
+      issues.project_id = ?
       and tracker_id in (?)
       and release_id is NULL
       and fixed_version_id is NULL
-      and is_closed = ?", self.trackers, false]
+      and is_closed = ?", project_id, self.trackers, false]
   end
 
   public
@@ -184,7 +178,7 @@ class RbStory < Issue
   def self.find_all_updated_since(since, project_id)
     #look in backlog, sprint and releases. look in shared sprints and shared releases
     project = Project.select("id,lft,rgt,parent_id,name").find(project_id)
-    sprints = project.open_shared_sprints.map{|s|s.id}
+    sprints = project.open_sprints.map{|s|s.id}
     releases = project.open_releases_by_date.map{|s|s.id}
     #following will execute 3 queries and join it as array
     self.backlog_scope( {:project => project_id, :sprint => nil, :release => nil } ).

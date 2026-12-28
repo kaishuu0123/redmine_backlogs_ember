@@ -15,13 +15,8 @@ ja:
   backlogs_pblpage_settings: プロダクトバックログの画面設定
   backlogs_points_burn_direction: ポイントのバーンアップ/ダウン
   backlogs_product_backlog: プロダクトバックログ
-  backlogs_sharing_enabled: 有効化
-  backlogs_sharing_new_sprint: 新しいスプリントを共有
-  backlogs_sharing_new_sprint_explanation: 新しいスプリントは、ユーザーとプロジェクトのパーミッションに従い共有されます。システムで共有できるスプリントは管理者のみ作成できます。階層とツリーで共有されたスプリントは最上位プロジェクトのパーミッションが必要です。
-  backlogs_sharing_support: バックログの共有
   backlogs_show_priority: ストーリーとタスクに優先度を表示する
   backlogs_show_redmine_std_header: バックログにRedmineのヘッダを表示
-  backlogs_show_stories_from_subprojects_in_backlog: バックログでサブプロジェクトのストーリーを表示する
   backlogs_sprint_sort_order: スプリントを開始日でソート
   backlogs_sprint_sort_order_asc: 昇順
   backlogs_sprint_sort_order_desc: 降順
@@ -186,11 +181,8 @@ ja:
   rb_label_link_to_original: 元のストーリーへのリンクを含める
   rb_label_timelog_disable: 無効
   rb_label_timelog_enable: 有効
-  rb_project_settings_update_error: 失敗しました。
-  rb_project_settings_updated: 更新しました。
   rb_release_burnup_enabled: "リリースバーンアップチャート (実験的機能)"
   rb_show_burndown_in_sidebar: バーンダウンチャートをチケットのサイドバーに表示
-  rb_show_project_name: バックログにプロジェクト名を表示
   rb_timelog_from_taskboard: "タスクの作業時間を記録できるようにする"
   remaining_story_points: 残りのストーリーポイント
   story_description: 説明

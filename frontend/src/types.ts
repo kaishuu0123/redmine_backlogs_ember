@@ -59,8 +59,8 @@ export interface Backlog {
   sprint?: Sprint;
   release?: Release;
   stories: Item[];
-  accepts_project_ids: number[];
-  create_project_ids: number[];
+  accepts_stories: boolean;
+  can_add_story: boolean;
   editable?: boolean;
   links: Link[];
   can_close?: boolean;
@@ -76,9 +76,8 @@ export interface Status {
 }
 
 export interface BacklogData {
-  project: { id: number; identifier: string; name: string };
+  project: { id: number; identifier: string; name: string; tracker_ids: number[] };
   backlogs: { sprints: Backlog[]; releases: Backlog[]; product: Backlog };
-  projects: { id: number; name: string; tracker_ids: number[] }[];
   trackers: { id: number; name: string }[];
   statuses: Status[];
   story_points: number[];
@@ -86,7 +85,7 @@ export interface BacklogData {
   /** 新しいストーリーで最初に選んでおくトラッカー (未設定は 0) */
   default_tracker_id?: number;
   can: { create_stories: boolean; update_stories: boolean; create_sprints: boolean; update_sprints: boolean; close_completed: boolean };
-  settings: { show_priority: boolean; show_project_name: boolean; autorefresh_wait: number };
+  settings: { show_priority: boolean; autorefresh_wait: number };
   labels: Labels;
 }
 

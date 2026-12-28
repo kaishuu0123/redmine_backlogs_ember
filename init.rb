@@ -13,7 +13,6 @@ Redmine::Plugin.register :redmine_backlogs_ember do
                          :task_tracker              => nil,
                          :story_close_status_id     => '0',
                          :story_points              => "1,2,4,8,16",
-                         :show_project_name         => nil,
                          :show_priority             => nil,
                          :new_story_position        => 'top',
                          :autorefresh_wait          => '10000'
@@ -27,7 +26,6 @@ Redmine::Plugin.register :redmine_backlogs_ember do
     permission :reset_sprint,         {
                                         :rb_sprints           => :reset
                                       }
-    permission :configure_backlogs,   { :rb_project_settings => :project_settings }
     permission :view_master_backlog,  {
                                         :rb_master_backlogs => [:show, :data, :closed_sprints],
                                         :rb_stories         => :tooltip,
@@ -103,7 +101,6 @@ end
   'BacklogsTimeReportPatch',
   'BacklogsMyControllerPatch',
   'BacklogsIssuesControllerPatch',
-  'BacklogsProjectsHelperPatch',
   'BacklogsHooks'
 ].each(&:constantize)
 

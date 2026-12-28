@@ -33,7 +33,7 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
     body = data
     assert_equal [@first.id, @second.id], body['backlogs']['product']['stories'].map { |s| s['id'] }
     assert_includes body['backlogs']['sprints'].map { |s| s['id'] }, @sprint.id
-    assert_includes body['backlogs']['sprints'].find { |s| s['id'] == @sprint.id }['accepts_project_ids'], @project.id
+    assert body['backlogs']['sprints'].find { |s| s['id'] == @sprint.id }['accepts_stories']
     assert_no_match(/translation[_ ]missing/i, response.body)
   end
 

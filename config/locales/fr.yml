@@ -15,13 +15,8 @@ fr:
   backlogs_pblpage_settings: "Préférences du Carnet de produit"
   backlogs_points_burn_direction: "Point du burn Haut/bas"
   backlogs_product_backlog: "Carnet de produit"
-  backlogs_sharing_enabled: "Activer le partage"
-  backlogs_sharing_new_sprint: "Partager une nouvelle itération"
-  backlogs_sharing_new_sprint_explanation: "Même si toutes les options possibles sont disponibles ici, les nouveaux sprints seront seulement partagés selon les permissions d'utilisateurs et de projets. Les sprints partagés du système ne peuvent être créé que par un admin, Les sprints partagés dans un sous-projet doivent avoir les permissions du projet parent initial."
-  backlogs_sharing_support: "Partage de Carnets"
   backlogs_show_priority: "Montrer la priorité de la tâche dans le tableau des tâches"
   backlogs_show_redmine_std_header: "Afficher le header redmine aux Carnets"
-  backlogs_show_stories_from_subprojects_in_backlog: "Afficher les scénarios des sous-projets dans le backlog"
   backlogs_sprint_sort_order: "Trier les itérations par date de début"
   backlogs_sprint_sort_order_asc: Ascendant
   backlogs_sprint_sort_order_desc: Descendant
@@ -139,11 +134,8 @@ fr:
   rb_label_link_to_original: "Inclure un lien au Scénario original"
   rb_label_timelog_disable: Désactiver
   rb_label_timelog_enable: Activer
-  rb_project_settings_update_error: "Une erreur est survenue durant la mise à jour de configuration"
-  rb_project_settings_updated: "Configuration mise à jour"
   rb_release_burnup_enabled: "Autoriser le graphe Burnup (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Afficher le burndown dans la barre des demandes"
-  rb_show_project_name: "Afficher le nom du projet dans le carnet"
   rb_timelog_from_taskboard: "Journal depuis le tableau des tâches"
   remaining_story_points: "Points restants du scénario"
   story_description: Description

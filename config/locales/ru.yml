@@ -15,13 +15,8 @@ ru:
   backlogs_pblpage_settings: "Настройка страницы бэклога продукта"
   backlogs_points_burn_direction: "Баллов выполнено/осталось"
   backlogs_product_backlog: "Бэклог продукта"
-  backlogs_sharing_enabled: "Разрешить совместное использование"
-  backlogs_sharing_new_sprint: "Использовать совместно новые спринты"
-  backlogs_sharing_new_sprint_explanation: "Несмотря на то, что все возможные опции доступны здесь, новые спринты могут совместно использоваться только в соответствии с правами пользователей и разрешениями проектов. Используемые совместно на уровне системы спринты могут быть созданы только админами. Спринты, используемые совместно на уровне иерархии или дерева требуют разрешений на проекте верхнего уровня."
-  backlogs_sharing_support: "Совместное использование бэклогов"
   backlogs_show_priority: "Show task priority on taskboard"
   backlogs_show_redmine_std_header: "Показывать заголовок трекера в бэклогах"
-  backlogs_show_stories_from_subprojects_in_backlog: "Показывать в бэклоге истории из подпроектов"
   backlogs_sprint_sort_order: "Сортировать спринты по дате начала"
   backlogs_sprint_sort_order_asc: "по возрастанию"
   backlogs_sprint_sort_order_desc: "по убыванию"
@@ -139,11 +134,8 @@ ru:
   rb_label_link_to_original: "Включить ссылку на исходную историю"
   rb_label_timelog_disable: Запретить
   rb_label_timelog_enable: Разрешить
-  rb_project_settings_update_error: "Ошибка при сохранении настроек"
-  rb_project_settings_updated: "Настройки сохранены"
   rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Показывать график выполнения в боковой колонке задач"
-  rb_show_project_name: "Показывать имя проекта в бэклоге"
   rb_timelog_from_taskboard: "Записывать время с доски задач"
   remaining_story_points: "Оставшиеся баллы истории"
   story_description: Описание

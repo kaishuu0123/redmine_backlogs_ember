@@ -163,7 +163,7 @@ module BacklogsHooks
         issues = context[:issues]
         projects = issues.collect(&:project).compact.uniq
         return if projects.size == 0
-        releases = projects.map {|p| p.shared_releases.open}.reduce(:&)
+        releases = projects.map {|p| p.releases.open}.reduce(:&)
         return if releases.size == 0
 
         snippet = ''
@@ -189,7 +189,7 @@ module BacklogsHooks
           issue = issues.first if issues.size == 1
           projects = issues.collect(&:project).compact.uniq
           return if projects.size == 0
-          releases = projects.map {|p| p.shared_releases.open}.reduce(:&)
+          releases = projects.map {|p| p.releases.open}.reduce(:&)
           return if releases.size == 0
           snippet='
             <li class="folder">

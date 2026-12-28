@@ -220,8 +220,4 @@ filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,Start
     return nil if options.nil?
     options.collect{|o| o.to_i unless o.blank?}.compact!
   end
-
-  def format_release_sharing(v)
-    RbRelease::RELEASE_SHARINGS.include?(v) ? l("label_version_sharing_#{v}") : "none"
-  end
 end

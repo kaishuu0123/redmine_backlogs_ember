@@ -15,13 +15,8 @@ es:
   backlogs_pblpage_settings: "Página de configuración del backlog del producto"
   backlogs_points_burn_direction: "Burn up/down de puntos"
   backlogs_product_backlog: "Backlog del producto"
-  backlogs_sharing_enabled: "Activar compartir"
-  backlogs_sharing_new_sprint: "Compartir los nuevos sprints"
-  backlogs_sharing_new_sprint_explanation: "Aunque todas las opciones posibles están disponibles aquí, los nuevos sprints son solo compartidos de acuerdo a los permisos de los usuarios y proyectos. Los sprints compartidos del sistema solo pueden ser creados por admins, los sprints jerárquicos y de árbol necesitan permisos en el proyecto raíz."
-  backlogs_sharing_support: "Compartir Backlogs"
   backlogs_show_priority: "Mostrar prioridad de tarea en el tablero de tareas"
   backlogs_show_redmine_std_header: "Mostar el encabezado de Redmine en Backlogs"
-  backlogs_show_stories_from_subprojects_in_backlog: "Mostrar las historias de los subproyectos en el Backlog"
   backlogs_sprint_sort_order: "Ordenar sprints por fecha de inicio"
   backlogs_sprint_sort_order_asc: ascendente
   backlogs_sprint_sort_order_desc: descendente
@@ -139,11 +134,8 @@ es:
   rb_label_link_to_original: "Incluir el enlace de la historia original"
   rb_label_timelog_disable: Desactivado
   rb_label_timelog_enable: Activo
-  rb_project_settings_update_error: "Error actualizando la configuración"
-  rb_project_settings_updated: "Configuración actualizada"
   rb_release_burnup_enabled: "Habilitar gráfica release burnup (EXPERIMENTAL)"
   rb_show_burndown_in_sidebar: "Mostrar gráfica de burndown en la barra lateral de las peticiones"
-  rb_show_project_name: "Mostrar el nombre del proyecto en backlogs"
   rb_timelog_from_taskboard: "Timelog para el tablero de tareas"
   remaining_story_points: "Puntos de historia pendientes"
   story_description: Descripción

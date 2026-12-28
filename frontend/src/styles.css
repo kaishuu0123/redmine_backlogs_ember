@@ -59,9 +59,9 @@
 .rbx .rbx-menu-items > button.rbx-danger { color: var(--danger); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); }
 .rbx .rbx-menu-items > a:hover, .rbx .rbx-menu-items > button:hover { background: var(--hover); text-decoration: none; }
 .rbx-dates { color: var(--muted); font-size: 13px; }
-.rbx-points { min-width: 32px; padding: 1px 6px; text-align: center; font-weight: 600; background: var(--line); border-radius: var(--radius); }
+.rbx-points { min-width: 32px; padding: 1px 6px; text-align: center; font-weight: 400; color: var(--ink); background: color-mix(in srgb, var(--surface) 85%, transparent); border-radius: var(--radius); }
 .rbx-stories { min-height: 28px; }
-.rbx-story { display: flex; gap: 10px; align-items: center; padding: 6px 10px; background: color-mix(in srgb, color-mix(in srgb, var(--tracker) 17%, var(--surface)), var(--muted) 2%); border-bottom: 1px solid var(--row-line); }
+.rbx-story { display: flex; gap: 10px; align-items: center; padding: 4px 10px; background: color-mix(in srgb, color-mix(in srgb, var(--tracker) 17%, var(--surface)), var(--muted) 2%); border-bottom: 1px solid var(--row-line); }
 .rbx-story:last-child { border-bottom: 0; }
 .rbx-story:hover { background: color-mix(in srgb, color-mix(in srgb, var(--tracker) 27%, var(--surface)), var(--muted) 2%); }
 .rbx-id { color: var(--muted); font-variant-numeric: tabular-nums; }

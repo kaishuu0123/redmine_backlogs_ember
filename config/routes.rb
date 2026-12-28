@@ -38,7 +38,6 @@ scope '/rb', :as => 'rb' do
 
   get 'calendar/:key/:project_id.ics', :to => 'rb_calendars#ical', :format => 'xml'
 
-  match 'project/:project_id/backlogs', :to => 'rb_project_settings#project_settings', :via => [:get, :post]
 
   post  'task',     :to => 'rb_tasks#create'
   match 'task/:id', :to => 'rb_tasks#update', :via => [:post, :put]
