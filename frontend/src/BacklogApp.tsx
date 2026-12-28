@@ -13,6 +13,7 @@ import { type Lists, backlogKey, findContainer, matches, storyMoveParams, sumPoi
 import { PhaseTag } from './PhaseTag';
 import { Switch } from './Switch';
 import type { Backlog, BacklogData, Item } from './types';
+import { Icon } from './Icon';
 
 const isoDate = (offset = 0) => {
   const d = new Date();
@@ -389,7 +390,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
         <input type="search" value={query} placeholder={labels.filter} aria-label={labels.filter} onChange={(e) => setQuery(e.target.value)} />
         <Switch label={labels.autorefresh} checked={auto} onChange={toggleAuto} />
         <button type="button" onClick={() => void reload(true)}>
-          {labels.refresh}
+          <Icon name="reload" size={14} /> {labels.refresh}
         </button>
         <Switch
           label={labels.multiline}

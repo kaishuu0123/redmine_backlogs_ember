@@ -11,6 +11,7 @@ import { canDropTask, cellKey, parseCellKey, sumPoints, taskLists, taskMoveParam
 import { PhaseTag } from './PhaseTag';
 import { Switch } from './Switch';
 import type { Item, StoryRow, TaskboardData } from './types';
+import { Icon } from './Icon';
 
 /** 列の幅は、ステータスの列に横に並べるカードの枚数で指定する */
 const COL_WIDTHS = [1, 2, 3, 4];
@@ -188,7 +189,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
         <nav className="rbx-links">
           {data.links.map((l) => (
             <a key={l.url} href={l.url}>
-              {l.label}
+              <Icon name="arrowLeft" size={14} /> {l.label}
             </a>
           ))}
         </nav>
@@ -199,7 +200,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
         <input type="search" value={query} placeholder={labels.filter} aria-label={labels.filter} onChange={(e) => setQuery(e.target.value)} />
         <Switch label={labels.autorefresh} checked={auto} onChange={toggleAuto} />
         <button type="button" onClick={() => void reload(true)}>
-          {labels.refresh}
+          <Icon name="reload" size={14} /> {labels.refresh}
         </button>
         <label className="rbx-colwidth">
           {labels.column_width}
@@ -271,7 +272,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
                       {data.settings.show_priority && <span className="rbx-priority">{story.priority}</span>}
                       {can.create_tasks && story.can_add_task && (
                         <button type="button" className="rbx-add" title={labels.new_task} aria-label={labels.new_task} onClick={() => newTask(story)}>
-                          +
+                          <Icon name="plus" size={14} />
                         </button>
                       )}
                       {story.story_points !== null && <b className="rbx-badge">{story.story_points}</b>}

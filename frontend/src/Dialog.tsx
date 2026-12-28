@@ -1,6 +1,7 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import type { Params } from './api';
 import type { Labels } from './types';
+import { Icon } from './Icon';
 
 export interface Field {
   name: string;
@@ -112,11 +113,11 @@ export function Dialog({ spec, labels, onClose }: { spec: DialogSpec; labels: La
           <h3>{spec.title}</h3>
           {spec.link && (
             <a href={spec.link.url} target="_blank" rel="noreferrer">
-              {spec.link.label} ↗
+              {spec.link.label} <Icon name="external" size={14} />
             </a>
           )}
           <button type="button" className="rbx-close" aria-label={labels.close} onClick={dismiss}>
-            ×
+            <Icon name="close" size={20} />
           </button>
         </header>
         <div className="rbx-dialog-body">

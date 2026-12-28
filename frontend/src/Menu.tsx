@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { Icon } from './Icon';
 
 /** 見出しの操作メニュー。クリックで開き、項目の選択・外側のクリック・Esc で閉じる */
 export function Menu({ label, title, children }: { label: string; title: string; children: ReactNode }) {
@@ -20,7 +21,7 @@ export function Menu({ label, title, children }: { label: string; title: string;
   return (
     <div ref={root} className={`rbx-menu ${open ? 'rbx-open' : ''}`}>
       <button type="button" className="rbx-icon rbx-menu-toggle" aria-label={label} title={title} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span aria-hidden="true">⋯</span>
+        <Icon name="dots" size={18} />
       </button>
       <nav className="rbx-menu-items" onClick={() => setOpen(false)}>
         {children}

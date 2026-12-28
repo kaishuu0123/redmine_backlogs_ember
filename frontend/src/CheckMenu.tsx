@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useRef } from 'react';
+import { Icon } from './Icon';
 
 export interface CheckGroup {
   label?: string;
@@ -18,7 +19,9 @@ export function CheckMenu(props: { label: string; groups: CheckGroup[]; onToggle
 
   return (
     <details ref={ref} className="rbx-check-menu">
-      <summary>{props.label}</summary>
+      <summary>
+        {props.label} <Icon name="chevronDown" size={14} />
+      </summary>
       <div>
         {props.children}
         {props.groups.map((group, i) => (
