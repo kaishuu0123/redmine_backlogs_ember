@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type FormEvent, useEffect, useRef, useState } from 'react';
 import type { Params } from './api';
 import type { Labels } from './types';
 
@@ -10,10 +10,16 @@ export interface Field {
   options?: { value: string; label: string }[];
   required?: boolean;
   disabled?: boolean;
+  /** 右側の属性欄に並べる */
+  side?: boolean;
+  /** 値が "me" の選択肢 (<< 自分 >>) を選んだときに入れる値 */
+  me?: string;
 }
 
 export interface DialogSpec {
   title: string;
+  /** 見出しの色 (--tracker) */
+  style?: CSSProperties;
   fields: Field[];
   link?: { url: string; label: string };
   action?: { label: string; onClick: () => void };
@@ -41,52 +47,68 @@ export function Dialog({ spec, labels, onClose }: { spec: DialogSpec; labels: La
     onClose();
   }
 
+  function renderField(field: Field) {
+    const common = {
+      name: field.name,
+      value: values[field.name],
+      required: field.required,
+      disabled: field.disabled || !spec.submit,
+      onChange: (e: { target: { value: string } }) => {
+        const value = e.target.value === 'me' ? field.me! : e.target.value;
+        setValues((v) => ({ ...v, [field.name]: value }));
+      },
+    };
+    return (
+      <label key={field.name} className={`rbx-field rbx-field-${field.name}`}>
+        <span>{field.label}</span>
+        {field.type === 'textarea' ? (
+          <textarea rows={10} {...common} />
+        ) : field.type === 'select' ? (
+          <select {...common}>
+            {field.options!.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        ) : field.type === 'static' ? (
+          <output>{field.value}</output>
+        ) : (
+          <input type={field.type} step={field.type === 'number' ? 'any' : undefined} {...common} />
+        )}
+      </label>
+    );
+  }
+
+  const side = spec.fields.filter((f) => f.side);
+
   return (
     <div className="rbx-backdrop" onKeyDown={(e) => e.key === 'Escape' && !e.nativeEvent.isComposing && onClose()}>
-      <form ref={form} className="rbx-dialog" role="dialog" aria-modal="true" aria-label={spec.title} onSubmit={onSubmit}>
-        <h3>{spec.title}</h3>
-        {spec.link && (
-          <p>
+      <form
+        ref={form}
+        className={`rbx-dialog ${side.length ? 'rbx-wide' : ''}`}
+        style={spec.style}
+        role="dialog"
+        aria-modal="true"
+        aria-label={spec.title}
+        onSubmit={onSubmit}
+      >
+        <header>
+          <h3>{spec.title}</h3>
+          {spec.link && (
             <a href={spec.link.url} target="_blank" rel="noreferrer">
-              {spec.link.label}
+              {spec.link.label} ↗
             </a>
-          </p>
-        )}
-        {spec.fields.map((field) => {
-          const common = {
-            name: field.name,
-            value: values[field.name],
-            required: field.required,
-            disabled: field.disabled || !spec.submit,
-            onChange: (e: { target: { value: string } }) => setValues((v) => ({ ...v, [field.name]: e.target.value })),
-          };
-          return (
-            <label key={field.name} className="rbx-field">
-              <span>{field.label}</span>
-              {field.type === 'textarea' ? (
-                <textarea rows={6} {...common} />
-              ) : field.type === 'select' ? (
-                <select {...common}>
-                  {field.options!.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
-                    </option>
-                  ))}
-                </select>
-              ) : field.type === 'static' ? (
-                <output>{field.value}</output>
-              ) : (
-                <input type={field.type} step={field.type === 'number' ? 'any' : undefined} {...common} />
-              )}
-            </label>
-          );
-        })}
-        <p className="rbx-actions">
-          {spec.submit && (
-            <button type="submit" disabled={busy}>
-              {labels.save}
-            </button>
           )}
+          <button type="button" className="rbx-close" aria-label={labels.cancel} onClick={onClose}>
+            ×
+          </button>
+        </header>
+        <div className="rbx-dialog-body">
+          <div>{spec.fields.filter((f) => !f.side).map(renderField)}</div>
+          {side.length > 0 && <aside>{side.map(renderField)}</aside>}
+        </div>
+        <footer className="rbx-actions">
           {spec.action && (
             <button type="button" className="rbx-action" onClick={spec.action.onClick}>
               {spec.action.label}
@@ -95,7 +117,12 @@ export function Dialog({ spec, labels, onClose }: { spec: DialogSpec; labels: La
           <button type="button" onClick={onClose}>
             {spec.submit ? labels.cancel : labels.close}
           </button>
-        </p>
+          {spec.submit && (
+            <button type="submit" disabled={busy}>
+              {labels.save}
+            </button>
+          )}
+        </footer>
       </form>
     </div>
   );

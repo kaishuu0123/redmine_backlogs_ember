@@ -78,12 +78,28 @@
 .rbx-cell .rbx-task { padding: 6px; }
 .rbx-cell .rbx-task .rbx-assignee { min-width: 0; max-width: calc(100% - 24px); }
 .rbx-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: flex; align-items: flex-start; justify-content: center; z-index: 1000; overflow: auto; padding: 5vh 12px; }
-.rbx-dialog { background: #fff; border-radius: 6px; padding: 16px 20px; width: min(560px, 100%); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
-.rbx-field { display: block; margin-bottom: 8px; }
-.rbx-field > span { display: block; font-weight: bold; margin-bottom: 2px; }
-.rbx-field input, .rbx-field textarea, .rbx-field select { width: 100%; }
-.rbx-actions { display: flex; gap: 8px; }
-.rbx .rbx-actions .rbx-action { margin-left: auto; order: 1; }
+.rbx-dialog { width: min(520px, 100%); overflow: hidden; background: #fff; border-radius: 10px; box-shadow: 0 16px 48px rgba(16, 24, 40, 0.3); }
+.rbx-dialog.rbx-wide { width: min(820px, 100%); }
+.rbx-dialog > header { display: flex; gap: 14px; align-items: center; padding: 12px 12px 12px 20px; border-top: 4px solid var(--tracker, #98a2b3); border-bottom: 1px solid var(--line); }
+.rbx-dialog > header h3 { flex: 1; min-width: 0; margin: 0; font-size: 17px; }
+.rbx-dialog > header a { font-size: 13px; white-space: nowrap; }
+.rbx .rbx-dialog button.rbx-close { width: 32px; height: 32px; padding: 0; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--muted); }
+.rbx .rbx-dialog button.rbx-close:hover { background: var(--line); }
+.rbx-dialog-body { display: flex; flex-wrap: wrap; }
+.rbx-dialog-body > div { flex: 1 1 360px; min-width: 0; padding: 16px 20px 6px; }
+.rbx-dialog-body > aside { flex: 0 1 240px; padding: 16px 20px 6px; background: var(--bg); border-left: 1px solid var(--line); }
+.rbx-field { display: block; margin-bottom: 12px; }
+.rbx-field > span { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.rbx .rbx-field input, .rbx .rbx-field textarea, .rbx .rbx-field select { width: 100%; margin: 0; padding: 7px 10px; border: 1px solid #d0d5dd; border-radius: 6px; font: inherit; }
+.rbx .rbx-field select { padding-right: 28px; }
+.rbx .rbx-field textarea { resize: vertical; line-height: 1.6; }
+.rbx .rbx-field-subject input { font-size: 16px; font-weight: 600; }
+.rbx-field output { display: inline-block; padding: 1px 10px; font-size: 13px; background: var(--line); border-radius: 10px; }
+.rbx-actions { display: flex; gap: 8px; justify-content: flex-end; padding: 10px 20px; border-top: 1px solid var(--line); background: var(--bg); }
+.rbx .rbx-actions button { min-width: 88px; }
+.rbx .rbx-actions .rbx-action { margin-right: auto; }
+.rbx .rbx-actions button[type='submit'] { border-color: #175cd3; background: #175cd3; color: #fff; font-weight: 600; }
+.rbx .rbx-actions button[type='submit']:hover { background: #1849a9; }
 
 /* サーバー側で描画する画面 */
 .score { text-align: center; min-width: 2em; font-size: large; display: inline-block; }

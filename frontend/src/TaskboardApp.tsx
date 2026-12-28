@@ -72,9 +72,15 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
         label: labels.assignee,
         type: 'select',
         value: String(item?.assigned_to_id ?? ''),
-        options: [{ value: '', label: '-' }, ...data!.users.map((u) => ({ value: String(u.id), label: u.name }))],
+        options: [
+          { value: '', label: '-' },
+          ...(me ? [{ value: 'me', label: `<< ${labels.me} >>` }] : []),
+          ...data!.users.map((u) => ({ value: String(u.id), label: u.name })),
+        ],
+        me: String(data!.user_id),
+        side: true,
       },
-      { name: 'remaining_hours', label: labels.remaining_hours, type: 'number', value: String(item?.remaining_hours ?? '') },
+      { name: 'remaining_hours', label: labels.remaining_hours, type: 'number', value: String(item?.remaining_hours ?? ''), side: true },
     ];
   }
 
@@ -106,6 +112,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
   function newTask(story: StoryRow) {
     setDialog({
       title: `${labels.new_task}: ${story.subject}`,
+      style: trackerStyle(story),
       fields: commonFields(null),
       submit: (_, values) =>
         mutate(() => send('POST', `${base}/task`, { ...values, parent_issue_id: story.id, project_id: data!.project.id })),
@@ -119,9 +126,10 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
     );
     setDialog({
       title: `${task.tracker} #${task.id}`,
+      style: trackerStyle(task),
       link: { url: task.url, label: labels.open_issue },
       action: can.log_time && (full || can.update_remaining_hours) ? { label: labels.log_time, onClick: () => logTime(task) } : undefined,
-      fields,
+      fields: [{ name: 'status', label: labels.status, type: 'static', value: task.status, side: true }, ...fields],
       submit:
         full || can.update_remaining_hours
           ? (changed) => mutate(() => send('PUT', `${base}/task/${task.id}`, { ...changed, project_id: data!.project.id }))
