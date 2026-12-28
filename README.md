@@ -19,3 +19,5 @@ LICENSE for more information.
 
 Due to time restraints I can only support the latest release, PLEASE take this into consideration before posting issues. Upgrade first.
 
+
+日本語の説明と、作り直した画面で落ちている機能の一覧は [README_ja.md](README_ja.md) にあります。
