@@ -6,19 +6,48 @@ A Redmine plugin for agile teams, for Redmine 7.0 / RedMica 4.2.
 It is a largely rewritten fork of [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs).
 The name comes from the embers still glowing in a backlog, the large log at the back of a fire.
 
+TESTED VERSIONS
+---------------
+
+As of 2026-12-28, with Ruby 3.4.13 and Rails 8.1.4.1.
+
+| Application | SQLite 3.46 | MySQL 8.4.13 | PostgreSQL 17.12 |
+|---|---|---|---|
+| Redmine 7.0.4 | tests | tests, real data upgrade | tests |
+| RedMica 4.2.2 | tests, upgrade check, browser tests | tests, upgrade check | tests, upgrade check |
+
+- tests: Ruby functional tests (53)
+- upgrade check: upgrading test data in the old redmine_backlogs schema (migration 049)
+- real data upgrade: a copy of a real Redmine 2.6.10 database (MariaDB 10.5.12)
+- browser tests: Playwright (2 scenarios, Chromium)
+
+Running Redmine 7.0 on **MariaDB has not been tested**. Redmine 6.x and earlier are not supported.
+
 INSTALLATION
 ------------
 
-The directory name must be `redmine_backlogs_ember`:
+The directory name must be `redmine_backlogs_ember`. Run in the Redmine root:
 
     git clone <repository URL> plugins/redmine_backlogs_ember
     bundle install
     bin/rails redmine:plugins:migrate RAILS_ENV=production
+    bin/rails assets:precompile RAILS_ENV=production   # as your Redmine setup requires
 
-If you used redmine_backlogs before, remove `plugins/redmine_backlogs`, back up the database
-and run this before the migration (see [UPGRADE_ja.md](UPGRADE_ja.md)):
+Restart Redmine. If you used redmine_backlogs before, read [UPGRADE.md](UPGRADE.md) first.
 
-    bin/rails redmine:backlogs:take_over RAILS_ENV=production
+### Setup
+
+Do these before you start using it. Without them the Backlogs menu does not appear or items cannot be created.
+
+1. Administration > Enumerations: make sure one issue priority is the default.
+2. Administration > Trackers: create the trackers for stories and tasks (for example Story and Task),
+   with a default status, and set up their workflow for your roles. Without a workflow, statuses cannot be
+   changed (cards on the task board cannot be moved). "Copy workflow from" on the new tracker form is the quick way.
+3. Administration > Plugins > Configure: choose the story trackers and the task tracker.
+   The task tracker must not be one of the story trackers.
+4. Administration > Roles and permissions: grant the Backlogs permissions.
+5. In each project, under Settings: enable the Backlogs module, and enable the story and task
+   trackers for the project.
 
 SCREENSHOTS
 -----------
@@ -35,18 +64,10 @@ SCREENSHOTS
 
 ![Release](screenshots/release.png)
 
-PROJECT HEALTH
---------------
-
-[![Build Status](https://secure.travis-ci.org/backlogs/redmine_backlogs.png?branch=master)](http://travis-ci.org/backlogs/redmine_backlogs)
-[![Code Climate](https://codeclimate.com/github/backlogs/redmine_backlogs.png)](https://codeclimate.com/github/backlogs/redmine_backlogs)
-[![Dependency Status](https://gemnasium.com/backlogs/redmine_backlogs.png)](https://gemnasium.com/backlogs/redmine_backlogs)
-
-
 LICENSE
 -------
 This plugin is released under the GPL v2 license. See
-LICENSE for more information.
+LICENSE.txt for more information.
 
 Due to time restraints I can only support the latest release, PLEASE take this into consideration before posting issues. Upgrade first.
 

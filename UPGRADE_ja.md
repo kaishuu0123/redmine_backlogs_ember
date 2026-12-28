@@ -1,6 +1,6 @@
 # Redmine 7.0 / RedMica 対応版の導入と移行
 
-対象は Redmine 7.0 / RedMica 4.2、DB は MySQL (MariaDB)・PostgreSQL です。
+対象は Redmine 7.0 / RedMica 4.2、DB は MySQL・PostgreSQL です。確認した組み合わせは [README_ja.md の「検証したバージョン」](README_ja.md#検証したバージョン) を参照してください。
 
 ## 主な変更点
 
@@ -21,9 +21,43 @@
 
 `49-redmine_backlogs` がなければ、移行元を先に 049 まで更新してください。049 より前のスキーマからの直接移行は検証していません。
 
+Redmine 2.6.10 (MariaDB 10.5) の実データを、Redmine 7.0 (MySQL 8.4) へ移行できることを確認しています。
+
+### take_over とは
+
+Redmine はプラグインの migration の実行記録を `49-redmine_backlogs` のようにプラグイン ID 付きで保存し、設定も `plugin_redmine_backlogs` という名前で保存します。ID が変わったままでは未導入とみなされ、migration が最初からやり直しになります。`redmine:backlogs:take_over` は、この記録と設定の名前を新しい ID に書き換えるコマンドです。チケットなどのデータは変更しません。引き継ぐものがなければ何もしないので、何度実行しても問題ありません。
+
+### 本体の migration の前に確認すること
+
+#### テーブル名の衝突
+
+古いプラグインのテーブルが、新しい Redmine 本体のテーブルと同じ名前だと、`db:migrate` が `Table '...' already exists` で止まります。確認した例は `redmine_webhook` プラグインの `webhooks` テーブルです (Redmine 7.0 は本体に Webhook 機能があります)。
+
+    show tables like 'webhooks';
+    select * from webhooks;   -- 登録内容を控える
+    rename table webhooks to webhooks_redmine_webhook_plugin;
+
+移行後に、控えた内容を本体の Webhook に登録し直してください。ほかのテーブルで止まった場合も、同じように内容を確認してから別名にします。
+
+#### 文字コード (MySQL / MariaDB)
+
+`utf8` (`utf8mb3`) のテーブルには、絵文字などの 4 バイト文字を保存できず、エラーになります。移行に合わせて `utf8mb4` へ変換してください。
+
+    -- 現状の確認
+    select table_collation, count(*) from information_schema.tables where table_schema = 'redmine' group by 1;
+
+    -- 変換用の SQL を作る (出力された文を実行する)
+    select concat('alter table `', table_name, '` convert to character set utf8mb4 collate utf8mb4_general_ci;')
+      from information_schema.tables where table_schema = 'redmine' and table_type = 'BASE TABLE';
+    alter database redmine character set utf8mb4 collate utf8mb4_general_ci;
+
+あわせて `config/database.yml` に `encoding: utf8mb4` を指定します。接続側が `utf8` のままだと、変換してもエラーになります。
+
+### 手順
+
 1. 移行元の DB と添付ファイルをバックアップします。以降はその複製に対して作業してください。
 2. Redmine 7.0 を用意し、本体の手順に従って DB を復元します。
-   - 2.4 から 7.0 への本体の migration が成功することは、このプラグインとは別に確認が必要です。
+   - 旧版から 7.0 への本体の migration が成功することは、このプラグインとは別に確認が必要です。
    - MySQL の文字コードが `utf8` (utf8mb3) の場合は、本体の手順に従って `utf8mb4` へ変換してください。
 3. 旧プラグインの `plugins/redmine_backlogs` を取り除き、このプラグインを `plugins/redmine_backlogs_ember` に配置します (ディレクトリ名は固定です)。両方を同時には置けません。
 4. 次を実行します。

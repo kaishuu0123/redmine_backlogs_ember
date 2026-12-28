@@ -3,10 +3,48 @@
 [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs) を大きく作り直したフォークです。
 名前は、暖炉の奥の太い薪 (backlog) に残る火 (ember) から取っています。
 
-ディレクトリ名は `plugins/redmine_backlogs_ember` にしてください。
-
 バックログとかんばんの画面は React + TypeScript で作り直しています（ソースは `frontend/`、ビルド結果は `assets/`）。
 2.4 系からの移行手順は [UPGRADE_ja.md](UPGRADE_ja.md) を参照してください。
+
+## 検証したバージョン
+
+2026-12-28 時点。Ruby 3.4.13、Rails 8.1.4.1 を使っています。
+
+| 本体 | SQLite 3.46 | MySQL 8.4.13 | PostgreSQL 17.12 |
+|---|---|---|---|
+| Redmine 7.0.4 | テスト | テスト、実データ移行 | テスト |
+| RedMica 4.2.2 | テスト、移行検証、ブラウザ | テスト、移行検証 | テスト、移行検証 |
+
+- テスト: Ruby の機能テスト (53 件)
+- 移行検証: 旧 redmine_backlogs のスキーマ (migration 049) のテストデータからの移行
+- 実データ移行: Redmine 2.6.10 (MariaDB 10.5.12) の実データの複製からの移行
+- ブラウザ: Playwright (2 シナリオ、Chromium)
+
+**MariaDB 上で Redmine 7.0 を動かす構成は未検証**です。Redmine 6.x 以前には対応していません。
+
+## インストール
+
+ディレクトリ名は `redmine_backlogs_ember` にしてください。Redmine のルートで実行します。
+
+    git clone <リポジトリの URL> plugins/redmine_backlogs_ember
+    bundle install
+    bin/rails redmine:plugins:migrate RAILS_ENV=production
+    bin/rails assets:precompile RAILS_ENV=production   # 本体の運用手順に合わせて
+
+実行したら Redmine を再起動します。以前に redmine_backlogs を使っていた場合は、先に [UPGRADE_ja.md](UPGRADE_ja.md) を読んでください。
+
+### 初期設定
+
+使い始める前に次の設定をします。足りないと、バックログのメニューが出なかったり、チケットを作れなかったりします。
+
+1. 管理 > 選択肢の値: チケットの優先度のどれかを「デフォルト値」にします。
+2. 管理 > トラッカー: ストーリー用とタスク用のトラッカー (例: ストーリー、タスク) を用意し、
+   デフォルトのステータスと、ロールごとのワークフローを設定します。ワークフローがないと
+   ステータスを変えられません (かんばんでカードを動かせません)。新規作成画面の「ワークフローをここからコピー」が手軽です。
+3. 管理 > プラグイン > 設定: ストーリーとして扱うトラッカーと、タスクとして扱うトラッカーを選びます。
+   タスク用のトラッカーは、ストーリー用と別にします。
+4. 管理 > ロールと権限: Backlogs の権限を付けます。
+5. 各プロジェクトの「設定」: Backlogs モジュールを有効にし、ストーリー用とタスク用のトラッカーも有効にします。
 
 ## 画面
 
