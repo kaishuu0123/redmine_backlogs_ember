@@ -60,7 +60,7 @@ Redmine はプラグインの migration の実行記録を `49-redmine_backlogs`
 2. Redmine 6.1 または 7.0 を用意し、本体の手順に従って DB を復元します。
    - 旧版からの本体の migration が成功することは、このプラグインとは別に確認が必要です。
    - MySQL の文字コードが `utf8` (utf8mb3) の場合は、本体の手順に従って `utf8mb4` へ変換してください。
-3. 旧プラグインの `plugins/redmine_backlogs` を取り除き、このプラグインを `plugins/redmine_backlogs_ember` に配置します (ディレクトリ名は固定です)。両方を同時には置けません。
+3. 旧プラグインの `plugins/redmine_backlogs` を取り除き、このプラグインを `plugins/redmine_backlogs_ember` に配置します (ディレクトリ名は固定です)。両方を同時には置けません。旧プラグインが残っていると、起動や `bundle install` が理由を示して止まります。`take_over` に旧プラグインのファイルは必要ありません (DB の記録だけを使います)。
 4. 次を実行します。
 
        bundle install

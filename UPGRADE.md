@@ -61,7 +61,7 @@ Also set `encoding: utf8mb4` in `config/database.yml`. If the connection stays o
 1. Back up the database and the attachment files. Work on a copy from here on.
 2. Set up Redmine 6.1 or 7.0 and restore the database following Redmine's own instructions.
    - Whether Redmine's own migrations from your old version succeed has to be checked separately from this plugin.
-3. Remove the old `plugins/redmine_backlogs` and put this plugin in `plugins/redmine_backlogs_ember` (the directory name is fixed). The two cannot be installed together.
+3. Remove the old `plugins/redmine_backlogs` and put this plugin in `plugins/redmine_backlogs_ember` (the directory name is fixed). The two cannot be installed together; while the old one is there, startup and `bundle install` stop with a message saying so. `take_over` does not need the old plugin files (it only reads the records in the database).
 4. Run:
 
        bundle install
