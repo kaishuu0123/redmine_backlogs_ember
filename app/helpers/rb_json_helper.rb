@@ -39,14 +39,23 @@ module RbJsonHelper
     principal.backlogs_preference[:task_color]
   end
 
-  def rb_issue_json(issue)
+  # 一覧で 1 件ずつ読まないように、まとめて読み込む
+  def rb_preload(issues)
+    ActiveRecord::Associations::Preloader.new(
+      :records => issues, :associations => [:tracker, :status, :priority, :project, :assigned_to, :category]
+    ).call
+    issues
+  end
+
+  # :statuses => false は、変更できるステータスを省く。ワークフローの判定はチケットごとに
+  # 問い合わせが走るので、件数の多い一覧では必要になったときに取得する
+  def rb_issue_json(issue, statuses: true)
     editable = issue.attributes_editable?(User.current)
-    {
+    json = {
       :id => issue.id, :subject => issue.subject, :description => issue.description.to_s,
       :tracker_id => issue.tracker_id, :tracker => issue.tracker.name,
       :tracker_color => Backlogs.tracker_color(issue.tracker_id),
       :status_id => issue.status_id, :status => issue.status.name, :closed => issue.closed?,
-      :allowed_status_ids => rb_allowed_status_ids(issue),
       :story_points => issue.story_points,
       :priority_id => issue.priority_id, :priority => issue.priority&.name,
       :assigned_to_id => issue.assigned_to_id, :assignee => issue.assigned_to&.name,
@@ -56,12 +65,10 @@ module RbJsonHelper
       :release_id => issue.release_id, :fixed_version_id => issue.fixed_version_id,
       :parent_id => issue.parent_id, :remaining_hours => issue.remaining_hours,
       :estimated_hours => issue.estimated_hours, :position => issue.position,
-      :editable => editable, :url => issue_path(issue),
-      :custom_fields => issue.visible_custom_field_values.filter_map { |v|
-        next if v.value.blank?
-        { :name => v.custom_field.name, :value => Array(v.value).join(', ') }
-      }
+      :editable => editable, :url => issue_path(issue)
     }
+    json[:allowed_status_ids] = rb_allowed_status_ids(issue) if statuses
+    json
   end
 
   # ワークフロー上、現在のユーザーが選べるステータス (現在値を含む)

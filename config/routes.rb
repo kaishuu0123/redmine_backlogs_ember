@@ -33,6 +33,7 @@ scope '/rb', :as => 'rb' do
   put   'sprints/:project_id/close_completed', :to => 'rb_sprints#close_completed'
 
   get   'story/tooltip/:id',                  :to => 'rb_stories#tooltip'
+  get   'story/statuses/:id',                 :to => 'rb_stories#statuses'
   match 'story/create',                       :to => 'rb_stories#create', :via => [:post, :put]
   match 'story/update/:id',                   :to => 'rb_stories#update', :via => [:post, :put]
 

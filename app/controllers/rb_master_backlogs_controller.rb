@@ -10,10 +10,10 @@ class RbMasterBacklogsController < RbApplicationController
     }
     releases = RbStory.backlogs_by_release(@project, @project.open_releases_by_date).map { |b|
       release = b[:release]
-      stories = b[:stories].to_a
+      stories = rb_preload(b[:stories].to_a)
       {
         :kind => 'release', :id => release.id, :release => rb_release_json(release),
-        :stories => stories.map { |s| rb_issue_json(s) },
+        :stories => stories.map { |s| rb_issue_json(s, :statuses => false) },
         :accepts_stories => true,
         :can_add_story => true,
         :editable => User.current.allowed_to?(:modify_releases, release.project),
@@ -22,7 +22,7 @@ class RbMasterBacklogsController < RbApplicationController
     }
     product = {
       :kind => 'product', :id => nil,
-      :stories => RbStory.product_backlog(@project).to_a.map { |s| rb_issue_json(s) },
+      :stories => rb_preload(RbStory.product_backlog(@project).to_a).map { |s| rb_issue_json(s, :statuses => false) },
       :accepts_stories => true,
       :can_add_story => true,
       :links => product_links
@@ -66,11 +66,11 @@ class RbMasterBacklogsController < RbApplicationController
 
   def sprint_backlog_json(backlog)
     sprint = backlog[:sprint]
-    stories = backlog[:stories].to_a
+    stories = rb_preload(backlog[:stories].to_a)
     open = sprint.status == 'open'
     {
       :kind => 'sprint', :id => sprint.id, :sprint => rb_sprint_json(sprint),
-      :stories => stories.map { |s| rb_issue_json(s) },
+      :stories => stories.map { |s| rb_issue_json(s, :statuses => false) },
       :accepts_stories => sprint.status != 'closed',
       :can_add_story => open,
       :editable => sprint.status != 'closed' && User.current.allowed_to?(:update_sprints, sprint.project),

@@ -37,6 +37,19 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
     assert_no_match(/translation[_ ]missing/i, response.body)
   end
 
+  test 'data leaves out the allowed statuses, which are fetched per story' do
+    assert(data['backlogs']['product']['stories'].none? { |s| s.key?('allowed_status_ids') })
+
+    get "/rb/story/statuses/#{@first.id}", :params => { :project_id => @project.id }
+    assert_response :success
+    expected = @first.new_statuses_allowed_to(@user).map(&:id) | [@first.status_id]
+    assert_equal expected.sort, json['allowed_status_ids'].sort
+
+    @manager.remove_permission!(:update_stories)
+    get "/rb/story/statuses/#{@first.id}", :params => { :project_id => @project.id }
+    assert_response :forbidden
+  end
+
   test 'data needs permission' do
     @manager.remove_permission!(:view_master_backlog)
     get "/rb/master_backlog/#{@project.identifier}/data"

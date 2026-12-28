@@ -14,6 +14,15 @@ class RbStoriesController < RbApplicationController
     render :partial => 'tooltip', :object => item
   end
 
+  # 編集中のストーリーで選べるステータス (一覧には含めない)
+  def statuses
+    story = RbStory.find(params[:id])
+    return render_404 unless story.is_story?
+    return unless authorize_issue_action(story, :update_stories)
+
+    render :json => { :allowed_status_ids => rb_allowed_status_ids(story) }
+  end
+
   def create
     attribs = story_attributes
     story = RbStory.new

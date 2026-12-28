@@ -8,7 +8,8 @@ export interface Item {
   status_id: number;
   status: string;
   closed: boolean;
-  allowed_status_ids: number[];
+  /** バックログの一覧では省かれ、編集するときに取得する */
+  allowed_status_ids?: number[];
   story_points: number | null;
   priority_id: number;
   priority: string | null;
@@ -24,7 +25,6 @@ export interface Item {
   remaining_hours: number | null;
   editable: boolean;
   url: string;
-  custom_fields: { name: string; value: string }[];
   blocks?: string;
 }
 

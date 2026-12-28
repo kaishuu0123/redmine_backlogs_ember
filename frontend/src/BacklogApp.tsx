@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { DndContext, type DragEndEvent, DragOverlay } from '@dnd-kit/core';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getJson, send } from './api';
 import { CheckMenu } from './CheckMenu';
 import type { Field } from './Dialog';
@@ -52,6 +52,21 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
     editing !== null || dragging !== null,
   );
   const sensors = useDragSensors();
+  const [allowed, setAllowed] = useState<{ id: number; ids: number[] } | null>(null);
+  const editingStory = editing?.type === 'story' ? editing.id : null;
+  const projectId = data?.project.id;
+  // 選べるステータスは、編集を始めたストーリーの分だけ取得する
+  useEffect(() => {
+    setAllowed(null);
+    if (editingStory === null) return;
+    let current = true;
+    getJson<{ allowed_status_ids: number[] }>(`${base}/story/statuses/${editingStory}?project_id=${projectId}`)
+      .then((r) => current && setAllowed({ id: editingStory, ids: r.allowed_status_ids }))
+      .catch((e: Error) => current && setError(e.message));
+    return () => {
+      current = false;
+    };
+  }, [base, editingStory, projectId, setError]);
 
   if (!data) return <p className={error ? 'rbx-error' : 'rbx-loading'}>{error ?? '...'}</p>;
   const { labels, can } = data;
@@ -159,7 +174,9 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   }
 
   function storyForm(story: Item, field: string | null) {
-    const statuses = data!.statuses.filter((s) => story.allowed_status_ids.includes(s.id));
+    // 取得できるまでは、今のステータスだけを出す
+    const ids = allowed?.id === story.id ? allowed.ids : [story.status_id];
+    const statuses = data!.statuses.filter((s) => ids.includes(s.id));
     return (
       <li key={story.id} className="rbx-story rbx-editing" style={trackerStyle(story)} data-id={story.id}>
         <span className="rbx-id">#{story.id}</span>

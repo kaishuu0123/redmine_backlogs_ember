@@ -79,7 +79,7 @@ export function canDropTask(task: Item, key: string, stories: StoryRow[]): boole
   if (!cell) return false;
   const story = stories.find((s) => s.id === cell.storyId);
   if (!story || story.project_id !== task.project_id) return false;
-  return task.allowed_status_ids.includes(cell.statusId);
+  return !!task.allowed_status_ids?.includes(cell.statusId);
 }
 
 export function taskMoveParams(task: Item, key: string, list: Item[]): Params {
