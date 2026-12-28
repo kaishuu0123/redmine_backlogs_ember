@@ -1,4 +1,9 @@
-# Redmine Backlogs（Redmine 7.0 / RedMica 4.2 対応版）
+# Redmine Backlogs Ember（Redmine 7.0 / RedMica 4.2 対応）
+
+[Redmine Backlogs](https://github.com/backlogs/redmine_backlogs) を大きく作り直したフォークです。
+名前は、暖炉の奥の太い薪 (backlog) に残る火 (ember) から取っています。
+
+ディレクトリ名は `plugins/redmine_backlogs_ember` にしてください。
 
 バックログとかんばんの画面は React + TypeScript で作り直しています（ソースは `frontend/`、ビルド結果は `assets/`）。
 2.4 系からの移行手順は [UPGRADE_ja.md](UPGRADE_ja.md) を参照してください。

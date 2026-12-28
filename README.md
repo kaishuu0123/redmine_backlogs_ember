@@ -1,8 +1,24 @@
-REDMINE BACKLOGS
-----------------
+REDMINE BACKLOGS EMBER
+----------------------
 
-A Redmine plugin for agile teams. For more information,
-please visit https://backlogs.github.io/www/
+A Redmine plugin for agile teams, for Redmine 7.0 / RedMica 4.2.
+
+It is a largely rewritten fork of [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs).
+The name comes from the embers still glowing in a backlog, the large log at the back of a fire.
+
+INSTALLATION
+------------
+
+The directory name must be `redmine_backlogs_ember`:
+
+    git clone <repository URL> plugins/redmine_backlogs_ember
+    bundle install
+    bin/rails redmine:plugins:migrate RAILS_ENV=production
+
+If you used redmine_backlogs before, remove `plugins/redmine_backlogs`, back up the database
+and run this before the migration (see [UPGRADE_ja.md](UPGRADE_ja.md)):
+
+    bin/rails redmine:backlogs:take_over RAILS_ENV=production
 
 SCREENSHOTS
 -----------

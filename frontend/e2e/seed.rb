@@ -1,5 +1,5 @@
 # E2E 用のデータを作る。専用の (捨ててよい) DB に対して実行すること:
-#   bin/rails runner plugins/redmine_backlogs/frontend/e2e/seed.rb
+#   bin/rails runner plugins/redmine_backlogs_ember/frontend/e2e/seed.rb
 require 'redmine/default_data/loader'
 Redmine::DefaultData::Loader.load('en') if Redmine::DefaultData::Loader.no_data?
 
@@ -9,7 +9,7 @@ User.current = User.find_by(:login => 'admin')
 trackers = Tracker.order(:position).to_a
 story, task = trackers[1], trackers[2]
 # 既定のワークフローで全トラッカーの遷移が入っている
-Setting.plugin_redmine_backlogs = ActiveSupport::HashWithIndifferentAccess.new(
+Setting.plugin_redmine_backlogs_ember = ActiveSupport::HashWithIndifferentAccess.new(
   :story_trackers => [story.id.to_s], :task_tracker => task.id.to_s, :story_points => '1,2,3,5,8',
  :story_follow_task_status => 'nil', :story_close_status_id => '0',
   :new_story_position => 'bottom', :timelog_from_taskboard => 'enabled')

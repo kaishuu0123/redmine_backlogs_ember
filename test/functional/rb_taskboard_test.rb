@@ -41,7 +41,7 @@ class RbTaskboardTest < Redmine::IntegrationTest
   end
 
   test 'the task dialog fields are saved to the task and to a time entry' do
-    Setting.plugin_redmine_backlogs = Setting.plugin_redmine_backlogs.merge('timelog_from_taskboard' => 'enabled')
+    Setting.plugin_redmine_backlogs_ember = Setting.plugin_redmine_backlogs_ember.merge('timelog_from_taskboard' => 'enabled')
     Role.find(1).add_permission!(:log_time)
     assert_difference 'TimeEntry.count' do
       put "/rb/task/#{@task.id}", :params => { :project_id => @project.id, :subject => 'S', :description => 'D', :assigned_to_id => '2',
@@ -88,7 +88,7 @@ class RbTaskboardTest < Redmine::IntegrationTest
 
   test 'the story is completed when all its tasks are closed' do
     closed = IssueStatus.where(:is_closed => true).first
-    Setting.plugin_redmine_backlogs = Setting.plugin_redmine_backlogs.merge(
+    Setting.plugin_redmine_backlogs_ember = Setting.plugin_redmine_backlogs_ember.merge(
       'story_follow_task_status' => 'close', 'story_close_status_id' => closed.id.to_s)
 
     put "/rb/task/#{@task.id}", :params => { :project_id => @project.id, :status_id => closed.id }
@@ -161,11 +161,11 @@ class RbTaskboardTest < Redmine::IntegrationTest
     get "/rb/taskboards/#{@sprint.id}/data"
     assert_equal Backlogs.tracker_color(@story.tracker_id), json['stories'].first['tracker_color']
 
-    Setting.plugin_redmine_backlogs = Setting.plugin_redmine_backlogs.merge('tracker_colors' => { @story.tracker_id.to_s => '#123456' })
+    Setting.plugin_redmine_backlogs_ember = Setting.plugin_redmine_backlogs_ember.merge('tracker_colors' => { @story.tracker_id.to_s => '#123456' })
     get "/rb/taskboards/#{@sprint.id}/data"
     assert_equal '#123456', json['stories'].first['tracker_color']
 
-    Setting.plugin_redmine_backlogs = Setting.plugin_redmine_backlogs.merge('tracker_colors' => { @story.tracker_id.to_s => 'red;x' })
+    Setting.plugin_redmine_backlogs_ember = Setting.plugin_redmine_backlogs_ember.merge('tracker_colors' => { @story.tracker_id.to_s => 'red;x' })
     assert_equal Backlogs::TRACKER_COLORS[@story.tracker_id % 8], Backlogs.tracker_color(@story.tracker_id)
   end
 

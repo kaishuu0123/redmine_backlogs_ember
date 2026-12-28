@@ -8,6 +8,8 @@ project = Project.find(1)
 User.current = User.find_by!(:admin => true)
 
 check 'migrated', Backlogs.migrated?, true
+check 'no old records', BacklogsLegacyId.pending?, false
+check 'settings moved', Setting.where(:name => %w(plugin_redmine_backlogs plugin_redmine_backlogs_ember)).pluck(:name), ['plugin_redmine_backlogs_ember']
 check 'configured', Backlogs.configured?(project), true
 check 'issue count', Issue.count, 4
 check 'story points', Issue.where(:id => [1, 2, 3]).order(:id).pluck(:story_points), [5.0, 3.0, 2.0]

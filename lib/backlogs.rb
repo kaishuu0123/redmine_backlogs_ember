@@ -1,6 +1,6 @@
 module Backlogs
   def version
-    Redmine::Plugin.find(:redmine_backlogs).version
+    Redmine::Plugin.find(:redmine_backlogs_ember).version
   end
   module_function :version
 
@@ -64,7 +64,7 @@ module Backlogs
     return true if available.size == 0
     available = available[-1]
 
-    ran = Setting.connection.select_values("select version from schema_migrations where version like '%-redmine_backlogs'").map{|v|
+    ran = Setting.connection.select_values("select version from schema_migrations where version like '%-redmine_backlogs_ember'").map{|v|
       Integer(v.split('-')[0], 10)
     }
     return false if ran.size == 0
@@ -110,7 +110,7 @@ module Backlogs
       key = key.intern if key.is_a?(String)
       settings = safe_load
       settings[key] = value
-      Setting.plugin_redmine_backlogs = settings
+      Setting.plugin_redmine_backlogs_ember = settings
     end
 
     def to_h
@@ -125,7 +125,7 @@ module Backlogs
       # At the first migration, the settings table will not exist
       return {} unless Setting.table_exists?
 
-      settings = Setting.plugin_redmine_backlogs.dup
+      settings = Setting.plugin_redmine_backlogs_ember.dup
       if settings.is_a?(String)
         Rails.logger.error "Unable to load settings"
         return {}

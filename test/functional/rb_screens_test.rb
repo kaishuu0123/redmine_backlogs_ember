@@ -63,7 +63,7 @@ class RbScreensTest < Redmine::IntegrationTest
   end
 
   test 'project settings' do
-    Setting.plugin_redmine_backlogs = Setting.plugin_redmine_backlogs.merge('sharing_enabled' => 'enabled')
+    Setting.plugin_redmine_backlogs_ember = Setting.plugin_redmine_backlogs_ember.merge('sharing_enabled' => 'enabled')
     assert_page "/projects/#{@project.identifier}/settings/backlogs"
     post "/rb/project/#{@project.identifier}/backlogs", :params => { :settings => { :show_stories_from_subprojects => 'enabled' } }
     assert_redirected_to "/projects/#{@project.identifier}/settings/backlogs"
@@ -73,7 +73,7 @@ class RbScreensTest < Redmine::IntegrationTest
   test 'plugin settings' do
     reset!
     log_user('admin', 'admin')
-    assert_page '/settings/plugin/redmine_backlogs'
+    assert_page '/settings/plugin/redmine_backlogs_ember'
     radios = css_select('input[type=radio][name^="settings["]')
     assert radios.any?
     assert_equal radios.size, css_select('label.inline input[type=radio]').size
@@ -141,8 +141,8 @@ class RbScreensTest < Redmine::IntegrationTest
   end
 
   test 'assets are served' do
-    %w(javascripts/redmine_backlogs.js stylesheets/redmine_backlogs.css).each do |file|
-      asset = Rails.application.assets.load_path.find("plugin_assets/redmine_backlogs/#{File.basename(file)}")
+    %w(javascripts/redmine_backlogs_ember.js stylesheets/redmine_backlogs_ember.css).each do |file|
+      asset = Rails.application.assets.load_path.find("plugin_assets/redmine_backlogs_ember/#{File.basename(file)}")
       assert asset, file
     end
   end

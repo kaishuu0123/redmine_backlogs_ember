@@ -47,3 +47,8 @@ insert :user_preferences, :user_id => admin.id, :others => { :backlogs_task_colo
 # 主キーを指定して入れたので PostgreSQL のシーケンスを合わせる
 %w(projects versions releases issues).each { |t| C.reset_pk_sequence!(t) } if C.respond_to?(:reset_pk_sequence!)
 puts 'seeded'
+
+# 旧版の DB と同じように、migration の実行記録を旧 ID にする
+C.select_values("select version from schema_migrations where version like '%-redmine_backlogs_ember'").each do |v|
+  C.execute("update schema_migrations set version = #{C.quote("#{v.to_i}-redmine_backlogs")} where version = #{C.quote(v)}")
+end

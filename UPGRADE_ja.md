@@ -11,7 +11,9 @@
 - それ以外の使わなくなったテーブルやデータは、削除せず残しています。
 - ビルド済みの JS / CSS を `assets/` に含めているため、本番環境に Node.js は不要です。
 
-## Redmine 2.4 からの移行
+## 旧 redmine_backlogs からの移行
+
+プラグイン ID は `redmine_backlogs` から `redmine_backlogs_ember` に変わりました。旧 ID の記録 (migration の実行記録と設定) は、下の `redmine:backlogs:take_over` で引き継ぎます。
 
 前提: 移行元のプラグインの migration が 049 まで適用されていること。移行元で次を実行して確認します。
 
@@ -23,13 +25,16 @@
 2. Redmine 7.0 を用意し、本体の手順に従って DB を復元します。
    - 2.4 から 7.0 への本体の migration が成功することは、このプラグインとは別に確認が必要です。
    - MySQL の文字コードが `utf8` (utf8mb3) の場合は、本体の手順に従って `utf8mb4` へ変換してください。
-3. このプラグインを `plugins/redmine_backlogs` に配置します (ディレクトリ名は固定です)。
+3. 旧プラグインの `plugins/redmine_backlogs` を取り除き、このプラグインを `plugins/redmine_backlogs_ember` に配置します (ディレクトリ名は固定です)。両方を同時には置けません。
 4. 次を実行します。
 
        bundle install
        bin/rails db:migrate RAILS_ENV=production
+       bin/rails redmine:backlogs:take_over RAILS_ENV=production
        bin/rails redmine:plugins:migrate RAILS_ENV=production
        bin/rails assets:precompile RAILS_ENV=production   # 本体の運用手順に合わせて
+
+   `take_over` を忘れた場合、`redmine:plugins:migrate` は何も変更せずに止まり、実行するコマンドを表示します。引き継いだ後は旧プラグインに戻せません (戻すには DB のバックアップが必要です)。
 
    プラグインで追加される migration は 050 (履歴カラムの拡張)、051 (`issues.position` の既定値を 0 に設定)、052 (履歴テーブルの削除) です。
 5. Redmine を再起動し、管理 > プラグイン > 設定 でストーリー / タスクのトラッカーを確認して保存します。
@@ -40,10 +45,10 @@
 
     # テスト (Redmine のルートで実行。test 用 DB に plugin の migration を適用しておく)
     bin/rails redmine:plugins:migrate RAILS_ENV=test
-    bin/rails redmine:plugins:test PLUGIN=redmine_backlogs
+    bin/rails redmine:plugins:test PLUGIN=redmine_backlogs_ember
 
     # 旧スキーマからの移行検証 (test 環境の DB を作り直すので注意)
-    sh plugins/redmine_backlogs/test/upgrade/verify.sh
+    sh plugins/redmine_backlogs_ember/test/upgrade/verify.sh
 
 フロントエンド (`frontend/`、Node.js は `mise.toml` で指定):
 

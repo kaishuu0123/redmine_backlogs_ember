@@ -25,8 +25,8 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
     get "/rb/master_backlog/#{@project.identifier}"
     assert_response :success
     assert_select '#rbx-root[data-view=backlog]'
-    assert_select 'script[src*=?]', 'plugin_assets/redmine_backlogs/redmine_backlogs'
-    assert_select 'link[href*=?]', 'plugin_assets/redmine_backlogs/redmine_backlogs'
+    assert_select 'script[src*=?]', 'plugin_assets/redmine_backlogs_ember/redmine_backlogs_ember'
+    assert_select 'link[href*=?]', 'plugin_assets/redmine_backlogs_ember/redmine_backlogs_ember'
   end
 
   test 'data lists backlogs without missing translations' do
@@ -44,7 +44,7 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
   end
 
   test 'data tells which tracker a new story starts with' do
-    Setting.plugin_redmine_backlogs = Setting.plugin_redmine_backlogs.merge('default_story_tracker' => STORY_TRACKER.to_s)
+    Setting.plugin_redmine_backlogs_ember = Setting.plugin_redmine_backlogs_ember.merge('default_story_tracker' => STORY_TRACKER.to_s)
     assert_equal STORY_TRACKER, data['default_tracker_id']
   end
 

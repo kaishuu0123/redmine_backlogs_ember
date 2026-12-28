@@ -344,11 +344,12 @@ module BacklogsHooks
         if User.current.admin? && !context[:request].session[:backlogs_configured]
           context[:request].session[:backlogs_configured] = Backlogs.configured?
           unless context[:request].session[:backlogs_configured]
-            context[:controller].send(:flash)[:error] = l(:label_backlogs_unconfigured, {:administration => l(:label_administration), :plugins => l(:label_plugins), :configure => l(:button_configure)})
+            # 引き継ぎ前は、画面側で引き継ぎの案内を出す
+            context[:controller].send(:flash)[:error] = l(:label_backlogs_unconfigured, {:administration => l(:label_administration), :plugins => l(:label_plugins), :configure => l(:button_configure)}) unless BacklogsLegacyId.pending?
           end
         end
 
-        stylesheet_link_tag('redmine_backlogs', :plugin => 'redmine_backlogs')
+        stylesheet_link_tag('redmine_backlogs_ember', :plugin => 'redmine_backlogs_ember')
       end
 
       def view_timelog_edit_form_bottom(context={ })

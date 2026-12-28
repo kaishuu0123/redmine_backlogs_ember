@@ -98,6 +98,7 @@ ja:
   label_all_tasks: 全てのタスク
   label_back_to_project: プロジェクトページへ戻る
   label_backlogs: バックログ
+  text_rb_take_over_required: "旧 redmine_backlogs の記録がまだ引き継がれていません。DB をバックアップしてから、サーバーで次のコマンドを実行してください。"
   label_backlogs_unconfigured: "バックログが設定されていません。%{administration} > %{plugins} から %{configure} をクリックして設定してください。フィールドを設定後、このページへ戻りツールを利用してください。"
   label_burndown: バーンダウン
   label_chart_options: チャートオプション

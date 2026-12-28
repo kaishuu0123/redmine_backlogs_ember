@@ -30,6 +30,15 @@ class RbApplicationController < ApplicationController
   end
 
   def check_if_plugin_is_configured
+    if BacklogsLegacyId.pending?
+      logger.error(BacklogsLegacyId.message)
+      respond_to do |format|
+        format.html { render :template => "backlogs/take_over_required" }
+        format.any { head :service_unavailable }
+      end
+      return
+    end
+
     @settings = Backlogs.settings
     return unless @settings[:story_trackers].blank? || @settings[:task_tracker].blank?
 

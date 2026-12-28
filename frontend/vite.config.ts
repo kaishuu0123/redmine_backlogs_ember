@@ -15,8 +15,8 @@ export default defineConfig(({ command }) => ({
       entry: 'src/main.tsx',
       name: 'RedmineBacklogs',
       formats: ['iife'],
-      fileName: () => 'javascripts/redmine_backlogs.js',
-      cssFileName: 'stylesheets/redmine_backlogs',
+      fileName: () => 'javascripts/redmine_backlogs_ember.js',
+      cssFileName: 'stylesheets/redmine_backlogs_ember',
     },
   },
 }));

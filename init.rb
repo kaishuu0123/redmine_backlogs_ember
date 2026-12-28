@@ -1,8 +1,8 @@
 require 'redmine'
 
-Redmine::Plugin.register :redmine_backlogs do
+Redmine::Plugin.register :redmine_backlogs_ember do
   requires_redmine :version_or_higher => '7.0'
-  name 'Redmine Backlogs'
+  name 'Redmine Backlogs Ember'
   author "friflaj,Mark Maglana,John Yani,mikoto20000,Frank Blendinger,Bo Hansen,stevel,Patrick Atamaniuk"
   description 'A plugin for agile teams'
   version 'v2.0.0'
@@ -106,6 +106,12 @@ end
   'BacklogsProjectsHelperPatch',
   'BacklogsHooks'
 ].each(&:constantize)
+
+# 旧 ID の記録が残ったまま起動した場合は、ログに引き継ぎ方を出す (DB がまだない場合は何もしない)
+begin
+  Rails.logger.error(BacklogsLegacyId.message) if BacklogsLegacyId.pending?
+rescue ActiveRecord::ActiveRecordError
+end
 
 manage_versions = Redmine::AccessControl.permission(:manage_versions)
 manage_versions.actions << 'rb_sprints/close_completed' unless manage_versions.actions.include?('rb_sprints/close_completed')

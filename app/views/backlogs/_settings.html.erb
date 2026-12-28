@@ -37,6 +37,9 @@
 <% end %>
 <div class="rb-settings">
 <h2>Backlogs version <%= Backlogs.version %></h2>
+<% if BacklogsLegacyId.pending? %>
+  <%= render :template => 'backlogs/take_over_required' %>
+<% end %>
 <div>Redmine version <%= Backlogs.platform_support %></div>
 <% if !Backlogs.configured? %>
   <fieldset>

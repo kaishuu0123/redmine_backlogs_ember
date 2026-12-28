@@ -1,5 +1,8 @@
 class CreateStoriesTasksSprintsAndBurndown < ActiveRecord::Migration[5.2]
   def self.up
+    # 旧 ID の記録を引き継いでいない場合は、何も変更する前に止める
+    raise BacklogsLegacyId.message if BacklogsLegacyId.pending?
+
     add_column :issues, :position, :integer
     add_column :issues, :story_points, :integer
     add_column :issues, :remaining_hours, :float

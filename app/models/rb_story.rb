@@ -281,10 +281,10 @@ class RbStory < Issue
   # タスクがすべて完了したら、ストーリーを指定のステータスにする。
   # 以前の「ゆるく反映」(loose) の設定が残っている環境も、この動きにする
   def story_follow_task_state
-    return unless %w(close loose).include?(Setting.plugin_redmine_backlogs[:story_follow_task_status])
+    return unless %w(close loose).include?(Setting.plugin_redmine_backlogs_ember[:story_follow_task_status])
     return if self.status.is_closed?
 
-    status_id = Setting.plugin_redmine_backlogs[:story_close_status_id].to_i
+    status_id = Setting.plugin_redmine_backlogs_ember[:story_close_status_id].to_i
     return if status_id == 0
 
     self.reload # we might be stale at this point

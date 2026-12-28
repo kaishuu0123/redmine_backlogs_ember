@@ -1,4 +1,4 @@
-# Redmine のルートで実行する: bin/rails redmine:plugins:test PLUGIN=redmine_backlogs
+# Redmine のルートで実行する: bin/rails redmine:plugins:test PLUGIN=redmine_backlogs_ember
 require File.join(ENV['REDMINE_ROOT'] || Dir.pwd, 'test', 'test_helper')
 
 module RbTestSetup
@@ -8,7 +8,7 @@ module RbTestSetup
   def setup_backlogs
     # テスト DB は schema.rb から作られるため plugin の schema_migrations が残らない
     Backlogs.stubs(:migrated?).returns(true)
-    Setting.plugin_redmine_backlogs = ActiveSupport::HashWithIndifferentAccess.new(
+    Setting.plugin_redmine_backlogs_ember = ActiveSupport::HashWithIndifferentAccess.new(
       :story_trackers => [STORY_TRACKER.to_s], :task_tracker => TASK_TRACKER.to_s,
       :story_points => '1,2,3,5,8',
       :story_follow_task_status => 'nil', :story_close_status_id => '0',
