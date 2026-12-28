@@ -1,4 +1,4 @@
-import { type CSSProperties, type FormEvent, useEffect, useRef, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import type { Params } from './api';
 import type { Labels } from './types';
 
@@ -18,8 +18,6 @@ export interface Field {
 
 export interface DialogSpec {
   title: string;
-  /** 見出しの色 (--tracker) */
-  style?: CSSProperties;
   fields: Field[];
   link?: { url: string; label: string };
   action?: { label: string; onClick: () => void };
@@ -105,7 +103,6 @@ export function Dialog({ spec, labels, onClose }: { spec: DialogSpec; labels: La
       <form
         ref={form}
         className={`rbx-dialog ${side.length ? 'rbx-wide' : ''}`}
-        style={spec.style}
         role="dialog"
         aria-modal="true"
         aria-label={spec.title}

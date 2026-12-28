@@ -6,6 +6,7 @@
  * ストーリーやカードの色は、種別・担当者の色を --surface に混ぜて作る。
  */
 :where(.rbx, .rbx-tooltip) {
+  --radius: 3px; /* 角の丸み。Redmine のボタンや入力欄に合わせる */
   --surface: #fff; /* カードやパネルの地の色 */
   --bg: #f7f8fa; /* 見出しやツールバーの地の色 */
   --ink: #1d2939;
@@ -31,28 +32,28 @@
 .rbx-toolbar .rbx-links { margin: 0; }
 /* 配置は作り直す前の画面に合わせ、装飾は平らにする */
 .rbx-tooltip, .rbx { color: var(--ink); font-size: 0.8125rem; }
-.rbx button:not(.rbx-title, .rbx-icon, .rbx-add), .rbx-toolbar input, .rbx-toolbar select { padding: 5px 12px; border: 1px solid var(--control-line); border-radius: 6px; background-color: var(--surface); color: var(--ink); font: inherit; }
+.rbx button:not(.rbx-title, .rbx-icon, .rbx-add), .rbx-toolbar input, .rbx-toolbar select { padding: 5px 12px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; }
 .rbx button { cursor: pointer; }
 .rbx-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; align-items: start; }
-.rbx-backlog { margin-bottom: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
-.rbx-backlog header { display: flex; gap: 10px; align-items: center; height: 44px; padding: 0 10px 0 12px; background: var(--bg); border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
+.rbx-backlog { margin-bottom: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.rbx-backlog header { display: flex; gap: 10px; align-items: center; height: 44px; padding: 0 10px 0 12px; background: var(--bg); border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; }
 .rbx-backlog header h3 { margin: 0; flex: 1; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rbx button.rbx-title { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; }
 .rbx-menu { position: relative; display: flex; }
-.rbx button.rbx-icon { flex: none; width: 32px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 6px; background: var(--line); font: inherit; font-size: 18px; line-height: 24px; color: var(--ink); cursor: pointer; }
-.rbx a.rbx-primary-link { flex: none; height: 24px; margin-right: -4px; padding: 0 10px; font-size: 13px; line-height: 24px; white-space: nowrap; color: var(--ink); background: var(--line); border-radius: 6px; }
+.rbx button.rbx-icon { flex: none; width: 32px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: var(--radius); background: var(--line); font: inherit; font-size: 18px; line-height: 24px; color: var(--ink); cursor: pointer; }
+.rbx a.rbx-primary-link { flex: none; height: 24px; margin-right: -4px; padding: 0 10px; font-size: 13px; line-height: 24px; white-space: nowrap; color: var(--ink); background: var(--line); border-radius: var(--radius); }
 .rbx a.rbx-primary-link:hover { background: var(--control-line); text-decoration: none; }
 .rbx button.rbx-icon:hover, .rbx .rbx-open > button.rbx-icon { background: var(--control-line); }
-.rbx-menu-items { display: none; position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; min-width: 180px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(16, 24, 40, 0.14); }
-.rbx-kind { margin-left: 8px; padding: 1px 6px; font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--control-line); border-radius: 4px; }
+.rbx-menu-items { display: none; position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; min-width: 180px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(16, 24, 40, 0.14); }
+.rbx-kind { margin-left: 8px; padding: 1px 6px; font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--control-line); border-radius: var(--radius); }
 .rbx-menu-header { margin-bottom: 4px; padding: 6px 10px 8px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; white-space: nowrap; }
 .rbx-menu-header b { color: var(--ink); font-size: 15px; }
 .rbx-menu.rbx-open .rbx-menu-items { display: block; }
-.rbx .rbx-menu-items > a, .rbx .rbx-menu-items > button { margin: 0; display: block; width: 100%; padding: 7px 10px; border: 0; border-radius: 4px; background: none; font: inherit; color: var(--ink); text-align: left; white-space: nowrap; }
-.rbx .rbx-menu-items > button.rbx-danger { color: var(--danger); border-top: 1px solid var(--line); border-radius: 0 0 4px 4px; }
+.rbx .rbx-menu-items > a, .rbx .rbx-menu-items > button { margin: 0; display: block; width: 100%; padding: 7px 10px; border: 0; border-radius: var(--radius); background: none; font: inherit; color: var(--ink); text-align: left; white-space: nowrap; }
+.rbx .rbx-menu-items > button.rbx-danger { color: var(--danger); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); }
 .rbx .rbx-menu-items > a:hover, .rbx .rbx-menu-items > button:hover { background: var(--hover); text-decoration: none; }
 .rbx-dates { color: var(--muted); font-size: 13px; }
-.rbx-points { min-width: 32px; padding: 1px 6px; text-align: center; font-weight: 600; background: var(--line); border-radius: 10px; }
+.rbx-points { min-width: 32px; padding: 1px 6px; text-align: center; font-weight: 600; background: var(--line); border-radius: var(--radius); }
 .rbx-stories { min-height: 28px; }
 .rbx-story { display: flex; gap: 10px; align-items: center; padding: 6px 10px; background: color-mix(in srgb, var(--tracker) 18%, var(--surface)); border-bottom: 1px solid var(--surface); }
 .rbx-story:last-child { border-bottom: 0; }
@@ -76,7 +77,7 @@
 .rbx-disabled { opacity: 0.5; background: var(--line); }
 
 /* 付箋 (タスク・ストーリー)。タスクは担当者の色 (--user) */
-.rbx-task, .rbx-note { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 8px; font-size: 12px; line-height: 15px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+.rbx-task, .rbx-note { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 8px; font-size: 12px; line-height: 15px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .rbx-task { width: 112px; min-height: 112px; border-color: color-mix(in srgb, var(--user, var(--neutral)) 60%, var(--surface)); background: color-mix(in srgb, var(--user, var(--neutral)) 24%, var(--surface)); box-shadow: 0 1px 3px rgba(16, 24, 40, 0.18), 0 4px 10px rgba(16, 24, 40, 0.12); }
 .rbx-note { box-shadow: 0 1px 3px rgba(16, 24, 40, 0.18), 0 4px 10px rgba(16, 24, 40, 0.12); }
 .rbx-note { width: 200px; min-height: 112px; background: color-mix(in srgb, var(--tracker) 20%, var(--surface)); border-color: color-mix(in srgb, var(--tracker) 45%, var(--surface)); }
@@ -84,13 +85,13 @@
 .rbx-task .rbx-subject, .rbx-note .rbx-subject { flex: 1; }
 .rbx-task .rbx-assignee { max-width: 72px; font-size: 12px; font-weight: 600; }
 .rbx-priority { font-size: 12px; color: var(--muted); }
-.rbx-hours, .rbx-badge { position: absolute; right: 6px; bottom: 6px; min-width: 22px; padding: 0 6px; font-size: 12px; line-height: 18px; text-align: center; border-radius: 9px; }
+.rbx-hours, .rbx-badge { position: absolute; right: 6px; bottom: 6px; min-width: 22px; padding: 0 6px; font-size: 12px; line-height: 18px; text-align: center; border-radius: var(--radius); }
 .rbx-hours { color: var(--danger); background: var(--danger-bg); }
 .rbx-badge { color: var(--surface); background: var(--ink); }
-.rbx button.rbx-add { align-self: flex-start; width: 24px; height: 22px; padding: 0; color: var(--muted); background: var(--surface); border: 1px dashed var(--control-line); border-radius: 6px; }
+.rbx button.rbx-add { align-self: flex-start; width: 24px; height: 22px; padding: 0; color: var(--muted); background: var(--surface); border: 1px dashed var(--control-line); border-radius: var(--radius); }
 
 /* かんばんはページ全体でスクロールする (列の見出しは画面の上に残る) */
-.rbx-scroll { min-width: fit-content; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.rbx-scroll { min-width: fit-content; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 /* 狭い画面では、横だけ表の中でスクロールする (ヘッダーごと横にずれないように) */
 @media screen and (max-width: 899px) { .rbx-scroll { min-width: 0; overflow-x: auto; } }
 /* Redmine の外枠の overflow 指定があると見出しが固定されないので、かんばんのページだけ解除する */
@@ -107,8 +108,8 @@
 .rbx-board tr > :last-child { border-right: 0; }
 .rbx-board tbody tr:last-child > * { border-bottom: 0; }
 .rbx-board thead th { position: sticky; top: 0; vertical-align: middle; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--bg); z-index: 1; }
-.rbx-board thead th:first-child { border-top-left-radius: 9px; }
-.rbx-board thead th:last-child { border-top-right-radius: 9px; }
+.rbx-board thead th:first-child { border-top-left-radius: var(--radius); }
+.rbx-board thead th:last-child { border-top-right-radius: var(--radius); }
 .rbx-board td { height: 1px; }
 .rbx-story-cell { font-weight: normal; background: var(--bg); }
 /* 付箋は常に2列。列が狭いときは付箋のほうを縮める */
@@ -118,9 +119,9 @@
 .rbx-cell .rbx-task { padding: 6px; }
 .rbx-cell .rbx-task .rbx-assignee { min-width: 0; max-width: calc(100% - 24px); }
 .rbx-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: flex; align-items: flex-start; justify-content: center; z-index: 1000; overflow: auto; padding: 5vh 12px; }
-.rbx-dialog { width: min(520px, 100%); overflow: hidden; background: var(--surface); border-radius: 10px; box-shadow: 0 16px 48px rgba(16, 24, 40, 0.3); }
+.rbx-dialog { width: min(520px, 100%); overflow: hidden; background: var(--surface); border-radius: var(--radius); box-shadow: 0 16px 48px rgba(16, 24, 40, 0.3); }
 .rbx-dialog.rbx-wide { width: min(820px, 100%); }
-.rbx-dialog > header { display: flex; gap: 14px; align-items: center; padding: 12px 12px 12px 20px; border-top: 4px solid var(--tracker, var(--neutral)); border-bottom: 1px solid var(--line); }
+.rbx-dialog > header { display: flex; gap: 14px; align-items: center; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line); }
 .rbx-dialog > header h3 { flex: 1; min-width: 0; margin: 0; font-size: 17px; }
 .rbx-dialog > header a { font-size: 13px; white-space: nowrap; }
 .rbx .rbx-dialog button.rbx-close { width: 32px; height: 32px; padding: 0; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--muted); }
@@ -130,11 +131,11 @@
 .rbx-dialog-body > aside { flex: 0 1 240px; padding: 16px 20px 6px; background: var(--bg); border-left: 1px solid var(--line); }
 .rbx-field { display: block; margin-bottom: 12px; }
 .rbx-field > span { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
-.rbx .rbx-field input, .rbx .rbx-field textarea, .rbx .rbx-field select { width: 100%; margin: 0; padding: 7px 10px; border: 1px solid var(--control-line); border-radius: 6px; background-color: var(--surface); color: var(--ink); font: inherit; }
+.rbx .rbx-field input, .rbx .rbx-field textarea, .rbx .rbx-field select { width: 100%; margin: 0; padding: 7px 10px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; }
 .rbx .rbx-field select { padding-right: 28px; }
 .rbx .rbx-field textarea { resize: vertical; line-height: 1.6; }
 .rbx .rbx-field-subject input { font-size: 16px; font-weight: 600; }
-.rbx-field output { display: inline-block; padding: 1px 10px; font-size: 13px; background: var(--line); border-radius: 10px; }
+.rbx-field output { display: inline-block; padding: 1px 10px; font-size: 13px; background: var(--line); border-radius: var(--radius); }
 .rbx-actions { display: flex; gap: 8px; justify-content: flex-end; padding: 10px 20px; border-top: 1px solid var(--line); background: var(--bg); }
 .rbx .rbx-actions button { min-width: 88px; }
 .rbx .rbx-actions .rbx-action { margin-right: auto; }
@@ -157,7 +158,7 @@
 .sprint { margin-bottom: 2em; }
 
 /* ツールバー: 左に作成、右に絞り込みと表示の操作 (元の画面の配置) */
-.rbx-toolbar { padding: 6px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.rbx-toolbar { padding: 6px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
 .rbx-toolbar input[type='search'] { margin-left: auto; min-width: 220px; }
 .rbx-story .rbx-subject { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rbx-multiline .rbx-story .rbx-subject { white-space: normal; }
@@ -165,11 +166,11 @@
 /* その場編集 */
 .rbx-editing.rbx-story { cursor: default; }
 .rbx-inline { display: flex; flex: 1; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
-.rbx-inline input, .rbx-inline select { padding: 4px 6px; border: 1px solid var(--control-line); border-radius: 6px; background-color: var(--surface); color: var(--ink); font: inherit; }
+.rbx-inline input, .rbx-inline select { padding: 4px 6px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; }
 .rbx-inline select, .rbx-toolbar select { padding-right: 24px; cursor: pointer; }
 .rbx-inline input[type='text'] { flex: 1; min-width: 12em; }
 .rbx-inline .rbx-field-story_points { width: 5em; }
-.rbx-inline textarea { flex-basis: 100%; min-width: 0; padding: 4px 6px; border: 1px solid var(--control-line); border-radius: 6px; background-color: var(--surface); color: var(--ink); font: inherit; font-weight: 400; resize: vertical; }
+.rbx-inline textarea { flex-basis: 100%; min-width: 0; padding: 4px 6px; border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--surface); color: var(--ink); font: inherit; font-weight: 400; resize: vertical; }
 .rbx-inline-actions { display: flex; flex-basis: 100%; justify-content: flex-end; gap: 6px; }
 /* Redmine は submit ボタンだけ別の装飾をするので、大きさを揃える */
 .rbx .rbx-inline-actions button, .rbx .rbx-actions button { appearance: none; height: 30px; min-width: 6.5em; margin: 0; padding: 0 12px; line-height: 28px; }
@@ -180,8 +181,8 @@
 
 /* 表示の選択と絞り込み */
 .rbx-check-menu { position: relative; }
-.rbx-check-menu summary { padding: 5px 12px; border: 1px solid var(--control-line); border-radius: 6px; background: var(--surface); cursor: pointer; }
-.rbx-check-menu > div { position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; min-width: 240px; max-height: 60vh; overflow: auto; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(16, 24, 40, 0.14); }
+.rbx-check-menu summary { padding: 5px 12px; border: 1px solid var(--control-line); border-radius: var(--radius); background: var(--surface); cursor: pointer; }
+.rbx-check-menu > div { position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; min-width: 240px; max-height: 60vh; overflow: auto; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(16, 24, 40, 0.14); }
 .rbx-check-menu fieldset { margin: 0 0 6px; padding: 0; border: 0; }
 .rbx-check-menu legend { font-size: 12px; color: var(--muted); }
 .rbx-check-menu label { display: flex; gap: 6px; align-items: center; padding: 3px 0; white-space: nowrap; }
@@ -189,13 +190,13 @@
 /* かんばん: 左に戻る、右に表示の操作（バックログ画面と同じ並び） */
 .rbx-toolbar .rbx-colwidth { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
 .rbx .rbx-toolbar .rbx-colwidth select { margin: 0; padding-right: 24px; }
-.rbx .rbx-toolbar .rbx-links a { padding: 5px 12px; border: 1px solid var(--control-line); border-radius: 6px; background: var(--surface); color: var(--ink); white-space: nowrap; }
+.rbx .rbx-toolbar .rbx-links a { padding: 5px 12px; border: 1px solid var(--control-line); border-radius: var(--radius); background: var(--surface); color: var(--ink); white-space: nowrap; }
 .rbx .rbx-toolbar .rbx-links a::before { content: '← '; }
 .rbx .rbx-toolbar .rbx-links a:hover { background: var(--line); text-decoration: none; }
 .rbx-columns.rbx-single { grid-template-columns: 1fr; }
 
 /* チケット番号の詳細 */
-.rbx-tooltip { position: fixed; z-index: 2000; width: 460px; max-width: calc(100vw - 16px); max-height: 70vh; overflow: auto; padding: 10px 12px; font-size: 13px; line-height: 1.6; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(16, 24, 40, 0.18); cursor: auto; }
+.rbx-tooltip { position: fixed; z-index: 2000; width: 460px; max-width: calc(100vw - 16px); max-height: 70vh; overflow: auto; padding: 10px 12px; font-size: 13px; line-height: 1.6; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(16, 24, 40, 0.18); cursor: auto; }
 
 /* 自動更新で変わったカード */
 .rbx-flash { animation: rbx-flash 4s ease-in; }
@@ -208,12 +209,12 @@
 .rbx-switch-state { min-width: 2.2em; font-weight: 700; color: var(--muted); }
 .rbx-switch[aria-checked='true'] .rbx-switch-state { color: var(--ink); }
 /* 番号は、どの背景色でも埋もれないように半透明の下地を敷く */
-.rbx .rbx-note .rbx-id, .rbx .rbx-task .rbx-id, .rbx .rbx-story .rbx-id { box-sizing: content-box; align-self: flex-start; padding: 0 5px; border-radius: 4px; background: color-mix(in srgb, var(--surface) 85%, transparent); color: var(--link-strong); }
+.rbx .rbx-note .rbx-id, .rbx .rbx-task .rbx-id, .rbx .rbx-story .rbx-id { box-sizing: content-box; align-self: flex-start; padding: 0 5px; border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 85%, transparent); color: var(--link-strong); }
 .rbx .rbx-story .rbx-id { align-self: center; }
 /* 地の色をテーマで変えても読めるように、パネルの見出しは plugin の文字色を使う */
 .rbx .rbx-backlog header h3, .rbx .rbx-backlog header h3 button.rbx-title, .rbx .rbx-dialog > header h3 { color: var(--ink); }
 .rbx-tip-description { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
-.rbx-tip-description > .wiki { margin-top: 4px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; }
+.rbx-tip-description > .wiki { margin-top: 4px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; }
 .rbx-tip-description > .wiki > :first-child { margin-top: 0; }
 .rbx-tip-description > .wiki > :last-child { margin-bottom: 0; }
 .rbx-tip-description > .wiki :is(h1, h2, h3, h4) { margin: 10px 0 4px; padding: 0; border: 0; font-size: 13px; font-weight: 700; color: var(--ink); }
