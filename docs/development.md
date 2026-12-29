@@ -1,32 +1,82 @@
 # Development and tests
 
-## Tests
+## Setting up a development environment
 
-    # Ruby tests (run in the Redmine root, after applying the plugin migrations to the test database)
-    bin/rails redmine:plugins:migrate RAILS_ENV=test
-    bin/rails redmine:plugins:test PLUGIN=redmine_backlogs_ember
+You need Ruby 3.2 or later, Git, and Node.js 22 (set in `mise.toml`; only for changing the screens).
+SQLite is the easiest database for local work.
 
-    # upgrade check from the old schema (recreates the test database)
-    sh plugins/redmine_backlogs_ember/test/upgrade/verify.sh
+1. Get Redmine and link this repository into `plugins/`.
 
-## Front end
+       git clone --branch 7.0-stable https://github.com/redmine/redmine.git
+       git clone <URL of this repository> redmine_backlogs_ember
+       ln -s "$PWD/redmine_backlogs_ember" redmine/plugins/redmine_backlogs_ember
+       cd redmine
+
+2. Create `config/database.yml`.
+
+       development:
+         adapter: sqlite3
+         database: db/development.sqlite3
+       test:
+         adapter: sqlite3
+         database: db/test.sqlite3
+
+3. Install the gems and create the database. Run this and the following commands in the Redmine root.
+
+       bundle install
+       bin/rails generate_secret_token
+       bin/rails db:migrate redmine:plugins:migrate
+       bin/rails redmine:load_default_data REDMINE_LANG=en
+
+4. Start the server.
+
+       bin/rails server
+
+   Open http://127.0.0.1:3000 and log in as `admin` / `admin` (you are asked to change the password the first time).
+   Then do the [setup after installation](../README.md#setup-after-installation).
+
+### Demo data
+
+To see the screens without doing the setup by hand, load the data used by the browser tests.
+It configures the trackers and creates a demo project (`rb-e2e`).
+
+    bin/rails runner plugins/redmine_backlogs_ember/frontend/e2e/seed.rb
+
+It sets the admin password to `e2e-password`. Do not run it on a production or shared environment.
+
+## Changing the screens (front end)
 
 The screens are written in React and TypeScript. The source is in `frontend/`, the build output in `assets/`.
-The Node.js version is set in `mise.toml`.
+Run these in `frontend/` of this repository.
 
-    cd frontend
     npm ci
-    npm test          # unit tests
-    npm run build     # writes to assets/; commit the output when you change it
+    npm run watch       # builds into assets/ on every change; reload the browser to see it
+    npm test            # unit tests
+    npm run typecheck   # type check
 
-## Browser tests
+The build output is part of the repository. Run `npm run build` before committing and commit `assets/` too.
 
-Load `frontend/e2e/seed.rb` into a Redmine with a disposable database, start it and run in `frontend/`:
+## Changing the server side
+
+Ruby code is in `app/` and `lib/`, texts in `config/locales/`. Restart Redmine after changing `init.rb`
+(permissions, menus, default settings).
+
+## Tests
+
+Run the Ruby tests in the Redmine root. Create the test database once first.
+
+    rm -f db/schema.rb   # if left, the plugin migrations fail with duplicate columns
+    bin/rails db:migrate redmine:plugins:migrate RAILS_ENV=test
+    bin/rails redmine:plugins:test NAME=redmine_backlogs_ember
+
+The upgrade from the old redmine_backlogs schema is checked with the following. It recreates the test database.
+
+    sh plugins/redmine_backlogs_ember/test/upgrade/verify.sh
+
+For the browser tests, start a Redmine loaded with the [demo data](#demo-data) and run in `frontend/` of this repository:
 
     npx playwright install --with-deps chromium
     REDMINE_URL=http://127.0.0.1:3000 npx playwright test
-
-The seed overwrites the admin password. Do not run it on a production or shared environment.
 
 ## Tested versions
 

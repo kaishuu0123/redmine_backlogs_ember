@@ -1,4 +1,4 @@
-# Redmine の root ディレクトリで実行する: bin/rails redmine:plugins:test PLUGIN=redmine_backlogs_ember
+# Redmine の root ディレクトリで実行する: bin/rails redmine:plugins:test NAME=redmine_backlogs_ember
 require File.join(ENV['REDMINE_ROOT'] || Dir.pwd, 'test', 'test_helper')
 
 module RbTestSetup
