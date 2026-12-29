@@ -23,6 +23,16 @@ class RbTaskboardTest < Redmine::IntegrationTest
     data['stories'].find { |s| s['id'] == story.id }['tasks'].map { |t| t['id'] }
   end
 
+  test 'updates the remaining hours of a task whose story left the sprint' do
+    story = create_story(:subject => 'In backlog')
+    task = create_task(story, :subject => 'T3')
+
+    post "/rb/task/#{task.id}", :params => { :project_id => @project.id, :remaining_hours => '2' }
+    assert_response :success
+    assert_equal 2, task.reload.remaining_hours
+    assert_equal 2, task.estimated_hours
+  end
+
   test 'page and data' do
     get "/rb/taskboards/#{@sprint.id}"
     assert_response :success

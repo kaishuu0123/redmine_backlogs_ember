@@ -8,6 +8,21 @@ class RbApplicationController < ApplicationController
 
   private
 
+  # 並び順 (position) とタスクの木は「読んでから書く」処理なので、同時に実行すると壊れる。
+  # around_action にして、書き込みを 1 件ずつ処理する。対象を読み込むのもロックの中になる
+  def serialize_writes(&block)
+    if Redmine::Database.postgresql?
+      Issue.transaction do
+        Issue.connection.execute("SELECT pg_advisory_xact_lock(hashtext('redmine_backlogs'))")
+        yield
+      end
+    elsif Redmine::Database.mysql? # MySQL, MariaDB
+      Issue.with_advisory_lock!('redmine_backlogs', :timeout_seconds => 30, &block)
+    else # SQLite
+      yield
+    end
+  end
+
   # Loads the project to be used by the authorize filter to
   # determine if User.current has permission to invoke the method in question.
   def load_project

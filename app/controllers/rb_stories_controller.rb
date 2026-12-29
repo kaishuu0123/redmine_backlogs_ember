@@ -1,6 +1,8 @@
 class RbStoriesController < RbApplicationController
   include RbCommonHelper
 
+  around_action :serialize_writes, :only => [:create, :update]
+
   # 画面から変更を受け付ける属性
   ATTRIBUTES = %w(subject description tracker_id status_id priority_id assigned_to_id
                   story_points fixed_version_id).freeze

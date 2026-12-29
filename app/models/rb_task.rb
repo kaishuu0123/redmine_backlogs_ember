@@ -79,7 +79,8 @@ class RbTask < Issue
       Rails.logger.warn("#{value} is wrong format for remaining hours.")
     end
 
-    sprint_start = story.fixed_version.becomes(RbSprint).sprint_start_date if story
+    # ストーリーがバックログにある場合は、スプリントがない
+    sprint_start = story.fixed_version&.becomes(RbSprint)&.sprint_start_date if story
     # スプリントが始まる前は、見積りも合わせて変える
     self.estimated_hours = remaining_hours if sprint_start.nil? || Date.today < sprint_start
     save

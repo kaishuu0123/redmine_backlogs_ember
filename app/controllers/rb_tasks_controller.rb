@@ -1,6 +1,8 @@
 class RbTasksController < RbApplicationController
   include RbCommonHelper
 
+  around_action :serialize_writes
+
   def create
     attribs = params.to_unsafe_h.except('project_id', 'tracker_id', 'id')
     parent = Issue.visible.find_by(:id => attribs['parent_issue_id'])
