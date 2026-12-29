@@ -1,0 +1,19 @@
+<% if issue.is_story? %>
+  <% story = RbStory.find(issue.id) %>
+  <tr>
+    <th><%= l(:field_story_points) %></th><td><%= story.points_display %></td>
+    <% unless issue.remaining_hours.nil? %>
+      <th><%= l(:field_remaining_hours) %></th><td><%= l_hours(issue.remaining_hours) %></td>
+    <% end %>
+  </tr>
+  <% if issue.release_id %>
+    <% release = RbRelease.find(issue.release_id) %>
+    <tr>
+      <th><%= l(:field_release) %></th><td><%= link_to(release.name, url_for(:controller => 'rb_releases', :action => 'show', :release_id => release)) %></td>
+      <th><%= l(:field_release_relationship) %></th><td><%= l("label_release_relationship_#{story.release_relationship}") %></td>
+    </tr>
+  <% end %>
+<% end %>
+<% if issue.is_task? %>
+  <tr><th><%= l(:field_remaining_hours) %></th><td><%= issue.remaining_hours %></td></tr>
+<% end %>

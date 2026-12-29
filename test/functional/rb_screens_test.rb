@@ -17,7 +17,7 @@ class RbScreensTest < Redmine::IntegrationTest
   def assert_page(path)
     get path
     assert_response :success, path
-    assert_no_match(/translation[_ ]missing|Backlogs error/i, response.body, path)
+    assert_nil response.body[/.{0,150}(translation[_ ]missing|Backlogs error).{0,200}/im], path
   end
 
   test 'releases screens' do

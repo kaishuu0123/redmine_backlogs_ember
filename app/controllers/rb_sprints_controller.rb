@@ -7,9 +7,6 @@ class RbSprintsController < RbApplicationController
 
   def create
     sprint = RbSprint.new(rb_sprint_params)
-
-    #share the sprint according to the global setting
-
     save_and_render(sprint)
   end
 

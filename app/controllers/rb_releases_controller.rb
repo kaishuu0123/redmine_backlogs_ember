@@ -34,11 +34,9 @@ class RbReleasesController < RbApplicationController
   end
 
   def edit
-    if request.post? and @release.update(release_params)
+    if request.post? && @release.update(release_params)
       flash[:notice] = l(:notice_successful_update)
       redirect_to :controller => 'rb_releases', :action => 'show', :release_id => @release
-#    else
-#      flash[:notice] = l(:notice_unsuccessful_update)
     end
   end
 

@@ -1,142 +1,47 @@
 class RbStory < Issue
   acts_as_list_with_gaps
-  RELEASE_RELATIONSHIP = %w(auto initial continued added)
+  RELEASE_RELATIONSHIP = %w(auto initial continued added).freeze
 
-  private
+  # プロジェクトのバックログ 1 つ分のストーリー。
+  # sprint を指定するとそのスプリント、release を指定するとそのリリース (スプリント未定のもの)、
+  # どちらもなければプロダクトバックログ (未完了のもの)
+  scope :backlog_scope, lambda { |options|
+    stories = where(:project_id => options[:project], :tracker_id => trackers)
 
-  def self.__find_options_normalize_option(option)
-    option = [option] if option && !option.is_a?(Array)
-    option = option.collect{|s| s.is_a?(Integer) ? s : s.id} if option
-  end
-
-  def self.__find_options_add_permissions(options)
-    permission = options.delete(:permission)
-    permission = false if permission.nil?
-
-    options[:conditions] ||= []
-    if permission
-      if Issue.respond_to? :visible_condition
-        visible = Issue.visible_condition(User.current, :project => project || Project.find(project_id))
-      else
-        visible = Project.allowed_to_condition(User.current, :view_issues)
-      end
-      Backlogs::ActiveRecord.add_condition(options, visible)
-    end
-  end
-
-  def self.__find_options_sprint_condition(project_id, sprint_ids)
-    ["
-      issues.project_id = ?
-      and tracker_id in (?)
-      and fixed_version_id IN (?)", project_id, self.trackers, sprint_ids]
-  end
-
-  def self.__find_options_release_condition(project_id, release_ids)
-    ["
-      issues.project_id = ?
-      and tracker_id in (?)
-      and fixed_version_id is NULL
-      and release_id in (?)", project_id, self.trackers, release_ids]
-  end
-
-  def self.__find_options_pbl_condition(project_id)
-    ["
-      issues.project_id = ?
-      and tracker_id in (?)
-      and release_id is NULL
-      and fixed_version_id is NULL
-      and is_closed = ?", project_id, self.trackers, false]
-  end
-
-  public
-
-  def self.find_options(options)
-    options = options.dup
-
-    project = options.delete(:project)
-    if project.nil?
-      project_id = nil
-    elsif project.is_a?(Integer)
-      project_id = project
-      project = nil
+    if options[:sprint]
+      stories.where(:fixed_version_id => options[:sprint]).includes(:project, :fixed_version)
+    elsif options[:release]
+      stories.where(:fixed_version_id => nil, :release_id => options[:release]).includes(:project, :release)
     else
-      project_id = project.id
+      stories.where(:fixed_version_id => nil, :release_id => nil,
+                    :status_id => IssueStatus.where(:is_closed => false)).includes(:project, :status)
     end
+  }
 
-    self.__find_options_add_permissions(options)
-
-    sprint_ids = self.__find_options_normalize_option(options.delete(:sprint))
-    release_ids = self.__find_options_normalize_option(options.delete(:release))
-
-    options[:joins] ||= []
-    options[:joins] [options[:joins]] unless options[:joins].is_a?(Array)
-    options[:joins] << :project
-    if sprint_ids
-      Backlogs::ActiveRecord.add_condition(options, self.__find_options_sprint_condition(project_id, sprint_ids))
-      options[:joins] << :fixed_version
-    elsif release_ids
-      Backlogs::ActiveRecord.add_condition(options, self.__find_options_release_condition(project_id, release_ids))
-      options[:joins] << :release
-    else #product backlog
-      Backlogs::ActiveRecord.add_condition(options, self.__find_options_pbl_condition(project_id))
-      options[:joins] << :status
-      options[:joins] << :project
-    end
-    #options
-    joins(options[:joins]).includes(options[:joins]).where(options[:conditions])
+  def self.backlog(project_id, sprint_id, release_id)
+    visible.order("#{table_name}.position").
+      backlog_scope(:project => project_id, :sprint => sprint_id, :release => release_id)
   end
 
-  scope :backlog_scope, lambda{|opts={}| self.find_options(opts) }
-
-  def list_with_gaps_options
-    {
-      :project => self.project_id,
-      :sprint => self.fixed_version_id,
-      :release => self.release_id
-    }
+  def self.product_backlog(project)
+    backlog(project.id, nil, nil)
   end
 
-  def self.backlog(project_id, sprint_id, release_id, options={})
-    self.visible.
-      order("#{self.table_name}.position").
-      backlog_scope(
-        options.merge({
-          :project => project_id,
-          :sprint => sprint_id,
-          :release => release_id
-      }))
+  def self.sprint_backlog(sprint)
+    backlog(sprint.project.id, sprint.id, nil)
   end
 
-  def self.product_backlog(project, limit=nil)
-    return RbStory.backlog(project.id, nil, nil, :limit => limit)
+  def self.release_backlog(release)
+    backlog(release.project.id, nil, release.id)
   end
 
-  def self.sprint_backlog(sprint, options={})
-    return RbStory.backlog(sprint.project.id, sprint.id, nil, options)
+  # 前後のストーリーを正しく扱うため、スプリントやリリースごとに問い合わせる
+  def self.backlogs_by_sprint(project, sprints)
+    sprints.map { |sprint| { :sprint => sprint, :stories => backlog(project.id, sprint.id, nil) } }
   end
 
-  def self.release_backlog(release, options={})
-    return RbStory.backlog(release.project.id, nil, release.id, options)
-  end
-
-  def self.backlogs_by_sprint(project, sprints, options={})
-    #make separate queries for each sprint to get higher/lower item right
-    return [] unless sprints
-    sprints.map do |s|
-      { :sprint => s,
-        :stories => RbStory.backlog(project.id, s.id, nil, options)
-      }
-    end
-  end
-
-  def self.backlogs_by_release(project, releases, options={})
-    #make separate queries for each release to get higher/lower item right
-    return [] unless releases
-    releases.map do |r|
-      { :release => r,
-        :stories => RbStory.backlog(project.id, nil, r.id, options)
-      }
-    end
+  def self.backlogs_by_release(project, releases)
+    releases.map { |release| { :release => release, :stories => backlog(project.id, nil, release.id) } }
   end
 
   def self.save_and_position(story, params)
@@ -146,108 +51,84 @@ class RbStory < Issue
 
     result = story.save
     story.position!(params)
-
-    return result
+    result
   end
 
+  # :type => :trackers ならトラッカー、:string ならカンマ区切りの ID、指定なしなら ID の配列
   def self.trackers(options = {})
-    # legacy
-    options = {:type => options} if options.is_a?(Symbol)
+    options = { :type => options } if options.is_a?(Symbol)
 
-    # somewhere early in the initialization process during first-time migration this gets called when the table doesn't yet exist
-    trackers = []
-    if has_settings_table
-      trackers = Backlogs.setting[:story_trackers]
-      trackers = [] if trackers.blank?
-    end
-
-    trackers = Tracker.where(:id => trackers).all
-    trackers = trackers & options[:project].trackers if options[:project]
-    trackers = trackers.sort_by { |t| [t.position] }
+    trackers = Tracker.where(:id => Backlogs.setting[:story_trackers].presence || []).to_a
+    trackers &= options[:project].trackers if options[:project]
+    trackers = trackers.sort_by(&:position)
 
     case options[:type]
-      when :trackers      then return trackers
-        when :array, nil  then return trackers.collect{|t| t.id}
-        when :string      then return trackers.collect{|t| t.id.to_s}.join(',')
-        else                   raise "Unexpected return type #{options[:type].inspect}"
+    when :trackers then trackers
+    when :array, nil then trackers.map(&:id)
+    when :string then trackers.map(&:id).join(',')
+    else raise ArgumentError, "Unexpected return type #{options[:type].inspect}"
     end
   end
 
   def self.trackers_include?(tracker_id)
-    tracker_ids = Backlogs.setting[:story_trackers] || []
-    tracker_ids = tracker_ids.map(&:to_i)
-    tracker_ids.include?(tracker_id.to_i)
+    Array(Backlogs.setting[:story_trackers]).map(&:to_i).include?(tracker_id.to_i)
   end
 
-  def self.has_settings_table
-    ActiveRecord::Base.connection.tables.include?('settings')
+  def list_with_gaps_options
+    { :project => project_id, :sprint => fixed_version_id, :release => release_id }
   end
 
   def tasks
-    return self.children
+    children
   end
 
-  def points_display(notsized='-')
-    # For reasons I have yet to uncover, activerecord will
-    # sometimes return numbers as Fixnums that lack the nil?
-    # method. Comparing to nil should be safe.
-    return notsized if story_points == nil || story_points.blank?
-    return 'S' if story_points == 0
-    return story_points.to_s
+  def points_display(notsized = '-')
+    return notsized if story_points.blank?
+
+    story_points == 0 ? 'S' : story_points.to_s
   end
 
   def update_and_position(params)
     params['prev'] = params.delete('prev_id') if params.include?('prev_id')
     params['next'] = params.delete('next_id') if params.include?('next_id')
-    self.position!(params)
+    position!(params)
 
-    # lft and rgt fields are handled by acts_as_nested_set
-    attribs = params.select{|k,v| !['prev', 'id', 'project_id', 'lft', 'rgt'].include?(k) && RbStory.column_names.include?(k) }
-    attribs = attribs.to_enum.to_h
+    # lft と rgt は acts_as_nested_set が扱う
+    attribs = params.select { |k, _v| !['prev', 'id', 'project_id', 'lft', 'rgt'].include?(k) && RbStory.column_names.include?(k) }
 
-    return self.journalized_update_attributes attribs
+    journalized_update_attributes(attribs.to_enum.to_h)
   end
 
   def position!(params)
     if params.include?('prev')
-      if params['prev'].blank?
-        self.move_to_top # move after 'prev'. Meaning no prev, we go at top
-      else
-        self.move_after(RbStory.find(params['prev']))
-      end
+      # prev の後ろに置く。prev がなければ先頭
+      params['prev'].blank? ? move_to_top : move_after(RbStory.find(params['prev']))
     elsif params.include?('next')
-      if params['next'].blank?
-        self.move_to_bottom
-      else
-        self.move_before(RbStory.find(params['next']))
-      end
+      params['next'].blank? ? move_to_bottom : move_before(RbStory.find(params['next']))
     end
   end
-
 
   # タスクがすべて完了したら、ストーリーを指定のステータスにする。
   # 以前の「ゆるく反映」(loose) の設定が残っている環境も、この動きにする
   def story_follow_task_state
-    return unless %w(close loose).include?(Setting.plugin_redmine_backlogs_ember[:story_follow_task_status])
-    return if self.status.is_closed?
+    return unless %w(close loose).include?(Backlogs.setting[:story_follow_task_status])
+    return if status.is_closed?
 
-    status_id = Setting.plugin_redmine_backlogs_ember[:story_close_status_id].to_i
+    status_id = Backlogs.setting[:story_close_status_id].to_i
     return if status_id == 0
 
-    self.reload # we might be stale at this point
-    return unless tasks.all? { |task| task.status.is_closed? }
+    reload # we might be stale at this point
+    return unless tasks.all?(&:closed?)
 
-    self.journalized_update_attributes :status_id => status_id # no need to position
+    journalized_update_attributes(:status_id => status_id) # no need to position
   end
 
+  # 子のタスクには、自分をストーリーとして覚えさせる。戻り値は relation のまま返す
   def descendants(*args)
-    descendants = super
-    descendants.each do |issue|
-      next unless issue.is_task?
-      if self.id == (issue.parent_id || issue.parent_issue_id)
-        issue.instance_variable_set(:@rb_story, self)
-      end
+    relation = super
+    relation.each do |issue|
+      issue.instance_variable_set(:@rb_story, self) if issue.is_task? && id == (issue.parent_id || issue.parent_issue_id)
     end
-    descendants
+    relation
   end
 end

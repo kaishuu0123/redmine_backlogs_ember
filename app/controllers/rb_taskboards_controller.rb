@@ -62,7 +62,6 @@ class RbTaskboardsController < RbApplicationController
   end
 
   def sprint_links
-    links = [{ :label => l(:label_backlogs), :url => rbx_path('master_backlog', @project.identifier) }]
-    links
+    [{ :label => l(:label_backlogs), :url => rbx_path('master_backlog', @project.identifier) }]
   end
 end

@@ -1,20 +1,10 @@
+# <% %> で書けるようにする、フォームのヘルパー
 module RbFormHelper
-
-  def rb_form_for(*args, &proc)
-    form_string = form_for(*args, &proc)
-    concat(form_string)
+  def rb_labelled_fields_for(*args, &block)
+    concat(labelled_fields_for(*args, &block))
   end
 
-  # Streamline the difference between <%=  %> and <%  %>
-  def rb_labelled_fields_for(*args, &proc)
-    fields_string = labelled_fields_for(*args, &proc)
-    concat(fields_string)
+  def rb_labelled_form_for(*args, &block)
+    concat(labelled_form_for(*args, &block))
   end
-
-  # Streamline the difference between <%=  %> and <%  %>
-  def rb_labelled_form_for(*args, &proc)
-    form_string = labelled_form_for(*args, &proc)
-    concat(form_string)
-  end
-
 end

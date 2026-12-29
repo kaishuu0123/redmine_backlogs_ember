@@ -1,9 +1,9 @@
 module BacklogsVersionPatch
-    def self.included(base) # :nodoc:
-      base.class_eval do
-        include Backlogs::ActiveRecord::Attributes
-      end
-    end
+  extend ActiveSupport::Concern
+
+  included do
+    include Backlogs::ActiveRecord::Attributes
+  end
 end
 
-Version.send(:include, BacklogsVersionPatch) unless Version.included_modules.include? BacklogsVersionPatch
+Version.include(BacklogsVersionPatch)

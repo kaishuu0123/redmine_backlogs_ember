@@ -1,0 +1,9 @@
+<div class="rb-velocity">
+  <h3><%= l(:label_velocity) %></h3>
+  <p><strong><%= velocity %> pt</strong><br /><%= l(:text_rb_velocity, :count => rows.size) %></p>
+  <ul>
+    <% rows.each do |sprint, points| %>
+      <li><%= link_to(sprint.name, version_path(sprint.id)) %> <%= points %> pt</li>
+    <% end %>
+  </ul>
+</div>

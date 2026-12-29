@@ -1,29 +1,20 @@
-
 module BacklogsMyControllerPatch
-    def self.included(base) # :nodoc:
-      base.extend(ClassMethods)
-      base.send(:include, InstanceMethods)
+  extend ActiveSupport::Concern
 
-      base.class_eval do
-        after_action :save_backlogs_preferences, :only => [:account]
-      end
-    end
+  included do
+    after_action :save_backlogs_preferences, :only => :account
+  end
 
-    module ClassMethods
-    end
+  def save_backlogs_preferences
+    return unless request.put? && flash[:notice] == l(:notice_account_updated)
 
-    module InstanceMethods
-      def save_backlogs_preferences
-        if request.put? && flash[:notice] == l(:notice_account_updated)
-          color = (params[:backlogs] ? params[:backlogs][:task_color] : '').to_s
-          if color == '' || color.match(/^#[A-Fa-f0-9]{6}$/)
-            User.current.backlogs_preference[:task_color] = color
-          else
-            flash[:notice] = "Invalid task color code #{color}"
-          end
-        end
-      end
+    color = params.dig(:backlogs, :task_color).to_s
+    if color.empty? || color.match?(/^#\h{6}$/)
+      User.current.backlogs_preference[:task_color] = color
+    else
+      flash[:notice] = "Invalid task color code #{color}"
     end
+  end
 end
 
-MyController.send(:include, BacklogsMyControllerPatch) unless MyController.included_modules.include? BacklogsMyControllerPatch
+MyController.include(BacklogsMyControllerPatch)

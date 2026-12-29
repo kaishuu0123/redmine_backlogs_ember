@@ -1,141 +1,112 @@
-
 module BacklogsIssuePatch
-    def self.included(base) # :nodoc:
-      base.extend(ClassMethods)
-      base.send(:include, InstanceMethods)
+  extend ActiveSupport::Concern
 
-      base.class_eval do
+  included do
+    belongs_to :release, :class_name => 'RbRelease', :foreign_key => 'release_id', :optional => true
 
-        belongs_to :release, :class_name => 'RbRelease', :foreign_key => 'release_id', optional: true
+    acts_as_list_with_gaps
 
-        acts_as_list_with_gaps
+    validates :release_relationship, :inclusion => { :in => RbStory::RELEASE_RELATIONSHIP }
 
+    safe_attributes 'story_points', 'position', 'remaining_hours', 'release_id', 'release_relationship'
 
-        validates_inclusion_of :release_relationship, :in => RbStory::RELEASE_RELATIONSHIP
+    before_save :backlogs_before_save
+    after_save :backlogs_after_save
 
-        safe_attributes 'story_points', 'position', 'remaining_hours', 'release_id', 'release_relationship'
+    include Backlogs::ActiveRecord::Attributes
+  end
 
-        before_save :backlogs_before_save
-        after_save  :backlogs_after_save
+  def is_story?
+    RbStory.trackers_include?(tracker_id)
+  end
 
-        include Backlogs::ActiveRecord::Attributes
-      end
-    end
+  def is_task?
+    RbTask.tracker?(tracker_id)
+  end
 
-    module ClassMethods
-    end
+  def backlogs_issue_type
+    return 'story' if is_story?
 
-    module InstanceMethods
-      def is_story?
-        RbStory.trackers_include?(tracker_id)
-      end
+    is_task? ? 'task' : ''
+  end
 
-      def is_task?
-        RbTask.tracker?(tracker_id)
-      end
+  # このチケットが属するストーリー (祖先のうちいちばん近いストーリー)
+  def story
+    @rb_story ||= new_record? ? story_of_new_issue : nearest_story_ancestor
+  end
 
-      def backlogs_issue_type
-        return "story" if self.is_story?
-        return "task" if self.is_task?
-        ""
-      end
+  def assignable_releases
+    project.releases
+  end
 
-      def story
-        if @rb_story.nil?
-          if self.new_record?
-            parent_id = self.parent_id
-            parent_id = nil if parent_id.blank?
-            parent = parent_id ? Issue.find(parent_id) : nil
+  def release_id=(rid)
+    self.release = nil
+    write_attribute(:release_id, rid)
+  end
 
-            if parent.nil?
-              @rb_story = nil
-            elsif parent.is_story?
-              @rb_story = parent.becomes(RbStory)
+  private
+
+  def story_of_new_issue
+    parent = parent_id.present? ? Issue.find(parent_id) : nil
+    return if parent.nil?
+
+    parent.is_story? ? parent.becomes(RbStory) : parent.story
+  end
+
+  def nearest_story_ancestor
+    Issue.where(:root_id => root_id, :tracker_id => RbStory.trackers).
+      where('lft < ? and rgt > ?', lft, rgt).
+      order(:lft => :desc).first&.becomes(RbStory)
+  end
+
+  def backlogs_before_save
+    prepare_task_values if Backlogs.configured?(project) && (is_task? || story)
+    self.remaining_hours = leaves.sum('COALESCE(remaining_hours, 0)').to_f unless leaves.empty?
+
+    move_to_top if position.blank? || (@copied_from.present? && @copied_from.position == position)
+
+    # scrub position from the journal by copying the new value to the old
+    @attributes_before_change['position'] = position if @attributes_before_change
+  end
+
+  def prepare_task_values
+    self.remaining_hours = estimated_hours if remaining_hours.blank?
+    self.estimated_hours = remaining_hours if estimated_hours.blank?
+
+    self.remaining_hours = 0 if status.backlog_is?(:success, tracker)
+
+    self.fixed_version = story.fixed_version if story
+    self.start_date = Date.today if start_date.blank? && status_id != tracker.default_status.id
+  end
+
+  def backlogs_after_save
+    [parent_id, parent_id_was].compact.uniq.each { |pid| update_remaining_hours_of(Issue.find(pid)) }
+
+    move_tasks_with_story if Backlogs.configured?(project) && is_story?
+  end
+
+  def update_remaining_hours_of(issue)
+    hours = issue.leaves.sum('COALESCE(remaining_hours, 0)').to_f
+    issue.update_attribute(:remaining_hours, hours) if hours != issue.remaining_hours
+  end
+
+  # ストーリーの下のタスクを、同じスプリントとタスク用トラッカーにそろえる
+  def move_tasks_with_story
+    # Issue の update_parent が呼ばれて繰り返さないように、コールバックを通さずに更新する。
+    # PostgreSQL は "? is NULL" の型を推定できないため、条件は Ruby 側で組み立てる
+    moved = if fixed_version_id.nil?
+              ['fixed_version_id is not NULL or tracker_id <> ?', RbTask.tracker]
             else
-              @rb_story = parent.story
+              ['fixed_version_id is NULL or fixed_version_id <> ? or tracker_id <> ?', fixed_version_id, RbTask.tracker]
             end
-          else
-            @rb_story = Issue.where("root_id = ? and lft < ? and rgt > ? and tracker_id in (?)", root_id, lft, rgt, RbStory.trackers)
-                              .order('lft DESC').first
-            @rb_story = @rb_story.becomes(RbStory) if @rb_story
-          end
-        end
-        return @rb_story
-      end
+    ids = RbTask.where(:root_id => root_id).where('lft > ? and rgt < ?', lft, rgt).where(moved).ids
+    return if ids.empty?
 
-      def backlogs_before_save
-        if Backlogs.configured?(project)
-          if (self.is_task? || self.story)
-            self.remaining_hours = self.estimated_hours if self.remaining_hours.blank?
-            self.estimated_hours = self.remaining_hours if self.estimated_hours.blank?
-
-            self.remaining_hours = 0 if self.status.backlog_is?(:success, self.tracker)
-
-            self.fixed_version = self.story.fixed_version if self.story
-            self.start_date = Date.today if self.start_date.blank? && self.status_id != self.tracker.default_status.id
-
-            self.tracker = Tracker.find(self.tracker_id) unless self.tracker_id == RbTask.tracker
-          end
-        end
-        self.remaining_hours = self.leaves.sum("COALESCE(remaining_hours, 0)").to_f unless self.leaves.empty?
-
-        self.move_to_top if self.position.blank? || (@copied_from.present? && @copied_from.position == self.position)
-
-        # scrub position from the journal by copying the new value to the old
-        @attributes_before_change['position'] = self.position if @attributes_before_change
-
-        @backlogs_new_record = self.new_record?
-
-        return true
-      end
-
-      def backlogs_after_save
-        [self.parent_id, self.parent_id_was].compact.uniq.each{|pid|
-          p = Issue.find(pid)
-          r = p.leaves.sum("COALESCE(remaining_hours, 0)").to_f
-          if r != p.remaining_hours
-            p.update_attribute(:remaining_hours, r)
-          end
-        }
-
-        return unless Backlogs.configured?(self.project)
-
-        if self.is_story?
-          # raw sql and manual journal here because not
-          # doing so causes an update loop when Issue calls
-          # update_parent :<
-          # PostgreSQL は "? is NULL" の型を推定できないため、条件は Ruby 側で組み立てる
-          moved = if self.fixed_version_id.nil?
-                    ["fixed_version_id is not NULL or tracker_id <> ?", RbTask.tracker]
-                  else
-                    ["fixed_version_id is NULL or fixed_version_id <> ? or tracker_id <> ?", self.fixed_version_id, RbTask.tracker]
-                  end
-          tasklist = RbTask.where("root_id=? and lft>? and rgt<?", self.root_id, self.lft, self.rgt).where(moved).to_a
-          if tasklist.size > 0
-            task_ids = '(' + tasklist.collect{|task| self.class.connection.quote(task.id)}.join(',') + ')'
-            self.class.connection.execute("update issues set
-                                updated_on = #{self.class.connection.quote(self.updated_on)}, fixed_version_id = #{self.class.connection.quote(self.fixed_version_id)}, tracker_id = #{RbTask.tracker}
-                                where id in #{task_ids}")
-          end
-        end
-      end
-
-      def assignable_releases
-        project.releases
-      end
-
-      def release_id=(rid)
-        self.release = nil
-        write_attribute(:release_id, rid)
-      end
-#      def self.by_version(project)
-#        count_and_group_by(:project => project,
-#                           :field => 'release_id',
-#                           :joins => RbRelease.table_name)
-#      end
-
-
-    end
+    # ハッシュで渡すと lock_version が増えるので、SQL の形で渡す
+    Issue.unscoped.where(:id => ids).update_all(
+      ['updated_on = ?, fixed_version_id = ?, tracker_id = ?', updated_on, fixed_version_id, RbTask.tracker]
+    )
+  end
 end
 
-Issue.send(:include, BacklogsIssuePatch) unless Issue.included_modules.include? BacklogsIssuePatch
+Issue.include(BacklogsIssuePatch)

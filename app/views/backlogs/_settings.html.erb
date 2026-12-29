@@ -40,19 +40,13 @@
 <% if BacklogsLegacyId.pending? %>
   <%= render :template => 'backlogs/take_over_required' %>
 <% end %>
-<div>Redmine version <%= Backlogs.platform_support %></div>
+<div>Redmine version <%= Redmine::VERSION %></div>
 <% if !Backlogs.configured? %>
   <fieldset>
     <legend>Backlogs was not properly set up</legend>
     <%- if !Backlogs.migrated? %>
       <p>Plugin migrations have not been executed</p>
     <%- end %>
-    <table>
-      <tr><th>Gem</th><th>Installed</th></tr>
-      <% Backlogs.gems.each_pair do |gem, installed| %>
-        <tr><td><%= h gem %></td><td class="<%= installed ? 'ok' : 'error' %>"><%= installed ? 'yes' : 'no' %></td></tr>
-      <% end %>
-    </table>
     <table>
       <tr><th colspan="2">Trackers</th></tr>
       <% Backlogs.trackers.each_pair do |tracker, ok| %>

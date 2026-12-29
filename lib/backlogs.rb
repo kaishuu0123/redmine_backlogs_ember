@@ -1,149 +1,48 @@
 module Backlogs
-  def version
-    Redmine::Plugin.find(:redmine_backlogs_ember).version
-  end
-  module_function :version
-
-  # 対応バージョンは init.rb の requires_redmine で検査する。設定画面の表示用。
-  def platform_support(raise_error = false)
-    "#{Redmine::VERSION}. You are running backlogs #{version}"
-  end
-  module_function :platform_support
-
-  def gems
-    installed = {'nokogiri' => false, 'icalendar' => false}
-    installed.keys.each{|gem|
-      begin
-        require gem
-        installed[gem] = true
-      rescue LoadError
-      end
-    }
-    return installed
-  end
-  module_function :gems
-
-  def trackers
-    return {:task => !!Tracker.find_by_id(RbTask.tracker), :story => !RbStory.trackers.empty?, :default_priority => !IssuePriority.default.nil?}
-  end
-  module_function :trackers
-
-  def migrated?
-    available = Dir[File.join(File.dirname(__FILE__), '../db/migrate/*.rb')].collect{|m| Integer(File.basename(m).split('_')[0].gsub(/^0+/, ''))}.sort
-    return true if available.size == 0
-    available = available[-1]
-
-    ran = Setting.connection.select_values("select version from schema_migrations where version like '%-redmine_backlogs_ember'").map{|v|
-      Integer(v.split('-')[0], 10)
-    }
-    return false if ran.size == 0
-    ran = ran.sort[-1]
-
-    return ran >= available
-  end
-  module_function :migrated?
-
-  def configured?(project=nil)
-    return false if Backlogs.gems.values.reject{|installed| installed}.size > 0
-    return false if Backlogs.trackers.values.reject{|configured| configured}.size > 0
-    return false unless Backlogs.migrated?
-    return false unless project.nil? || project.enabled_module_names.include?("backlogs")
-    return true
-  end
-  module_function :configured?
-
-  class SettingsProxy
-    include Singleton
-
-    def [](key)
-      key = key.intern if key.is_a?(String)
-      settings = safe_load
-      # add alternate loading because settings loading on ruby 1.9.3 seems to sometimes convert keys to strings on save.
-      return settings[key] || settings[key.to_s]
-    end
-
-    def []=(key, value)
-      key = key.intern if key.is_a?(String)
-      settings = safe_load
-      settings[key] = value
-      Setting.plugin_redmine_backlogs_ember = settings
-    end
-
-    def to_h
-      h = safe_load
-      h.freeze
-      h
-    end
-
-    private
-
-    def safe_load
-      # At the first migration, the settings table will not exist
-      return {} unless Setting.table_exists?
-
-      settings = Setting.plugin_redmine_backlogs_ember.dup
-      if settings.is_a?(String)
-        Rails.logger.error "Unable to load settings"
-        return {}
-      end
-      settings
-    end
-  end
-
-  def setting
-    SettingsProxy.instance
-  end
-  module_function :setting
-
   # 種別の色の初期値 (トラッカー ID を 8 で割った余りで選ぶ)
   TRACKER_COLORS = %w(#667085 #d92d20 #2e6fdb #079455 #dc6803 #7a5af8 #0e9384 #c11574).freeze
 
+  def self.version
+    Redmine::Plugin.find(:redmine_backlogs_ember).version
+  end
+
+  def self.setting
+    SettingsProxy.instance
+  end
+
+  def self.settings
+    setting.to_h
+  end
+
+  # 使い始めるのに必要な設定ができているか
+  def self.trackers
+    {
+      :task => Tracker.exists?(:id => RbTask.tracker),
+      :story => !RbStory.trackers.empty?,
+      :default_priority => !IssuePriority.default.nil?
+    }
+  end
+
+  def self.migrated?
+    available = Dir[File.join(__dir__, '../db/migrate/*.rb')].map { |path| File.basename(path).to_i }.max
+    return true unless available
+
+    ran = Setting.connection.select_values("select version from schema_migrations where version like '%-redmine_backlogs_ember'").
+      map(&:to_i).max
+
+    !ran.nil? && ran >= available
+  end
+
+  def self.configured?(project = nil)
+    return false unless trackers.values.all?
+    return false unless migrated?
+
+    project.nil? || project.module_enabled?('backlogs')
+  end
+
   # 設定画面で指定した色。未指定や不正な値の場合は初期値
-  def tracker_color(tracker_id)
+  def self.tracker_color(tracker_id)
     color = (setting[:tracker_colors] || {})[tracker_id.to_s].to_s
     color.match?(/\A#\h{6}\z/) ? color : TRACKER_COLORS[tracker_id.to_i % TRACKER_COLORS.size]
   end
-  module_function :tracker_color
-  def settings
-    SettingsProxy.instance.to_h
-  end
-  module_function :settings
-  class RbERB
-    def initialize(s)
-      @sql = ERB.new(s)
-    end
-    def to_s
-      return @sql.result
-    end
-  end
-
-  # 終了したスプリントから求めるベロシティ
-  class Statistics
-    # ベロシティの平均に使うスプリントの数
-    VELOCITY_SPRINTS = 5
-
-    def initialize(project)
-      @project = project
-    end
-
-    # 終了日を過ぎた直近のスプリント (新しい順)
-    def past_sprints
-      @past_sprints ||= RbSprint.where("project_id = ? and not(effective_date is null or sprint_start_date is null) and effective_date < ?", @project.id, Date.today)
-        .order("effective_date desc")
-        .limit(VELOCITY_SPRINTS).to_a
-    end
-
-    # そのスプリントのストーリーのうち、完了したもののポイント。
-    # 終了日より後に完了しても、スプリントに残っていれば数える。
-    def accepted_points(sprint)
-      done = IssueStatus.where(:is_closed => true, :default_done_ratio => [nil, 100])
-      RbStory.where(:fixed_version_id => sprint.id, :tracker_id => RbStory.trackers, :status_id => done).sum(:story_points).to_f
-    end
-
-    def velocity
-      return nil if past_sprints.empty?
-      past_sprints.sum { |sprint| accepted_points(sprint) } / past_sprints.size
-    end
-  end
-
 end

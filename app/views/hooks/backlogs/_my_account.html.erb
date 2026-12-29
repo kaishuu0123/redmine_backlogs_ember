@@ -1,0 +1,8 @@
+<% # 本体の fieldset を閉じて、Backlogs の欄を足す (閉じタグは本体側が出す) %>
+</fieldset>
+<fieldset class="box tabular">
+  <h3><%= l(:label_backlogs) %></h3>
+  <p>
+    <%= label(:backlogs, l(:field_task_color)) %>
+    <%= text_field(:backlogs, :task_color, :value => user.backlogs_preference[:task_color]) %>
+  </p>

@@ -1,36 +1,19 @@
-
 module BacklogsIssueStatusPatch
-    def self.included(base) # :nodoc:
-      base.extend(ClassMethods)
-      base.send(:include, InstanceMethods)
-    end
+  STATES = [:success, :failure, :new, :in_progress].freeze
 
-    module ClassMethods
-    end
+  # ステータスを 4 つの状態に分ける
+  def backlog(tracker)
+    return default_done_ratio.nil? || default_done_ratio == 100 ? :success : :failure if is_closed?
 
-    module InstanceMethods
-      def backlog(tracker=nil)
-        unless tracker
-          Rails.logger.warn("IssueStatus.backlog called without parameter")
-          begin 5 / 0; rescue => e; Rails.logger.warn e; Rails.logger.warn e.backtrace.join("\n"); end
-        end
-        if tracker
-          is_default = tracker.default_status_id == id
-        else
-          is_default = is_default?
-        end
-        return :success if is_closed? && (default_done_ratio.nil? || default_done_ratio == 100)
-        return :failure if is_closed?
-        return :new if is_default || default_done_ratio == 0
-        return :in_progress
-      end
+    tracker.default_status_id == id || default_done_ratio == 0 ? :new : :in_progress
+  end
 
-      def backlog_is?(states, tracker=nil)
-        states = [states] unless states.is_a?(Array)
-        raise "Not a valid state set #{states.inspect}" unless (states - [:success, :failure, :new, :in_progress]) == []
-        return states.include?(backlog(tracker))
-      end
-    end
+  def backlog_is?(states, tracker)
+    states = Array(states)
+    raise ArgumentError, "Not a valid state set #{states.inspect}" unless (states - STATES).empty?
+
+    states.include?(backlog(tracker))
+  end
 end
 
-IssueStatus.send(:include, BacklogsIssueStatusPatch) unless IssueStatus.included_modules.include? BacklogsIssueStatusPatch
+IssueStatus.include(BacklogsIssueStatusPatch)
