@@ -65,7 +65,7 @@ Redmine を再起動したら、使い始める前に次の設定をします。
 ## ドキュメント
 
 - [redmine_backlogs からの移行](docs/upgrade_ja.md)
-- [作り直しで外した機能](docs/removed-features_ja.md)
+- [作り直しで落とした機能](docs/removed-features_ja.md)
 - [開発、テスト、検証したバージョン](docs/development_ja.md)
 
 ## 作者
