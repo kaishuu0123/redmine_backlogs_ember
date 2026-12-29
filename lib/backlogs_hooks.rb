@@ -240,8 +240,12 @@ module BacklogsHooks
       mode, id = value.to_s.match(/\A(open|all):(\d+)\z/)&.captures
       return unless mode
 
-      tasks = RbStory.find(id).tasks
-      tasks = tasks.reject { |task| task.reload.closed? } if mode == 'open'
+      story = RbStory.visible.find_by(:id => id)
+      return unless story
+
+      # 見えないタスクや、作れないプロジェクトへの複製はしない
+      tasks = story.tasks.visible.to_a.select { |task| User.current.allowed_to?(:add_issues, task.project) }
+      tasks.reject! { |task| task.reload.closed? } if mode == 'open'
 
       tasks.each do |task|
         copy = Issue.new

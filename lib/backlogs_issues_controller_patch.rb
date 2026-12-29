@@ -32,7 +32,9 @@ module BacklogsIssuesControllerPatch
 
   def add_backlogs_fields_to_json
     callback = (request.params[:callback] || request.params[:jsonp]).to_s.gsub(/[^a-zA-Z0-9_]/, '')
-    body = JSON.parse(callback.present? ? response.body.sub("#{callback}(", '').chop : response.body)
+    # JSONP が無効な設定では、callback を指定してもただの JSON が返る
+    wrapped = callback.present? && response.body.start_with?("#{callback}(")
+    body = JSON.parse(wrapped ? response.body.delete_prefix("#{callback}(").chop : response.body)
     story_trackers = RbStory.trackers
 
     (body['issues'] || [body['issue']]).each do |issue|
@@ -43,7 +45,7 @@ module BacklogsIssuesControllerPatch
       issue['release'] = { :release => { :id => story.release_id, :name => story.release.name } } if story.release
     end
 
-    response.body = callback.present? ? "#{callback}(#{body.to_json})" : body.to_json
+    response.body = wrapped ? "#{callback}(#{body.to_json})" : body.to_json
   end
 end
 
