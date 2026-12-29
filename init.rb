@@ -5,7 +5,7 @@ Redmine::Plugin.register :redmine_backlogs_ember do
   name 'Redmine Backlogs Ember'
   author 'kaishuu0123'
   description 'A plugin for agile teams'
-  version 'v1.0.0'
+  version 'v1.0.1'
 
   settings :default => {
                          :story_trackers            => nil,
