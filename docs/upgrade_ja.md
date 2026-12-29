@@ -31,7 +31,29 @@ Redmine 2.6.10 (MariaDB 10.5) の実データを、Redmine 7.0 へ移行でき�
 
 Redmine はプラグインの migration の実行記録を `49-redmine_backlogs` のようにプラグイン ID 付きで保存し、設定も `plugin_redmine_backlogs` という名前で保存します。ID が変わったままでは未導入とみなされ、migration が最初からやり直しになります。`redmine:backlogs:take_over` は、この記録と設定の名前を新しい ID に書き換えるコマンドです。チケットなどのデータは変更しません。引き継ぐものがなければ何もしないので、何度実行しても問題ありません。
 
-### 本体の migration の前に確認すること
+### 手順
+
+1. 移行元の DB と添付ファイルをバックアップします。以降はその複製に対して作業してください。
+2. Redmine 6.1 または 7.0 を用意し、本体の手順に従って DB を復元します。旧版からの本体の migration が成功することは、このプラグインとは別に確認が必要です。
+3. MySQL / MariaDB で文字コードが `utf8` (`utf8mb3`) の場合は、ここで `utf8mb4` へ変換します ([文字コード](#文字コード-mysql--mariadb))。本体の `db:migrate` より前に行います。
+4. 本体のテーブルと名前が衝突する、旧プラグインのテーブルがないか確認します ([テーブル名の衝突](#テーブル名の衝突))。
+5. 旧プラグインの `plugins/redmine_backlogs` を取り除き、このプラグインを `plugins/redmine_backlogs_ember` に配置します (ディレクトリ名は固定です)。両方を同時には置けません。旧プラグインが残っていると、起動や `bundle install` が理由を示して止まります。`take_over` に旧プラグインのファイルは必要ありません (DB の記録だけを使います)。
+6. 次を実行します。
+
+       bundle install
+       bin/rails db:migrate RAILS_ENV=production
+       bin/rails redmine:backlogs:take_over RAILS_ENV=production
+       bin/rails redmine:plugins:migrate RAILS_ENV=production
+       bin/rails assets:precompile RAILS_ENV=production   # 本体の運用手順に合わせて
+
+   `take_over` を忘れた場合、`redmine:plugins:migrate` は何も変更せずに止まり、実行するコマンドを表示します。引き継いだ後は旧プラグインに戻せません (戻すには DB のバックアップが必要です)。
+
+   プラグインで追加される migration は 050 (履歴カラムの拡張)、051 (`issues.position` の既定値を 0 に設定)、052 (履歴テーブルの削除) です。
+7. Redmine を再起動し、管理 > プラグイン > 設定 でストーリー / タスクのトラッカーを確認して保存します。
+8. 管理 > ロールと権限 で Backlogs の権限を確認します。
+9. 動作確認: バックログの並び順、スプリントの所属、ストーリーポイント、ロードマップのベロシティ。
+
+### 手順の補足
 
 #### テーブル名の衝突
 
@@ -47,7 +69,7 @@ Redmine はプラグインの migration の実行記録を `49-redmine_backlogs`
 
 `utf8` (`utf8mb3`) のテーブルには、絵文字などの 4 バイト文字を保存できず、エラーになります。移行に合わせて `utf8mb4` へ変換してください。
 
-    -- 現状の確認
+    -- 現状の確認 (以下の redmine は、自分の DB 名に置き換える)
     select table_collation, count(*) from information_schema.tables where table_schema = 'redmine' group by 1;
 
     -- 変換用の SQL を作る (出力された文を実行する)
@@ -56,25 +78,3 @@ Redmine はプラグインの migration の実行記録を `49-redmine_backlogs`
     alter database redmine character set utf8mb4 collate utf8mb4_general_ci;
 
 あわせて `config/database.yml` に `encoding: utf8mb4` を指定します。接続側が `utf8` のままだと、変換してもエラーになります。
-
-### 手順
-
-1. 移行元の DB と添付ファイルをバックアップします。以降はその複製に対して作業してください。
-2. Redmine 6.1 または 7.0 を用意し、本体の手順に従って DB を復元します。
-   - 旧版からの本体の migration が成功することは、このプラグインとは別に確認が必要です。
-   - MySQL の文字コードが `utf8` (utf8mb3) の場合は、本体の手順に従って `utf8mb4` へ変換してください。
-3. 旧プラグインの `plugins/redmine_backlogs` を取り除き、このプラグインを `plugins/redmine_backlogs_ember` に配置します (ディレクトリ名は固定です)。両方を同時には置けません。旧プラグインが残っていると、起動や `bundle install` が理由を示して止まります。`take_over` に旧プラグインのファイルは必要ありません (DB の記録だけを使います)。
-4. 次を実行します。
-
-       bundle install
-       bin/rails db:migrate RAILS_ENV=production
-       bin/rails redmine:backlogs:take_over RAILS_ENV=production
-       bin/rails redmine:plugins:migrate RAILS_ENV=production
-       bin/rails assets:precompile RAILS_ENV=production   # 本体の運用手順に合わせて
-
-   `take_over` を忘れた場合、`redmine:plugins:migrate` は何も変更せずに止まり、実行するコマンドを表示します。引き継いだ後は旧プラグインに戻せません (戻すには DB のバックアップが必要です)。
-
-   プラグインで追加される migration は 050 (履歴カラムの拡張)、051 (`issues.position` の既定値を 0 に設定)、052 (履歴テーブルの削除) です。
-5. Redmine を再起動し、管理 > プラグイン > 設定 でストーリー / タスクのトラッカーを確認して保存します。
-6. 管理 > ロールと権限 で Backlogs の権限を確認します。
-7. 動作確認: バックログの並び順、スプリントの所属、ストーリーポイント、ロードマップのベロシティ。

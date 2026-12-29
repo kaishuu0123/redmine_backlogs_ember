@@ -31,7 +31,29 @@ Real data from Redmine 2.6.10 (MariaDB 10.5) has been migrated to Redmine 7.0 on
 
 Redmine records which plugin migrations have run together with the plugin ID (such as `49-redmine_backlogs`), and stores the settings as `plugin_redmine_backlogs`. With the new ID and nothing else, Redmine would treat the plugin as never installed and run every migration again. `redmine:backlogs:take_over` renames these records and the settings to the new ID. It does not change issues or other data. It does nothing when there is nothing to take over, so it is safe to run more than once.
 
-### Check before running Redmine's migrations
+### Steps
+
+1. Back up the database and the attachment files. Work on a copy from here on.
+2. Set up Redmine 6.1 or 7.0 and restore the database following Redmine's own instructions. Whether Redmine's own migrations from your old version succeed has to be checked separately from this plugin.
+3. On MySQL / MariaDB, if the character set is `utf8` (`utf8mb3`), convert it to `utf8mb4` now ([character set](#character-set-mysql--mariadb)), before Redmine's `db:migrate`.
+4. Check for tables of old plugins whose names clash with tables of Redmine itself ([table name clashes](#table-name-clashes)).
+5. Remove the old `plugins/redmine_backlogs` and put this plugin in `plugins/redmine_backlogs_ember` (the directory name is fixed). The two cannot be installed together; while the old one is there, startup and `bundle install` stop with a message saying so. `take_over` does not need the old plugin files (it only reads the records in the database).
+6. Run:
+
+       bundle install
+       bin/rails db:migrate RAILS_ENV=production
+       bin/rails redmine:backlogs:take_over RAILS_ENV=production
+       bin/rails redmine:plugins:migrate RAILS_ENV=production
+       bin/rails assets:precompile RAILS_ENV=production   # as your Redmine setup requires
+
+   If you forget `take_over`, `redmine:plugins:migrate` stops without changing anything and prints the command to run. After taking over you cannot go back to the old plugin (restore the database backup to do so).
+
+   The migrations added by this plugin are 050 (widen the history column), 051 (default `issues.position` to 0) and 052 (drop the history tables).
+7. Restart Redmine, then check and save the story / task trackers in Administration > Plugins > Configure.
+8. Check the Backlogs permissions in Administration > Roles and permissions.
+9. Verify the backlog order, sprint membership, story points and the velocity on the roadmap.
+
+### Details of the steps
 
 #### Table name clashes
 
@@ -47,7 +69,7 @@ After the upgrade, register those entries again as Redmine webhooks. If it stops
 
 Tables in `utf8` (`utf8mb3`) cannot store 4-byte characters such as emoji, and saving them fails. Convert to `utf8mb4` as part of the upgrade.
 
-    -- current state
+    -- current state (replace redmine below with your database name)
     select table_collation, count(*) from information_schema.tables where table_schema = 'redmine' group by 1;
 
     -- generate the conversion statements, then run the output
@@ -56,24 +78,3 @@ Tables in `utf8` (`utf8mb3`) cannot store 4-byte characters such as emoji, and s
     alter database redmine character set utf8mb4 collate utf8mb4_general_ci;
 
 Also set `encoding: utf8mb4` in `config/database.yml`. If the connection stays on `utf8`, saving still fails after the conversion.
-
-### Steps
-
-1. Back up the database and the attachment files. Work on a copy from here on.
-2. Set up Redmine 6.1 or 7.0 and restore the database following Redmine's own instructions.
-   - Whether Redmine's own migrations from your old version succeed has to be checked separately from this plugin.
-3. Remove the old `plugins/redmine_backlogs` and put this plugin in `plugins/redmine_backlogs_ember` (the directory name is fixed). The two cannot be installed together; while the old one is there, startup and `bundle install` stop with a message saying so. `take_over` does not need the old plugin files (it only reads the records in the database).
-4. Run:
-
-       bundle install
-       bin/rails db:migrate RAILS_ENV=production
-       bin/rails redmine:backlogs:take_over RAILS_ENV=production
-       bin/rails redmine:plugins:migrate RAILS_ENV=production
-       bin/rails assets:precompile RAILS_ENV=production   # as your Redmine setup requires
-
-   If you forget `take_over`, `redmine:plugins:migrate` stops without changing anything and prints the command to run. After taking over you cannot go back to the old plugin (restore the database backup to do so).
-
-   The migrations added by this plugin are 050 (widen the history column), 051 (default `issues.position` to 0) and 052 (drop the history tables).
-5. Restart Redmine, then check and save the story / task trackers in Administration > Plugins > Configure.
-6. Check the Backlogs permissions in Administration > Roles and permissions.
-7. Verify the backlog order, sprint membership, story points and the velocity on the roadmap.
