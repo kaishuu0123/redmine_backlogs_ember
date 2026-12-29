@@ -36,6 +36,17 @@ class RbScreensTest < Redmine::IntegrationTest
     end
   end
 
+  test 'release dates in the wrong order are rejected with a readable message' do
+    message = I18n.t(:error_release_end_after_start, :locale => :en)
+    dates = { :release_start_date => Date.today, :release_end_date => Date.today - 1 }
+    assert_no_difference 'RbRelease.count' do
+      post "/rb/release/#{@project.identifier}/new", :params => { :release => dates.merge(:name => 'Bad', :status => 'open') }
+    end
+    assert_select '#errorExplanation li', :text => message
+    post "/rb/release/#{@release.id}/edit", :params => { :release => dates }
+    assert_select '#errorExplanation li', :text => message
+  end
+
   test 'release multiview screens' do
     assert_page "/rb/releases_multiview/#{@project.identifier}/new"
     post "/rb/releases_multiview/#{@project.identifier}/new", :params => { :release_multiview => { :name => 'M', :release_ids => ['', @release.id.to_s] } }
