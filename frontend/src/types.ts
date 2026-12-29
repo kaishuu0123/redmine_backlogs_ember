@@ -65,7 +65,6 @@ export interface Backlog {
   editable?: boolean;
   links: Link[];
   can_close?: boolean;
-  can_reset?: boolean;
 }
 
 export type Labels = Record<string, string>;

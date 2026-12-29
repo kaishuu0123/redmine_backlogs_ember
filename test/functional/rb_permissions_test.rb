@@ -86,7 +86,6 @@ class RbPermissionsTest < Redmine::IntegrationTest
       [:post, '/rb/sprint/create', { :project_id => p, :name => 'x' }],
       [:put, "/rb/sprint/#{@sprint.id}/update", { :name => 'changed' }],
       [:put, "/rb/sprint/#{@sprint.id}/close", {}],
-      [:put, "/rb/sprint/#{@sprint.id}/reset", {}],
       [:put, "/rb/sprints/#{p}/close_completed", {}],
       [:post, "/rb/release/#{p}/new", { :release => { :name => 'x' } }],
       [:put, "/rb/release/#{@release.id}/update", { :name => 'changed' }],

@@ -15,35 +15,6 @@ class RbSprintsController < RbApplicationController
     save_and_render(@sprint)
   end
 
-  def reset
-    unless @sprint.sprint_start_date
-      return rb_error(l(:error_rb_sprint_without_start_date))
-    end
-
-    ids = []
-    default_status_id = Tracker.find(Backlogs.setting[:task_tracker]).default_status_id
-    Issue.transaction do
-      Issue.where(fixed_version_id: @sprint.id).find_each {|issue|
-        ids << issue.id
-        issue.update!(:created_on => @sprint.sprint_start_date.to_time, :status_id => default_status_id)
-      }
-      if ids.size != 0
-        ids = ids.map { |id| Integer(id) }.join(',')
-        Issue.connection.execute("update issues set updated_on = created_on where id in (#{ids})")
-
-        Journal.connection.execute("delete from journal_details where journal_id in (select id from journals where journalized_type = 'Issue' and journalized_id in (#{ids}))")
-        Journal.connection.execute("delete from journals where (notes is null or notes = '') and journalized_type = 'Issue' and journalized_id in (#{ids})")
-        Journal.connection.execute("update journals
-                                     set created_on = (select created_on
-                                                       from issues
-                                                       where journals.journalized_id = issues.id)
-                                     where journalized_type = 'Issue' and journalized_id in (#{ids})")
-      end
-    end
-
-    render :json => { :ok => true }
-  end
-
   def close_completed
     @project.close_completed_versions
 

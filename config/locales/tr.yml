@@ -68,7 +68,6 @@ tr:
   label_release_relationship_auto: Otomatik
   label_release_relationship_continued: Devam eden
   label_release_relationship_initial: İlk
-  label_reset: Sıfırla
   label_show_completed_sprints: "Tamamlanan Sprintleri Göster"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Öyküler
@@ -90,15 +89,3 @@ tr:
   story_status: Durum
   todo_issue_summary: "%{type}: %{summary}"
   use_free_text_if_empty: "Boş ise açılan metin alanını kullan"
-  warning_reset_sprint: |
-      BU SPRINTI SIFIRLAMAK ÜZERESİNİZ!
-
-      Bunu yapmak istediğinizden emin misiniz? Sprinti sıfırlamak, öyküler ve görevleri
-      aşağıda belirtilen şekilde etkileyecektir:
-
-      * Oluşturma tarihi sprint başlangıç tarihine ayarlanacak
-      * Öyküler ve görevlere notlar haricinde yapılan bütün değişiklikler
-         SİLİNECEK
-      * Bütün öykü/görev özelliklerinin güncel değerleri
-         başlangıç değerleri olacak
-      * Durum, öntanımlı iş durumuna ayarlanacak

@@ -158,21 +158,6 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
     assert_not json['more']
   end
 
-  test 'reset sprint is not reachable by GET' do
-    get "/rb/sprint/#{@sprint.id}/reset"
-    assert_response :not_found
-  end
-
-  test 'reset sprint' do
-    story = create_story(:sprint => @sprint, :status => IssueStatus.where(:is_closed => true).first)
-    story = RbStory.find(story.id)
-    story.init_journal(@user)
-    story.update!(:subject => 'changed')
-    post "/rb/sprint/#{@sprint.id}/reset"
-    assert_response :success
-    assert_equal Tracker.find(3).default_status_id, story.reload.status_id
-  end
-
   test 'the release page shows the velocity of past sprints' do
     past = create_sprint(:name => 'Past', :start => Date.today - 20, :finish => Date.today - 10)
     closed = IssueStatus.where(:is_closed => true).first

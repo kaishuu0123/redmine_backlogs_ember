@@ -65,7 +65,6 @@ fr:
   label_release_relationship_auto: Auto
   label_release_relationship_continued: Continued
   label_release_relationship_initial: Initial
-  label_reset: Reinitialiser
   label_show_completed_sprints: "Afficher Itérations terminées"
   label_sprint_name: "Itération \"%{name}\""
   label_stories: Scénarios
@@ -87,15 +86,3 @@ fr:
   story_status: Statut
   todo_issue_summary: "%{type}: %{summary}"
   use_free_text_if_empty: "Utiliser un champ texte au lieu d'une liste déroulante si c'est vide"
-  warning_reset_sprint: |-
-      VOUS ÊTES SUR LE POINT DE RÉINITIALISER CETTE ITÉRATION !
-
-      Êtes-vous sûr de vouloir faire cela ? Réinitialiser le sprint
-      aura les effets suivants sur les scénarios et les tâches:
-
-      * La Date de création sera mise à la date de début de sprint
-      * TOUTES les modifications des scénarios et des tâches à
-         l'exception des notes seront supprimées
-      * La valeur actuelle va devenir la valeur initiale pour toutes
-         les scénarios et pour toutes les propriétés des tâches
-      * Les états seront mis à l'état par défaut

@@ -23,9 +23,9 @@ module RbJsonHelper
     :edit => :button_edit, :open_issue => :label_rb_open_issue, :close => :button_close,
     :show_closed_sprints => :label_show_completed_sprints, :show_more_sprints => :label_rb_show_more_sprints, :refresh => :label_rb_refresh,
     :filter => :label_filter_plural, :my_items => :label_rb_my_items, :all => :label_all,
-    :confirm_reset => :warning_reset_sprint, :confirm_discard => :label_rb_confirm_discard, :loading => :label_loading,
+    :confirm_discard => :label_rb_confirm_discard, :loading => :label_loading,
     :none => :label_none, :task_board => :label_task_board, :menu => :label_rb_menu, :column_width => :label_column_width, :me => :label_me,
-    :error => :label_rb_error, :no_data => :label_no_data, :reset => :label_reset
+    :error => :label_rb_error, :no_data => :label_no_data
   }.freeze
 
   def rb_labels

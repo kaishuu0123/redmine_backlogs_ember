@@ -65,7 +65,6 @@ nl:
   label_release_relationship_auto: Auto
   label_release_relationship_continued: Continued
   label_release_relationship_initial: Initial
-  label_reset: Reset
   label_show_completed_sprints: "Toon gecompleteerde sprints"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Stories
@@ -87,16 +86,3 @@ nl:
   story_status: Status
   todo_issue_summary: "%{type}: %{summary}"
   use_free_text_if_empty: "Gebruik tekst veld in plaats van drop-down lijst indien leeg"
-  warning_reset_sprint: |-
-      JE STAAT OP HET PUNT DEZE SPRINT TE HER-INITIALISEREN!
-
-      Weet je zeker dat je dit wilt doen? Her-initialisatie
-      heeft de volgende gevolgen voor de stories en taken
-      verbonden aan de sprint:
-
-      * Creatie-datum wordt veranderd in de start datum van de sprint
-      * ALLE wijzigingen aan de stories en taken, behalve notities,
-         zullen worden VERWIJDERD
-      * De huidige waarde wordt de startwaarde voor alle
-         eigenschappen van de story/taak
-      * De status wordt teruggezet naar de standaard status

@@ -25,7 +25,6 @@ scope '/rb', :as => 'rb' do
   post  'sprint/create',                :to => 'rb_sprints#create'
   match 'sprint/:sprint_id/update',     :to => 'rb_sprints#update', :via => [:post, :put]
   match 'sprint/:sprint_id/close',      :to => 'rb_sprints#close',  :via => [:post, :put]
-  match 'sprint/:sprint_id/reset',      :to => 'rb_sprints#reset',  :via => [:post, :put]
   put   'sprints/:project_id/close_completed', :to => 'rb_sprints#close_completed'
 
   get   'story/tooltip/:id',                  :to => 'rb_stories#tooltip'

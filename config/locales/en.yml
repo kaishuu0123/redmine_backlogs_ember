@@ -107,7 +107,6 @@ en:
   label_release_relationship_auto: Auto
   label_release_relationship_continued: Continued
   label_release_relationship_initial: Initial
-  label_reset: Reset
   label_show_completed_sprints: "Show Completed Sprints"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Stories
@@ -129,18 +128,6 @@ en:
   story_status: Status
   todo_issue_summary: "%{type}: %{summary}"
   use_free_text_if_empty: "Use text field instead of dropdown if empty"
-  warning_reset_sprint: |
-      YOU ARE ABOUT TO RESET THIS SPRINT!
-
-      Are you sure you want to do this? Resetting the sprint
-      will have the following effects on stories and tasks:
-
-      * Creation date will be set to the sprint start date
-      * ALL modifications to the stories and tasks except notes
-         will be DELETED
-      * The current value will become the initial value for all
-         story/task properties
-      * State will be set to the default issue state
   error_cannot_close_sprint_with_open_stories: "Cannot close a sprint while it still has open stories."
   error_task_not_exist: "This task has already been deleted and no longer exists."
   error_sprint_duration_maximum_three_months: "The maximum duration of a sprint is 3 months."
@@ -156,5 +143,4 @@ en:
   error_rb_invalid_tracker: "Invalid tracker"
   error_rb_invalid_release: "Invalid release"
   error_rb_parent_required: "A visible parent issue is required"
-  error_rb_sprint_without_start_date: "Sprint without start date cannot be reset"
   label_new_task: "New task"

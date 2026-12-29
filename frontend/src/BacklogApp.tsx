@@ -246,10 +246,6 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
     void mutate(() => send('PUT', `${base}/sprints/${data!.project.identifier}/close_completed`)).then(() => closed && loadClosed());
   }
 
-  function resetSprint(backlog: Backlog) {
-    if (window.confirm(labels.confirm_reset)) void mutate(() => send('POST', `${base}/sprint/${backlog.id}/reset`));
-  }
-
   function renderBacklog(backlog: Backlog) {
     const key = backlogKey(backlog);
     const name = nameOf(backlog);
@@ -322,11 +318,6 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
             {backlog.can_close && (
               <button type="button" onClick={() => closeSprint(backlog)}>
                 {labels.close}
-              </button>
-            )}
-            {backlog.can_reset && (
-              <button type="button" className="rbx-danger" onClick={() => resetSprint(backlog)}>
-                {labels.reset}
               </button>
             )}
           </Menu>

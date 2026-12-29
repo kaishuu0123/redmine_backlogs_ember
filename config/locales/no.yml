@@ -66,7 +66,6 @@
   label_release_relationship_auto: Auto
   label_release_relationship_continued: Continued
   label_release_relationship_initial: Initial
-  label_reset: Reset
   label_show_completed_sprints: "Show Completed Sprints"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Stories
@@ -88,15 +87,3 @@
   story_status: Status
   todo_issue_summary: "%{type}: %{summary}"
   use_free_text_if_empty: "Bruk tekstfelt i steden for nedtrekksmeny om denne er tom"
-  warning_reset_sprint: |-
-      DU ER I FERD MED Å NULLSTILLE DENNE SPRINTEN!
-
-      Er du sikker på at dette er det du ønsker å gjøre? Ved å
-      gjøre dette vil følgende skje med stories og tasker:
-
-      * Dato for opprettelse vil settes til sprintens startdato
-      * ALLE endringer til stories og tasker, unntatt notater,
-        vil bli SLETTET.
-      * Gjeldende verdi vil bli forvalgt verdi for alle story /
-        task - paramtre.
-      * Status settes til forvalgt verdi

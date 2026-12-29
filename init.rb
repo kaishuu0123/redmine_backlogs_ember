@@ -23,9 +23,6 @@ Redmine::Plugin.register :redmine_backlogs_ember do
     # SYNTAX: permission :name_of_permission, { :controller_name => [:action1, :action2] }
 
     # Master backlog permissions
-    permission :reset_sprint,         {
-                                        :rb_sprints           => :reset
-                                      }
     permission :view_master_backlog,  {
                                         :rb_master_backlogs => [:show, :data, :closed_sprints],
                                         :rb_stories         => :tooltip,

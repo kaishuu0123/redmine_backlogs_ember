@@ -65,7 +65,6 @@ es:
   label_release_relationship_auto: Auto
   label_release_relationship_continued: Continuada
   label_release_relationship_initial: Inicial
-  label_reset: Reiniciar
   label_show_completed_sprints: "Mostrar sprints completados"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Historias
@@ -87,15 +86,3 @@ es:
   story_status: Estado
   todo_issue_summary: "%{type}: %{summary}"
   use_free_text_if_empty: "Use un campo de texto en lugar de la lista desplegable si está vacío"
-  warning_reset_sprint: |-
-      ¡Está a punto de reiniciar este SPRINT!
-
-      ¿Está seguro de que desea hacer esto? Reiniciar el sprint
-      tendrá los siguientes efectos sobre las historias y las tareas
-
-      * La fecha de creación será establecida en la fecha inicial del sprint
-      * TODAS las modificaciones de las historias y las tareas excepto
-         las notas serán ELMINADAS
-      * El valor actual será el valor inicial para todas
-         propiedades de las historias o tareas
-      * El estado se establecerá en el valor por defecto de la petición.

@@ -82,8 +82,7 @@ class RbMasterBacklogsController < RbApplicationController
       :can_add_story => open,
       :editable => sprint.status != 'closed' && User.current.allowed_to?(:update_sprints, sprint.project),
       :links => sprint_links(sprint, stories),
-      :can_close => sprint.open? && stories.none? { |s| !s.closed? } && User.current.allowed_to?(:update_sprints, sprint.project),
-      :can_reset => sprint.status != 'closed' && sprint.sprint_start_date.present? && User.current.allowed_to?(:reset_sprint, sprint.project)
+      :can_close => sprint.open? && stories.none? { |s| !s.closed? } && User.current.allowed_to?(:update_sprints, sprint.project)
     }
   end
 

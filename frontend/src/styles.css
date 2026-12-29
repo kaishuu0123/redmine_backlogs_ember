@@ -61,7 +61,6 @@
 .rbx-menu-header b { color: var(--ink); font-size: 15px; }
 .rbx-menu.rbx-open .rbx-menu-items { display: block; }
 .rbx .rbx-menu-items > a, .rbx .rbx-menu-items > button { margin: 0; display: block; width: 100%; padding: 7px 10px; border: 0; border-radius: var(--radius); background: none; font: inherit; color: var(--ink); text-align: left; white-space: nowrap; }
-.rbx .rbx-menu-items > button.rbx-danger { color: var(--danger); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); }
 .rbx .rbx-menu-items > a:hover, .rbx .rbx-menu-items > button:hover { background: var(--hover); text-decoration: none; }
 .rbx-dates { color: var(--muted); font-size: 13px; }
 .rbx-points { min-width: 32px; padding: 1px 6px; text-align: center; font-weight: 400; color: var(--ink); background: color-mix(in srgb, var(--surface) 85%, transparent); border-radius: var(--radius); }

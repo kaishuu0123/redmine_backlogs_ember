@@ -68,7 +68,6 @@ it:
   label_release_relationship_auto: Auto
   label_release_relationship_continued: Continuata
   label_release_relationship_initial: Iniziale
-  label_reset: Reset
   label_show_completed_sprints: "Mostra gli sprint completati"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Stories
@@ -90,15 +89,3 @@ it:
   story_status: Stato
   todo_issue_summary: "%{type}: %{summary}"
   use_free_text_if_empty: "Usa campo di testo invece del menu a tendina se vuoto"
-  warning_reset_sprint: |
-      STAI PER RESETTARE UNO SPRINT!
-
-      Sei sicuro di voler procedere? Resettare lo sprint
-      avrà i seguenti effetti sulle storie ed i task:
-
-      * La data di creazione sarà impostata a quella di inizio dello sprint
-      * TUTTE le modifiche alle storie e ai task ad eccezione delle note saranno
-         CANCELLATE
-      * Il valore corrente diventerà quello iniziale per tutte le proprietà di storie 
-         e task
-      * Lo stato sarà impostato a quello predefinito delle segnalazioni

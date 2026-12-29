@@ -107,7 +107,6 @@ ja:
   label_release_relationship_auto: 自動
   label_release_relationship_continued: 継続
   label_release_relationship_initial: 初期
-  label_reset: リセット
   label_show_completed_sprints: 完了したスプリントを表示
   label_sprint_name: "スプリント: %{name}"
   label_stories: ストーリー
@@ -129,16 +128,6 @@ ja:
   story_status: ステータス
   todo_issue_summary: "%{type}: %{summary}"
   use_free_text_if_empty: "空の場合は、選択肢の代わりに自由入力の欄になります。"
-  warning_reset_sprint: |-
-      このスプリントをリセットする際の注意！！
-
-      本当にスプリントをリセットしますか? スプリントのリセットは
-      ストーリーとタスクに次の影響があります:
-
-      * 作成日はスプリントの開始日に設定されます
-      * コメントを除いた全てのストーリーとタスクの変更は削除されます
-      * 現在の値は、全てのストーリーとタスクの初期値になります
-      * ステータスはチケットのデフォルトのステータスになります
   error_cannot_close_sprint_with_open_stories: "オープン中のストーリーが存在するためストーリーを閉じることができません"
   error_task_not_exist: "タスクは既に削除されており、存在しません。"
   error_sprint_duration_maximum_three_months: "スプリントの長さは最長3ヶ月までです。"
@@ -154,5 +143,4 @@ ja:
   error_rb_invalid_tracker: "トラッカーが不正です"
   error_rb_invalid_release: "リリースが不正です"
   error_rb_parent_required: "参照できる親チケットを指定してください"
-  error_rb_sprint_without_start_date: "開始日のないスプリントはリセットできません"
   label_new_task: "新しいタスク"
