@@ -2,7 +2,7 @@
 
 A Redmine plugin for agile teams, for Redmine 6.1, 7.0 and RedMica 4.2.
 
-It is a largely rewritten fork of [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs).
+It is a largely rewritten fork of the [maedadev version](https://github.com/maedadev/redmine_backlogs) of [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs) ([history](#history)).
 The name comes from the embers still glowing in a backlog, the large log at the back of a fire.
 
 日本語: [README_ja.md](README_ja.md)
@@ -69,15 +69,24 @@ After restarting Redmine, do these before you start using it. Without them the B
 - [Features removed in the rewrite](docs/removed-features.md)
 - [Development, tests and tested versions](docs/development.md)
 
+## History
+
+1. [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs): the original. Its history goes back to commits by Mark Maglana in 2009.
+2. [maedadev/redmine_backlogs](https://github.com/maedadev/redmine_backlogs): a fork of it, which continued with support for Redmine 4.1, 5 and Rails 7.1.
+3. Redmine Backlogs Ember: rewritten starting from the maedadev version.
+
+The maedadev version was chosen as the base because it had gone further in supporting newer Redmine.
+
 ## Authors
 
 Redmine Backlogs Ember is developed by kaishuu0123.
 Please send questions and bug reports to this repository. The authors of the original Redmine Backlogs
-are not involved in Ember, so please do not contact them about it.
+and of the maedadev version are not involved in Ember, so please do not contact them about it.
 
 It is based on [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs), written by
 friflaj (Emiliano Heyns), Mark Maglana, John Yani, mikoto20000, Frank Blendinger, Bo Hansen, stevel, Patrick Atamaniuk and many other contributors.
 See [CREDITS.txt](CREDITS.txt).
+The [maedadev version](https://github.com/maedadev/redmine_backlogs/graphs/contributors) was maintained by the contributors to that repository.
 
 ## License
 

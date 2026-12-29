@@ -2,7 +2,7 @@
 
 Redmine でアジャイル開発をするためのプラグインです。Redmine 6.1・7.0 と RedMica 4.2 に対応しています。
 
-[Redmine Backlogs](https://github.com/backlogs/redmine_backlogs) を大きく作り直したフォークです。
+[Redmine Backlogs](https://github.com/backlogs/redmine_backlogs) の [maedadev 版](https://github.com/maedadev/redmine_backlogs) を大きく作り直したフォークです ([由来](#由来))。
 名前は、暖炉の奥の太い薪 (backlog) に残る火 (ember) から取っています。
 
 English: [README.md](README.md)
@@ -68,15 +68,24 @@ Redmine を再起動したら、使い始める前に次の設定をします。
 - [作り直しで落とした機能](docs/removed-features_ja.md)
 - [開発、テスト、検証したバージョン](docs/development_ja.md)
 
+## 由来
+
+1. [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs): 元の版です。履歴は 2009 年の Mark Maglana のコミットまでさかのぼります。
+2. [maedadev/redmine_backlogs](https://github.com/maedadev/redmine_backlogs): 上記のフォークで、Redmine 4.1、5、Rails 7.1 などへの対応が続けられました。
+3. Redmine Backlogs Ember: maedadev 版を元に作り直したものです。
+
+maedadev 版を元にしたのは、新しい Redmine への対応が進んでいたためです。
+
 ## 作者
 
 Redmine Backlogs Ember は kaishuu0123 が開発しています。
-質問や不具合の報告は、このリポジトリにお願いします。元の Redmine Backlogs の作者は Ember に関わっていないので、
+質問や不具合の報告は、このリポジトリにお願いします。元の Redmine Backlogs と maedadev 版の作者は Ember に関わっていないので、
 Ember の件で問い合わせないでください。
 
 元になった [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs) の作者は、
 friflaj (Emiliano Heyns), Mark Maglana, John Yani, mikoto20000, Frank Blendinger, Bo Hansen, stevel, Patrick Atamaniuk と、
 多くの貢献者の皆さんです ([CREDITS.txt](CREDITS.txt))。
+[maedadev 版](https://github.com/maedadev/redmine_backlogs/graphs/contributors) は、そのリポジトリの貢献者の皆さんが保守してきました。
 
 ## ライセンス
 

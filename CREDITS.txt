@@ -1,8 +1,9 @@
 Redmine Backlogs Ember is developed by kaishuu0123. The people listed below are not
 involved in Ember; please do not contact them about it.
 
-It is based on Redmine Backlogs (https://github.com/backlogs/redmine_backlogs).
-Its authors:
+It is based on the fork at https://github.com/maedadev/redmine_backlogs
+(see its contributors) of Redmine Backlogs (https://github.com/backlogs/redmine_backlogs).
+The authors of Redmine Backlogs:
 
 * friflaj (Emiliano Heyns)
 * Mark Maglana
