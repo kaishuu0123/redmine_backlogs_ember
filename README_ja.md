@@ -1,49 +1,42 @@
-# Redmine Backlogs Ember（Redmine 6.1・7.0 / RedMica 4.2 対応）
+# Redmine Backlogs Ember
+
+Redmine でアジャイル開発をするためのプラグインです。Redmine 6.1・7.0 と RedMica 4.2 に対応しています。
 
 [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs) を大きく作り直したフォークです。
 名前は、暖炉の奥の太い薪 (backlog) に残る火 (ember) から取っています。
 
-バックログとかんばんの画面は React + TypeScript で作り直しています（ソースは `frontend/`、ビルド結果は `assets/`）。
-2.4 系からの移行手順は [UPGRADE_ja.md](UPGRADE_ja.md) を参照してください。
+English: [README.md](README.md)
 
-## 作者
+## できること
 
-Redmine Backlogs Ember は kaishuu0123 が開発しています。
-質問や不具合の報告は、このリポジトリにお願いします。元の Redmine Backlogs の作者は Ember に関わっていないので、
-Ember の件で問い合わせないでください。
+- バックログ: ドラッグ＆ドロップでの並び替え、スプリントの計画、その場での編集
+- かんばん: タスクの追加、ステータス間の移動、作業時間の記録
+- ストーリーポイントと、ロードマップでのベロシティ表示
 
-元になった [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs) の作者は、
-friflaj (Emiliano Heyns), Mark Maglana, John Yani, mikoto20000, Frank Blendinger, Bo Hansen, stevel, Patrick Atamaniuk と、
-多くの貢献者の皆さんです ([CREDITS.txt](CREDITS.txt))。
-ライセンスは GPL v2 です ([LICENSE.txt](LICENSE.txt))。
+![バックログ](screenshots/backlogs.png)
 
-## 検証したバージョン
+![かんばん](screenshots/taskboard.png)
 
-2026-12-28 時点。Ruby 3.4.13 を使っています (Rails は Redmine 6.1 が 7.2.4、ほかは 8.1.4.1)。
+## 動作環境
 
-| 本体 | SQLite 3.46 | MySQL 8.4.13 | PostgreSQL 17.12 |
-|---|---|---|---|
-| Redmine 7.0.4 | テスト | テスト、実データ移行 | テスト |
-| Redmine 6.1.7 | テスト、移行検証、ブラウザ | テスト、移行検証 | テスト、移行検証 |
-| RedMica 4.2.2 | テスト、移行検証、ブラウザ | テスト、移行検証 | テスト、移行検証 |
+- Redmine 6.1 または 7.0、RedMica 4.2 (Redmine 6.0 以前には対応していません)
+- Ruby 3.2 以降
+- MySQL、MariaDB、PostgreSQL、SQLite ([検証したバージョン](docs/development_ja.md#検証したバージョン))
 
-- テスト: Ruby の機能テスト (58 件)
-- 移行検証: 旧 redmine_backlogs のスキーマ (migration 049) のテストデータからの移行
-- 実データ移行: Redmine 2.6.10 (MariaDB 10.5.12) の実データの複製からの移行
-- ブラウザ: Playwright (2 シナリオ、Chromium)
-
-**MariaDB 上で Redmine 7.0 を動かす構成は未検証**です。Redmine 6.0 以前には対応していません。
+ビルド済みの JavaScript と CSS をリポジトリに含めているため、動かすのに Node.js は不要です。
 
 ## インストール
 
-ディレクトリ名は `redmine_backlogs_ember` にしてください。Redmine のルートで実行します。
+以前に redmine_backlogs を使っていた場合は、代わりに [移行手順](docs/upgrade_ja.md) を読んでください。
+
+ディレクトリ名は `redmine_backlogs_ember` にしてください。Redmine の root ディレクトリで実行します。
 
     git clone <リポジトリの URL> plugins/redmine_backlogs_ember
     bundle install
     bin/rails redmine:plugins:migrate RAILS_ENV=production
     bin/rails assets:precompile RAILS_ENV=production   # 本体の運用手順に合わせて
 
-実行したら Redmine を再起動します。以前に redmine_backlogs を使っていた場合は、先に [UPGRADE_ja.md](UPGRADE_ja.md) を読んでください。
+実行したら Redmine を再起動します。
 
 ### 初期設定
 
@@ -58,51 +51,22 @@ friflaj (Emiliano Heyns), Mark Maglana, John Yani, mikoto20000, Frank Blendinger
 4. 管理 > ロールと権限: Backlogs の権限を付けます。
 5. 各プロジェクトの「設定」: Backlogs モジュールを有効にし、ストーリー用とタスク用のトラッカーも有効にします。
 
-## 画面
+## ドキュメント
 
-### バックログ
+- [redmine_backlogs からの移行](docs/upgrade_ja.md)
+- [作り直しで外した機能](docs/removed-features_ja.md)
+- [開発、テスト、検証したバージョン](docs/development_ja.md)
 
-![バックログ](screenshots/backlogs.png)
+## 作者
 
-### かんばん
+Redmine Backlogs Ember は kaishuu0123 が開発しています。
+質問や不具合の報告は、このリポジトリにお願いします。元の Redmine Backlogs の作者は Ember に関わっていないので、
+Ember の件で問い合わせないでください。
 
-![かんばん](screenshots/taskboard.png)
+元になった [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs) の作者は、
+friflaj (Emiliano Heyns), Mark Maglana, John Yani, mikoto20000, Frank Blendinger, Bo Hansen, stevel, Patrick Atamaniuk と、
+多くの貢献者の皆さんです ([CREDITS.txt](CREDITS.txt))。
 
-### リリース
+## ライセンス
 
-![リリース](screenshots/release.png)
-
-## 作り直しで落ちた機能
-
-書き換え前（`6e2e5cf9`）のコードと突き合わせた一覧です（2026-12-28 時点）。戻したら行を消してください。
-
-### 戻す候補（2026-12-28 時点では見送り）
-
-- [ ] かんばん: タスクの優先度の編集
-- [ ] かんばん: 優先度での絞り込み
-- [ ] かんばん: ストーリーのカードの、別プロジェクトの場合のプロジェクト名
-- [ ] バックログとかんばんの印刷用スタイル
-
-### そのほか落ちているもの
-
-- かんばん: スプリントの見積り時間の合計
-- バックログ: ストーリー行とスプリントの見積り時間（不要と判断）
-- バックログ: 種別ごとのポイント内訳
-- バックログ: スプリントの XML ダウンロード
-- バーンダウン、リリースのバーンアップなどのグラフと、その管理設定（ベロシティは残した）
-- チケット番号を Shift+クリックして同じタブで開く操作
-
-### 合意して外したもの
-
-- スプリントのリセット（ステータスと作成日を開始時点に戻し、変更履歴を削除する操作）と、その権限
-- 障害事項（インペディメント）の画面と API。登録済みのチケットは通常のチケットとして残る（カレンダー出力と、チケット一覧の絞り込みからも障害事項の区分をなくした）
-- ストーリーの開始日と期日をスプリントから自動で設定する機能
-- タスクのステータスを変えた人を担当者にする自動アサイン（欲しい人が出たら検討）
-- スクラム統計の画面、メニュー、採点（ベロシティはロードマップのサイドバーに表示する）
-- タスクの進捗率の平均でストーリーのステータスを進める「ゆるく反映」（設定が残っている場合は「すべて完了したら完了にする」として動く）
-- スプリントの Wiki（リンク、テンプレートの設定、統計の「振り返りノート」の項目）。作成済みのページは Redmine の Wiki に残る
-- かんばんのストーリーのカードの担当者表示（担当者はチケットには設定できる）
-- かんばんのストーリーを題名順に並べる設定（バックログで並べた順を使う）
-- チケットの「残り時間に基づくベロシティ」と、日ごとの履歴の記録（ベロシティは完了したストーリーから直接集計する）
-- バックログの共有 (子プロジェクトのストーリーの表示、スプリントとリリースのプロジェクトをまたぐ共有)。各プロジェクトのバックログには、そのプロジェクトのストーリーだけが出ます
-- 印刷用カードの PDF 出力（プロダクトバックログカード、スプリントカード）と、そのラベル用紙・印刷順の設定
+GPL v2 です ([LICENSE.txt](LICENSE.txt))。

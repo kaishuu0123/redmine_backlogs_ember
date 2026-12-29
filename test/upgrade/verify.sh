@@ -1,6 +1,6 @@
 #!/bin/sh
 # 旧 redmine_backlogs (Redmine 2.4 時代、plugin migration 049 まで) の DB からの移行を検証する。
-# Redmine のルートで実行する。test 環境の DB を作り直すので、捨ててよい DB を指定すること。
+# Redmine の root ディレクトリで実行する。test 環境の DB を作り直すので、捨ててよい DB を指定すること。
 set -e
 export RAILS_ENV=test
 # Rails は空の DB に db/schema.rb を読み込むため、存在しないパスを指定して migration を実行させる

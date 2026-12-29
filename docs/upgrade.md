@@ -1,20 +1,21 @@
-# Installing and upgrading (Redmine 6.1, 7.0 / RedMica 4.2)
+# Upgrading from redmine_backlogs
 
-For Redmine 6.1, 7.0 / RedMica 4.2 on MySQL or PostgreSQL. See [Tested versions](README.md#tested-versions).
+For Redmine 6.1, 7.0 / RedMica 4.2 on MySQL, MariaDB or PostgreSQL. See [tested versions](development.md#tested-versions).
 
-日本語版: [UPGRADE_ja.md](UPGRADE_ja.md)
+日本語: [upgrade_ja.md](upgrade_ja.md)
 
 ## Main changes
 
 - The master backlog and task board have been rewritten in React and TypeScript. They do not depend on Redmine's own JavaScript.
-- Burndown charts (sprint and release) and their XML / CSV downloads have been removed. Velocity is the only metric.
+- Burndown charts and their XML / CSV downloads have been removed. Velocity is the only metric.
   - Migration 052 drops the daily history tables (`rb_issue_history`, `rb_sprint_burndown`). You need a database backup to get them back.
   - The "velocity based on remaining hours" line on issues has been removed.
-- Backlogs sharing (subproject stories in the backlog, sprints and releases shared across projects) has been removed. Each project’s backlog and task board show only that project’s stories. If you used sharing, what you see will change. No data is deleted. The "Show project name in backlogs" setting is gone too.
+- Releases (the release pages, release multiview and the release fields on issues) have been removed. The tables and `issues.release_id` are kept. A saved query that filtered by release still filters by it without showing the condition, so recreate it.
+- Backlogs sharing (subproject stories in the backlog, sprints shared across projects) has been removed. Each project’s backlog and task board show only that project’s stories. If you used sharing, what you see will change. No data is deleted. The "Show project name in backlogs" setting is gone too.
 - Other tables and data that are no longer used are kept.
 - Built JS / CSS is included in `assets/`, so Node.js is not needed in production.
 
-## Upgrading from redmine_backlogs
+## The plugin ID
 
 The plugin ID changed from `redmine_backlogs` to `redmine_backlogs_ember`. The records under the old ID (which migrations have run, and the settings) are taken over by `redmine:backlogs:take_over`, described below.
 
@@ -24,7 +25,7 @@ Prerequisite: the old plugin's migrations have been applied up to 049. Check on 
 
 If `49-redmine_backlogs` is missing, update the old plugin to 049 first. Upgrading directly from a schema older than 049 has not been tested.
 
-Real data from Redmine 2.6.10 (MariaDB 10.5) has been migrated to Redmine 7.0 (MySQL 8.4).
+Real data from Redmine 2.6.10 (MariaDB 10.5) has been migrated to Redmine 7.0 on MySQL 8.4 and on MariaDB 10.5.
 
 ### What take_over does
 
@@ -75,26 +76,4 @@ Also set `encoding: utf8mb4` in `config/database.yml`. If the connection stays o
    The migrations added by this plugin are 050 (widen the history column), 051 (default `issues.position` to 0) and 052 (drop the history tables).
 5. Restart Redmine, then check and save the story / task trackers in Administration > Plugins > Configure.
 6. Check the Backlogs permissions in Administration > Roles and permissions.
-7. Verify the backlog order, sprint / release membership, story points and the velocity on the roadmap.
-
-## Development
-
-    # tests (run in the Redmine root, after applying the plugin migrations to the test database)
-    bin/rails redmine:plugins:migrate RAILS_ENV=test
-    bin/rails redmine:plugins:test PLUGIN=redmine_backlogs_ember
-
-    # upgrade check from the old schema (recreates the test database)
-    sh plugins/redmine_backlogs_ember/test/upgrade/verify.sh
-
-Front end (`frontend/`, the Node.js version is set in `mise.toml`):
-
-    npm ci
-    npm test          # unit tests
-    npm run build     # writes to assets/; commit the output when you change it
-
-Browser tests: load `frontend/e2e/seed.rb` into a Redmine with a disposable database, start it and run:
-
-    npx playwright install --with-deps chromium
-    REDMINE_URL=http://127.0.0.1:3000 npx playwright test
-
-The seed overwrites the admin password. Do not run it on a production or shared environment.
+7. Verify the backlog order, sprint membership, story points and the velocity on the roadmap.
