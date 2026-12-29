@@ -28,7 +28,7 @@ English: [README.md](README.md)
   - 6.1
   - 7.0
 - RedMica 4.2
-- Ruby 3.2 以降
+- Ruby 3.2 以降 (RedMica 4.2 は 3.3 以降)
 - MySQL、MariaDB、PostgreSQL、SQLite
 
 検証したバージョンと組み合わせは [検証したバージョン](docs/development_ja.md#検証したバージョン) を参照してください。

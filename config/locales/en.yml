@@ -73,6 +73,7 @@ en:
   label_rb_actual_velocity: "Actual velocity (recent sprints)"
   label_rb_work_date: "Date worked"
   label_rb_show_closed_stories: "Show closed stories"
+  error_rb_task_tracker_missing: "The configured task tracker no longer exists. Choose one in Administration > Plugins > Configure."
   error_rb_task_tracker_no_workflow: "The task tracker \"%{tracker}\" has no workflow, so no status columns can be shown. Set it up in Administration > Workflow."
   error_rb_task_tracker_disabled: "The task tracker \"%{tracker}\" is not enabled in this project, so tasks cannot be added. Enable it in the project settings."
   label_rb_multiline: "Multiline"

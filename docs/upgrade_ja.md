@@ -34,7 +34,7 @@ Redmine はプラグインの migration の実行記録を `49-redmine_backlogs`
 ### 手順
 
 1. 移行元の DB と添付ファイルをバックアップします。以降はその複製に対して作業してください。
-2. Redmine 6.1 または 7.0 を用意し、本体の手順に従って DB を復元します。旧版からの本体の migration が成功することは、このプラグインとは別に確認が必要です。
+2. Redmine 6.1 または 7.0 を用意し、本体の手順に従って DB を復元します。MySQL / MariaDB では `config/database.yml` の[分離レベル](#トランザクション分離レベル-mysql--mariadb)も確認してください。旧版からの本体の migration が成功することは、このプラグインとは別に確認が必要です。
 3. MySQL / MariaDB で文字コードが `utf8` (`utf8mb3`) の場合は、ここで `utf8mb4` へ変換します ([文字コード](#文字コード-mysql--mariadb))。本体の `db:migrate` より前に行います。
 4. 本体のテーブルと名前が衝突する、旧プラグインのテーブルがないか確認します ([テーブル名の衝突](#テーブル名の衝突))。
 5. 旧プラグインの `plugins/redmine_backlogs` を取り除き、このプラグインを `plugins/redmine_backlogs_ember` に配置します (ディレクトリ名は固定です)。両方を同時には置けません。旧プラグインが残っていると、起動や `bundle install` が理由を示して止まります。`take_over` に旧プラグインのファイルは必要ありません (DB の記録だけを使います)。
@@ -78,3 +78,15 @@ Redmine はプラグインの migration の実行記録を `49-redmine_backlogs`
     alter database redmine character set utf8mb4 collate utf8mb4_general_ci;
 
 あわせて `config/database.yml` に `encoding: utf8mb4` を指定します。接続側が `utf8` のままだと、変換してもエラーになります。
+
+#### トランザクション分離レベル (MySQL / MariaDB)
+
+Redmine は分離レベルを `READ COMMITTED` にすることを推奨しています。`config/database.yml.example` にある指定名 `transaction_isolation` は、MariaDB 10.5 では使えず接続エラーになります。MariaDB 10.5 では `tx_isolation` を指定してください。
+
+    production:
+      adapter: mysql2
+      # ...
+      encoding: utf8mb4
+      variables:
+        tx_isolation: "READ-COMMITTED"          # MariaDB 10.5
+        # transaction_isolation: "READ-COMMITTED"   # MySQL

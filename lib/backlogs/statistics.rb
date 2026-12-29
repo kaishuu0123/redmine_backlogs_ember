@@ -13,7 +13,7 @@ module Backlogs
       @past_sprints ||= RbSprint.where(:project_id => @project.id).
         where.not(:sprint_start_date => nil).
         where(:effective_date => ...Date.today).
-        order(:effective_date => :desc).
+        order(:effective_date => :desc, :id => :desc).
         limit(VELOCITY_SPRINTS).to_a
     end
 

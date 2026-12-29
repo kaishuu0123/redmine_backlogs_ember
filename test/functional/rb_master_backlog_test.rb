@@ -185,4 +185,10 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
     assert_equal 'closed', past.reload.status
     assert_equal 'open', @sprint.reload.status
   end
+
+  test 'sprints with the same dates are ordered by id' do
+    twins = %w(Twin-1 Twin-2 Twin-3).map { |name| create_sprint(:name => name, :start => Date.today + 100, :finish => Date.today + 110) }
+    assert_equal twins.map(&:id), RbSprint.open_sprints(@project).to_a.map(&:id) & twins.map(&:id)
+    assert_match(/versions\.id ASC\z/, RbSprint.by_date_clause.to_s)
+  end
 end

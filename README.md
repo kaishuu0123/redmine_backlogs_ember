@@ -29,7 +29,7 @@ The name comes from the embers still glowing in a backlog, the large log at the 
   - 6.1
   - 7.0
 - RedMica 4.2
-- Ruby 3.2 or later
+- Ruby 3.2 or later (RedMica 4.2 needs 3.3 or later)
 - MySQL, MariaDB, PostgreSQL or SQLite
 
 See [tested versions](docs/development.md#tested-versions) for the versions and combinations that have been tested.

@@ -34,7 +34,7 @@ Redmine records which plugin migrations have run together with the plugin ID (su
 ### Steps
 
 1. Back up the database and the attachment files. Work on a copy from here on.
-2. Set up Redmine 6.1 or 7.0 and restore the database following Redmine's own instructions. Whether Redmine's own migrations from your old version succeed has to be checked separately from this plugin.
+2. Set up Redmine 6.1 or 7.0 and restore the database following Redmine's own instructions. On MySQL / MariaDB, also check the [isolation level](#transaction-isolation-level-mysql--mariadb) in `config/database.yml`. Whether Redmine's own migrations from your old version succeed has to be checked separately from this plugin.
 3. On MySQL / MariaDB, if the character set is `utf8` (`utf8mb3`), convert it to `utf8mb4` now ([character set](#character-set-mysql--mariadb)), before Redmine's `db:migrate`.
 4. Check for tables of old plugins whose names clash with tables of Redmine itself ([table name clashes](#table-name-clashes)).
 5. Remove the old `plugins/redmine_backlogs` and put this plugin in `plugins/redmine_backlogs_ember` (the directory name is fixed). The two cannot be installed together; while the old one is there, startup and `bundle install` stop with a message saying so. `take_over` does not need the old plugin files (it only reads the records in the database).
@@ -78,3 +78,16 @@ Tables in `utf8` (`utf8mb3`) cannot store 4-byte characters such as emoji, and s
     alter database redmine character set utf8mb4 collate utf8mb4_general_ci;
 
 Also set `encoding: utf8mb4` in `config/database.yml`. If the connection stays on `utf8`, saving still fails after the conversion.
+
+#### Transaction isolation level (MySQL / MariaDB)
+
+Redmine recommends `READ COMMITTED`. The variable name used in `config/database.yml.example`, `transaction_isolation`,
+is not accepted by MariaDB 10.5 and the connection fails. Use `tx_isolation` on MariaDB 10.5.
+
+    production:
+      adapter: mysql2
+      # ...
+      encoding: utf8mb4
+      variables:
+        tx_isolation: "READ-COMMITTED"          # MariaDB 10.5
+        # transaction_isolation: "READ-COMMITTED"   # MySQL

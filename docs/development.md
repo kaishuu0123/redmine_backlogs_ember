@@ -88,10 +88,22 @@ As of 2026-12-29, with Ruby 3.4.13 (Rails 7.2.4 on Redmine 6.1, Rails 8.1.4.1 on
 | Redmine 6.1.7 | tests, upgrade check | tests, upgrade check | tests, upgrade check | not tested |
 | RedMica 4.2.2 | tests, upgrade check, browser tests | tests, upgrade check | tests, upgrade check | not tested |
 
-- tests: Ruby functional tests (54)
+- tests: Ruby functional tests (56)
 - upgrade check: upgrading test data in the old redmine_backlogs schema (migration 049)
 - real data upgrade: a copy of a real Redmine 2.6.10 database (MariaDB 10.5.12)
 - browser tests: Playwright (2 scenarios, Chromium)
 
-On MariaDB, the screens and their speed with real data, production mode and the transaction isolation setting
-have not been checked. The real data upgrade was checked before the release feature was removed.
+### Speed with real data
+
+Measured in production mode with the upgraded real data (about 190,000 issues). MariaDB 10.5 was on a par with MySQL 8.4.
+These are the MariaDB figures for the project with the most stories (about 10,000).
+
+| Screen | Server response | Until shown in the browser |
+|---|---|---|
+| Backlog | 0.3 s (data request) | 0.9 s |
+| Task board | 1.0 s (data request) | 1.9 s |
+| Issue list (in backlog order) | 0.2 s | - |
+| Roadmap | 0.3 s | - |
+
+Measured on a single development machine with one user. Load with many concurrent users was not measured.
+The real data upgrade itself was checked before the release feature was removed.

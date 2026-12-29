@@ -73,6 +73,7 @@ ja:
   label_rb_actual_velocity: "実績ベロシティ (直近スプリントの平均)"
   label_rb_work_date: "作業日"
   label_rb_show_closed_stories: "完了したストーリーを表示"
+  error_rb_task_tracker_missing: "設定されているタスク用トラッカーがありません。管理 > プラグイン > 設定で選び直してください。"
   error_rb_task_tracker_no_workflow: "タスク用トラッカー「%{tracker}」にワークフローがないため、ステータス列を表示できません。管理 > ワークフローで設定してください。"
   error_rb_task_tracker_disabled: "タスク用トラッカー「%{tracker}」がこのプロジェクトで有効になっていないため、タスクを追加できません。プロジェクト設定で有効にしてください。"
   label_rb_multiline: "題名を折り返す"

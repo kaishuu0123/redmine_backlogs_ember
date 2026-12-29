@@ -40,6 +40,13 @@ class RbTaskboardTest < Redmine::IntegrationTest
     assert_equal 2, data['warnings'].size
   end
 
+  test 'says why the board cannot be shown when the task tracker was deleted' do
+    Setting.plugin_redmine_backlogs_ember = Setting.plugin_redmine_backlogs_ember.merge('task_tracker' => '999999')
+    get "/rb/taskboards/#{@sprint.id}/data"
+    assert_response :unprocessable_content
+    assert_match(/task tracker no longer exists/, json['errors'].first)
+  end
+
   test 'the task dialog fields are saved to the task and to a time entry' do
     Setting.plugin_redmine_backlogs_ember = Setting.plugin_redmine_backlogs_ember.merge('timelog_from_taskboard' => 'enabled')
     Role.find(1).add_permission!(:log_time)

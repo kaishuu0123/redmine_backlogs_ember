@@ -5,7 +5,10 @@ class RbTaskboardsController < RbApplicationController
   end
 
   def data
-    tracker = Tracker.find(RbTask.tracker)
+    # 設定したトラッカーが削除されている場合は、理由を画面に出す
+    tracker = Tracker.find_by(:id => RbTask.tracker)
+    return rb_error(l(:error_rb_task_tracker_missing)) unless tracker
+
     stories = rb_preload(@sprint.stories.to_a, :workflow => true)
     # ストーリーごとに読まないように、タスクはまとめて取得する
     tasks = rb_preload(Issue.visible.where(:parent_id => stories.map(&:id), :tracker_id => tracker.id).order(:lft).to_a, :workflow => true).
