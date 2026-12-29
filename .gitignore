@@ -1,0 +1,17 @@
+.bundle
+# Ignore any accidental remnants from gh-pages branch
+_site
+_posts
+assets/styles
+graph.dot
+nbproject
+*.rc
+Gemfile.lock
+backlogs.dev
+.ruby-version
+redmine_backlogs
+*~
+\#*\#
+
+/.idea
+/.project
