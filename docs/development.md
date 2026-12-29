@@ -8,7 +8,7 @@ SQLite is the easiest database for local work.
 1. Get Redmine and link this repository into `plugins/`.
 
        git clone --branch 7.0-stable https://github.com/redmine/redmine.git
-       git clone <URL of this repository> redmine_backlogs_ember
+       git clone https://github.com/kaishuu0123/redmine_backlogs_ember.git redmine_backlogs_ember
        ln -s "$PWD/redmine_backlogs_ember" redmine/plugins/redmine_backlogs_ember
        cd redmine
 

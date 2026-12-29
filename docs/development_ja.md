@@ -7,7 +7,7 @@
 1. Redmine を取得し、このリポジトリを `plugins/` にリンクします。
 
        git clone --branch 7.0-stable https://github.com/redmine/redmine.git
-       git clone <このリポジトリの URL> redmine_backlogs_ember
+       git clone https://github.com/kaishuu0123/redmine_backlogs_ember.git redmine_backlogs_ember
        ln -s "$PWD/redmine_backlogs_ember" redmine/plugins/redmine_backlogs_ember
        cd redmine
 

@@ -42,7 +42,7 @@ If you used redmine_backlogs before, read the [upgrade guide](docs/upgrade.md) i
 
 The directory name must be `redmine_backlogs_ember`. Run in the Redmine root:
 
-    git clone <repository URL> plugins/redmine_backlogs_ember
+    git clone https://github.com/kaishuu0123/redmine_backlogs_ember.git plugins/redmine_backlogs_ember
     bundle install
     bin/rails redmine:plugins:migrate RAILS_ENV=production
     bin/rails assets:precompile RAILS_ENV=production   # as your Redmine setup requires

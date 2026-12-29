@@ -42,7 +42,7 @@ English: [README.md](README.md)
 
 ディレクトリ名は `redmine_backlogs_ember` にしてください。Redmine の root ディレクトリで実行します。
 
-    git clone <リポジトリの URL> plugins/redmine_backlogs_ember
+    git clone https://github.com/kaishuu0123/redmine_backlogs_ember.git plugins/redmine_backlogs_ember
     bundle install
     bin/rails redmine:plugins:migrate RAILS_ENV=production
     bin/rails assets:precompile RAILS_ENV=production   # 本体の運用手順に合わせて
