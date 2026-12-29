@@ -76,6 +76,7 @@ After restarting Redmine, do these before you start using it. Without them the B
 3. Redmine Backlogs Ember: rewritten starting from the maedadev version.
 
 The maedadev version was chosen as the base because it had gone further in supporting newer Redmine.
+The history of this repository starts with the import of the maedadev version. For earlier history, see the repositories above.
 
 ## Authors
 
