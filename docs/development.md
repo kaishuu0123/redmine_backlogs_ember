@@ -107,3 +107,7 @@ These are the MariaDB figures for the project with the most stories (about 10,00
 
 Measured on a single development machine with one user. Load with many concurrent users was not measured.
 The real data upgrade itself was checked before the release feature was removed.
+
+## Automated tests (GitHub Actions)
+
+`.github/workflows/test.yml` runs the Ruby tests, the upgrade check, the front end tests and the browser tests.

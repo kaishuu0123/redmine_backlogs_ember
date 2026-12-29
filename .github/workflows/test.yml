@@ -1,0 +1,138 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      # コミット済みの assets/ がソースと合っているか
+      - run: git diff --exit-code -- ../assets
+
+  ruby:
+    name: ${{ matrix.app }} ${{ matrix.ref }} / ${{ matrix.db }} / Ruby ${{ matrix.ruby }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [redmine/redmine]
+        ref: [7.0-stable]
+        ruby: ['3.4']
+        db: [sqlite, mysql, mariadb, postgresql]
+        include:
+          - { app: redmine/redmine, ref: 6.1-stable, ruby: '3.2', db: sqlite }
+          - { app: redmine/redmine, ref: 6.1-stable, ruby: '3.4', db: postgresql }
+          - { app: redmica/redmica, ref: stable-4.2, ruby: '3.4', db: sqlite }
+          - { app: redmica/redmica, ref: stable-4.2, ruby: '3.4', db: mysql }
+    env:
+      RAILS_ENV: test
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ matrix.app }}
+          ref: ${{ matrix.ref }}
+      - uses: actions/checkout@v7
+        with:
+          path: plugins/redmine_backlogs_ember
+      - name: Start the database
+        run: |
+          case "${{ matrix.db }}" in
+            mysql) image=mysql:8.4 ;;
+            mariadb) image=mariadb:10.5 ;;
+            postgresql) image=postgres:17 ;;
+            *) exit 0 ;;
+          esac
+          if [ "${{ matrix.db }}" = postgresql ]; then
+            docker run -d --name db -p 5432:5432 -e POSTGRES_PASSWORD=redmine "$image"
+            check='pg_isready -h 127.0.0.1'
+          else
+            docker run -d --name db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=redmine "$image"
+            check='mysql -h127.0.0.1 -uroot -predmine -e "select 1"'
+          fi
+          for i in $(seq 60); do
+            docker exec db sh -c "$check" >/dev/null 2>&1 && exit 0
+            sleep 2
+          done
+          docker logs db
+          exit 1
+      - name: Write config/database.yml
+        run: |
+          case "${{ matrix.db }}" in
+            sqlite)
+              printf 'test:\n  adapter: sqlite3\n  database: db/test.sqlite3\n' ;;
+            postgresql)
+              printf 'test:\n  adapter: postgresql\n  host: 127.0.0.1\n  username: postgres\n  password: redmine\n  database: redmine_test\n' ;;
+            mysql|mariadb)
+              # MariaDB 10.5 では分離レベルの変数名が違う
+              name=transaction_isolation
+              [ "${{ matrix.db }}" = mariadb ] && name=tx_isolation
+              printf 'test:\n  adapter: mysql2\n  host: 127.0.0.1\n  username: root\n  password: redmine\n  database: redmine_test\n  encoding: utf8mb4\n  variables:\n    %s: "READ-COMMITTED"\n' "$name" ;;
+          esac > config/database.yml
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - name: Create the database
+        run: |
+          bin/rails generate_secret_token
+          [ "${{ matrix.db }}" = sqlite ] || bin/rails db:create
+          bin/rails db:migrate redmine:plugins:migrate
+      - name: Tests
+        run: bin/rails redmine:plugins:test NAME=redmine_backlogs_ember
+      - name: Upgrade check from redmine_backlogs
+        run: sh plugins/redmine_backlogs_ember/test/upgrade/verify.sh
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: redmine/redmine
+          ref: 7.0-stable
+      - uses: actions/checkout@v7
+        with:
+          path: plugins/redmine_backlogs_ember
+      - name: Write config/database.yml
+        run: |
+          printf 'development:\n  adapter: sqlite3\n  database: db/development.sqlite3\n' > config/database.yml
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Start Redmine with the demo data
+        run: |
+          bin/rails generate_secret_token
+          bin/rails db:migrate redmine:plugins:migrate
+          bin/rails runner plugins/redmine_backlogs_ember/frontend/e2e/seed.rb
+          bin/rails server -d -b 127.0.0.1 -p 3000
+          curl --retry 30 --retry-delay 1 --retry-connrefused -fsS -o /dev/null http://127.0.0.1:3000/login
+      - name: Browser tests
+        working-directory: plugins/redmine_backlogs_ember/frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          REDMINE_URL=http://127.0.0.1:3000 npx playwright test
+      - if: failure()
+        run: tail -200 log/development.log
