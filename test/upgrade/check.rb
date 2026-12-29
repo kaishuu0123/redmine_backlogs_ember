@@ -16,8 +16,9 @@ check 'story points', Issue.where(:id => [1, 2, 3]).order(:id).pluck(:story_poin
 check 'positions kept', Issue.order(:id).pluck(:position), [200, 300, 100, 400]
 check 'product backlog order', RbStory.product_backlog(project).map(&:id), [3, 2]
 check 'sprint backlog', RbSprint.find(1).stories.map(&:id), [1]
-check 'release', Issue.find(1).release.name, 'Release 2014'
-check 'multiview', RbReleaseMultiview.first.releases.map(&:id), [1]
+# リリース機能は外したが、旧プラグインのデータは DB に残す
+check 'release', ActiveRecord::Base.connection.select_value('SELECT name FROM releases WHERE id = 1'), 'Release 2014'
+check 'story release_id', Issue.find(1).read_attribute(:release_id), 1
 check 'history tables dropped', %w(rb_issue_history rb_sprint_burndown).map { |t| ActiveRecord::Base.connection.table_exists?(t) }, [false, false]
 check 'user preference', User.current.backlogs_preference[:task_color], '#AABBCC'
 check 'project settings kept', ActiveRecord::Base.connection.select_value('select count(*) from rb_project_settings').to_i, 1

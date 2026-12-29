@@ -23,7 +23,6 @@ ru:
   backlogs_task: Задача
   backlogs_task_tracker: "Трекер задач"
   comma_delimited_numbers: "Числа, разделенные запятыми"
-  error_release_end_after_start: "Дата окончания релиза должна быть позже, чем дата начала"
   error_sprint_end_before_start: "Спринт не может заканчиваться до того, как начинается"
   event_sprint_summary: "%{project}: %{summary}"
   field_assigned_to: Назначена
@@ -35,9 +34,6 @@ ru:
   field_priority: Приоритет
   field_project_id: "Идентификатор проекта"
   field_release: Релиз
-  field_release_end_date: "Дата окончания релиза"
-  field_release_relationship: "Release relationship"
-  field_release_start_date: "Дата начала релиза"
   field_remaining_hours: "Осталось (часов)"
   field_story_points: "Оценка истории (в баллах)"
   field_subject: Тема
@@ -51,20 +47,11 @@ ru:
   label_backlogs: Бэклоги
   label_backlogs_unconfigured: "Вы еще не настроили модуль Бэклогов. Пожалуйста, передите в %{administration} > %{plugins}, затем кликните по ссылке %{configure} для этого плагина. Как только вы все настроите, возвращайтесь на эту страницу, чтобы начать использовать инструменты."
   label_close_completed_sprints: "Закрыть выполненные спринты"
-  label_closed_releases: "Закрытые релизы"
   label_column_width: "Ширина колонки"
   label_filter_tasks: "Фильтровать по пользователю"
   label_my_tasks: "Мои задачи"
   label_new_sprint: "Новый спринт"
   label_new_story: "Новая история"
-  label_release: Релиз
-  label_release_new: "Новый релиз"
-  label_release_planning: "Планирование релиза"
-  label_release_plural: Релизы
-  label_release_relationship_added: Added
-  label_release_relationship_auto: Auto
-  label_release_relationship_continued: Continued
-  label_release_relationship_initial: Initial
   label_show_completed_sprints: "Показать выполненные спринты"
   label_sprint_name: "Спринт %{name}"
   label_stories: Истории

@@ -23,7 +23,6 @@ it:
   backlogs_task: Task
   backlogs_task_tracker: "Tracker per i Task"
   comma_delimited_numbers: "numeri separati da virgola"
-  error_release_end_after_start: "La data di fine di una Release dev'essere successiva alla data di inizio"
   error_sprint_end_before_start: "Lo Sprint non può terminare prima di iniziare"
   event_sprint_summary: "%{project}: %{summary}"
   field_assigned_to: "Assegnato a"
@@ -35,10 +34,6 @@ it:
   field_priority: Priorità
   field_project_id: "Id Progetto"
   field_release: Release
-  field_release_ids: Releases
-  field_release_end_date: "Data fine Release"
-  field_release_relationship: "Relazione Release"
-  field_release_start_date: "Data inizio Release"
   field_remaining_hours: "Ore rimanenti"
   field_story_points: "Punti storia"
   field_subject: Oggetto
@@ -52,22 +47,11 @@ it:
   label_backlogs: Backlogs
   label_backlogs_unconfigured: "Non hai ancora configurato Backlogs. Vai su %{administration} > %{plugins}, quindi clicca sul link %{configure} per questo plugin. Una volta impostati i campi ritorna su questa pagina per iniziare ad usarlo."
   label_close_completed_sprints: "Chiudi gli sprint completati"
-  label_closed_releases: "Release chiuse"
   label_column_width: "Larghezza colonna"
   label_filter_tasks: "Filtra per utente"
   label_my_tasks: "I miei task"
   label_new_sprint: "Nuovo Sprint"
   label_new_story: "Nuova Storia"
-  label_release: Release
-  label_release_multiview: "Vista multipla release"
-  label_release_multiview_new: "Nuova vista multipla release"
-  label_release_new: "Nuova release"
-  label_release_planning: "Pianificazione Release"
-  label_release_plural: Releases
-  label_release_relationship_added: Aggiunta
-  label_release_relationship_auto: Auto
-  label_release_relationship_continued: Continuata
-  label_release_relationship_initial: Iniziale
   label_show_completed_sprints: "Mostra gli sprint completati"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Stories

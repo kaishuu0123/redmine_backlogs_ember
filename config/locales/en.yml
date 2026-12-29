@@ -42,7 +42,6 @@ en:
   label_rb_version_points: "Story points: %{done} of %{total} accepted"
   backlogs_task_tracker: "Task tracker"
   comma_delimited_numbers: "Comma delimited numbers"
-  error_release_end_after_start: "Release end date has to be after start date"
   error_sprint_end_before_start: "Sprint cannot end before it starts"
   event_sprint_summary: "%{project}: %{summary}"
   field_assigned_to: "Assigned To"
@@ -54,10 +53,6 @@ en:
   field_priority: Priority
   field_project_id: "Project Id"
   field_release: Release
-  field_release_ids: Releases
-  field_release_end_date: "Release end date"
-  field_release_relationship: "Release relationship"
-  field_release_start_date: "Release start date"
   field_remaining_hours: "Remaining (hours)"
   field_story_points: "Story points"
   field_subject: Subject
@@ -72,9 +67,7 @@ en:
   text_rb_take_over_required: "Records of the old redmine_backlogs installation have not been taken over yet. Back up the database, then run the following commands on the server."
   label_backlogs_unconfigured: "You have not configured Backlogs yet. Please go to %{administration} > %{plugins}, then click on the %{configure} link for this plugin. Once you have set the fields, come back to this page to start using the tool."
   label_rb_confirm_close_completed: "Close all sprints whose end date has passed and that have no open issues?"
-  label_rb_release_backlog: "Release backlog"
   label_rb_closed_sprints: "Closed sprints"
-  label_rb_release_count: "Open releases: %{count}"
   label_rb_sprints_group: "Sprints"
   label_rb_show_empty_stories: "Show empty stories"
   label_rb_actual_velocity: "Actual velocity (recent sprints)"
@@ -90,23 +83,12 @@ en:
   label_rb_phase_closed: "Closed"
   label_rb_confirm_discard: "Discard your changes?"
   label_close_completed_sprints: "Close completed Sprints"
-  label_closed_releases: "Closed releases"
   label_column_width: "Column width"
   label_filter_tasks: "Filter by user"
   label_my_tasks: "My tasks"
   label_new_sprint: "New Sprint"
   label_new_story: "New Story"
   label_total_points: "Total points"
-  label_release: Release
-  label_release_multiview: "Release multiview"
-  label_release_multiview_new: "New release multiview"
-  label_release_new: "New release"
-  label_release_planning: "Release Planning"
-  label_release_plural: Releases
-  label_release_relationship_added: Added
-  label_release_relationship_auto: Auto
-  label_release_relationship_continued: Continued
-  label_release_relationship_initial: Initial
   label_show_completed_sprints: "Show Completed Sprints"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Stories
@@ -141,6 +123,5 @@ en:
   label_rb_error: "Error"
   error_rb_status_not_allowed: "This status change is not allowed by the workflow"
   error_rb_invalid_tracker: "Invalid tracker"
-  error_rb_invalid_release: "Invalid release"
   error_rb_parent_required: "A visible parent issue is required"
   label_new_task: "New task"

@@ -3,18 +3,6 @@ module BacklogsHooks
   class LayoutHook < Redmine::Hook::ViewListener
     include RbCommonHelper
 
-    # 変更履歴のリリースは、ID ではなく名前で出す
-    def helper_issues_show_detail_after_setting(context = {})
-      safely(context) do
-        detail = context[:detail]
-        if detail.prop_key == 'release_id'
-          detail.value = release_name(detail.value)
-          detail.old_value = release_name(detail.old_value)
-        end
-        nil
-      end
-    end
-
     def view_issues_sidebar_planning_bottom(context = {})
       safely(context) do
         project = context[:project]
@@ -40,11 +28,8 @@ module BacklogsHooks
         issue = context[:issue]
         next '' unless Backlogs.configured?(issue.project)
 
-        with_releases = issue.is_story? && issue.safe_attribute?('release_id') && issue.assignable_releases.any?
         partial(context, 'issue_form',
                 :issue => issue, :form => context[:form],
-                :release_options => (release_options_for_select(issue.assignable_releases, issue.release) if with_releases),
-                :relationship_options => relationship_options,
                 :copy_from => context[:controller].params[:copy_from])
       end
     end
@@ -54,28 +39,6 @@ module BacklogsHooks
       return '' unless context[:project]&.module_enabled?('backlogs')
 
       '<script>document.addEventListener("DOMContentLoaded",function(){var c=document.getElementById("copy_subtasks");if(c){c.checked=false;c.parentNode.style.display="none";}});</script>'.html_safe
-    end
-
-    def view_issues_bulk_edit_details_bottom(context = {})
-      releases = common_open_releases(context[:issues])
-      return '' if releases.empty?
-
-      partial(context, 'bulk_edit', :release_options => release_options_for_select(releases),
-                                    :relationship_options => relationship_options)
-    end
-
-    def view_issues_context_menu_end(context = {})
-      issues = context[:issues]
-      releases = common_open_releases(issues)
-      return '' if releases.empty?
-
-      partial(context, 'context_menu',
-              :issues => issues, :releases => releases, :issue => (issues.first if issues.size == 1),
-              :back => context[:back], :can_update => context[:can][:update])
-    rescue => e
-      # 右クリックメニューは部分的に読み込まれるので、flash は使わない
-      Rails.logger.error("Exception in Backlogs view_issues_context_menu_end #{e}")
-      ''
     end
 
     # ロードマップのサイドバーに、ベロシティとその内訳を出す
@@ -172,10 +135,6 @@ module BacklogsHooks
       context[:hook_caller].render(:partial => "hooks/backlogs/#{name}", :locals => locals)
     end
 
-    def release_name(id)
-      RbRelease.find_by_id(id)&.name || id
-    end
-
     def sidebar_sprint(context)
       params = context[:controller].params
       case "#{params['controller']}##{params['action']}"
@@ -186,15 +145,6 @@ module BacklogsHooks
         filter = context[:request].session[:issue_query]&.dig(:filters, 'fixed_version_id')
         RbSprint.visible.find_by(:id => filter[:values][0]) if filter && filter[:operator] == '=' && filter[:values].size == 1
       end
-    end
-
-    def relationship_options
-      RbStory::RELEASE_RELATIONSHIP.map { |v| [l("label_release_relationship_#{v}"), v] }
-    end
-
-    # 選んだチケットのすべてのプロジェクトで使える、開いているリリース
-    def common_open_releases(issues)
-      issues.filter_map(&:project).uniq.map { |p| p.releases.open.to_a }.reduce(:&) || []
     end
 
     def velocity_visible?(project)

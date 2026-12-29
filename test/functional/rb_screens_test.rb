@@ -8,9 +8,6 @@ class RbScreensTest < Redmine::IntegrationTest
     @sprint = create_sprint
     @story = create_story(:sprint => @sprint)
     @task = create_task(@story)
-    @release = RbRelease.create!(:project => @project, :name => 'R1', :release_start_date => Date.today,
-                                 :release_end_date => Date.today + 30)
-    @story.reload.update!(:release_id => @release.id)
     log_user('jsmith', 'jsmith')
   end
 
@@ -18,33 +15,6 @@ class RbScreensTest < Redmine::IntegrationTest
     get path
     assert_response :success, path
     assert_nil response.body[/.{0,150}(translation[_ ]missing|Backlogs error).{0,200}/im], path
-  end
-
-  test 'releases screens' do
-    assert_page "/rb/releases/#{@project.identifier}"
-    assert_page "/rb/release/#{@release.id}"
-    assert_page "/rb/release/#{@release.id}/edit"
-    assert_page "/rb/release/#{@project.identifier}/new"
-    assert_difference 'RbRelease.count' do
-      post "/rb/release/#{@project.identifier}/new", :params => { :release => {
-        :name => 'R2', :release_start_date => Date.today, :release_end_date => Date.today + 5, :status => 'open', :sharing => 'none' } }
-    end
-    post "/rb/release/#{@release.id}/edit", :params => { :release => { :name => 'Renamed' } }
-    assert_equal 'Renamed', @release.reload.name
-    assert_difference 'RbRelease.count', -1 do
-      delete "/rb/release/#{@release.id}"
-    end
-  end
-
-  test 'release dates in the wrong order are rejected with a readable message' do
-    message = I18n.t(:error_release_end_after_start, :locale => :en)
-    dates = { :release_start_date => Date.today, :release_end_date => Date.today - 1 }
-    assert_no_difference 'RbRelease.count' do
-      post "/rb/release/#{@project.identifier}/new", :params => { :release => dates.merge(:name => 'Bad', :status => 'open') }
-    end
-    assert_select '#errorExplanation li', :text => message
-    post "/rb/release/#{@release.id}/edit", :params => { :release => dates }
-    assert_select '#errorExplanation li', :text => message
   end
 
   test 'logging time updates the remaining hours only with the permission' do
@@ -60,18 +30,6 @@ class RbScreensTest < Redmine::IntegrationTest
       post "/issues/#{@task.id}/time_entries", :params => { :time_entry => entry, :remaining_hours => '9' }
     end
     assert_equal 1.5, @task.reload.remaining_hours
-  end
-
-  test 'release multiview screens' do
-    assert_page "/rb/releases_multiview/#{@project.identifier}/new"
-    post "/rb/releases_multiview/#{@project.identifier}/new", :params => { :release_multiview => { :name => 'M', :release_ids => ['', @release.id.to_s] } }
-    view = RbReleaseMultiview.last
-    assert_equal [@release.id], view.release_ids
-    assert_page "/rb/releases_multiview/#{view.id}"
-    assert_page "/rb/releases_multiview/#{view.id}/edit"
-    assert_page "/rb/releases/#{@project.identifier}"
-    delete "/rb/releases_multiview/#{view.id}"
-    assert_nil RbReleaseMultiview.find_by_id(view.id)
   end
 
   test 'roadmap shows velocity and story points' do
@@ -121,7 +79,15 @@ class RbScreensTest < Redmine::IntegrationTest
   end
 
   test 'issue filters and columns' do
-    assert_page "/projects/#{@project.identifier}/issues?set_filter=1&f[]=release_id&op[release_id]=%3D&v[release_id][]=#{@release.id}&f[]=backlogs_issue_type&op[backlogs_issue_type]=%3D&v[backlogs_issue_type][]=story&c[]=story_points&c[]=release&c[]=position&group_by=release&sort=position"
+    assert_page "/projects/#{@project.identifier}/issues?set_filter=1&f[]=backlogs_issue_type&op[backlogs_issue_type]=%3D&v[backlogs_issue_type][]=story&c[]=story_points&c[]=position&sort=position"
+  end
+
+  test 'a query saved with the removed release filter and column still opens' do
+    Issue.where(:id => @story.id).update_all(['release_id = ?', 1])
+    query = IssueQuery.create!(:name => 'old', :project => @project, :visibility => IssueQuery::VISIBILITY_PUBLIC)
+    query.update_columns(:filters => { 'release_id' => { :operator => '=', :values => ['1'] } },
+                         :column_names => [:subject, :release], :group_by => 'release', :sort_criteria => [['release', 'asc']])
+    assert_page "/projects/#{@project.identifier}/issues?query_id=#{query.id}"
     assert_select "tr#issue-#{@story.id}"
   end
 

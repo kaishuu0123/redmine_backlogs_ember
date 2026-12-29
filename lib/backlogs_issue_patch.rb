@@ -2,13 +2,9 @@ module BacklogsIssuePatch
   extend ActiveSupport::Concern
 
   included do
-    belongs_to :release, :class_name => 'RbRelease', :foreign_key => 'release_id', :optional => true
-
     acts_as_list_with_gaps
 
-    validates :release_relationship, :inclusion => { :in => RbStory::RELEASE_RELATIONSHIP }
-
-    safe_attributes 'story_points', 'position', 'remaining_hours', 'release_id', 'release_relationship'
+    safe_attributes 'story_points', 'position', 'remaining_hours'
 
     before_save :backlogs_before_save
     after_save :backlogs_after_save
@@ -33,15 +29,6 @@ module BacklogsIssuePatch
   # このチケットが属するストーリー (祖先のうちいちばん近いストーリー)
   def story
     @rb_story ||= new_record? ? story_of_new_issue : nearest_story_ancestor
-  end
-
-  def assignable_releases
-    project.releases
-  end
-
-  def release_id=(rid)
-    self.release = nil
-    write_attribute(:release_id, rid)
   end
 
   private

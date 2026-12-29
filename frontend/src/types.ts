@@ -20,7 +20,6 @@ export interface Item {
   category: string | null;
   project_id: number;
   project: string;
-  release_id: number | null;
   fixed_version_id: number | null;
   parent_id: number | null;
   remaining_hours: number | null;
@@ -38,15 +37,6 @@ export interface Sprint {
   status: string;
 }
 
-export interface Release {
-  id: number;
-  name: string;
-  description: string;
-  release_start_date: string | null;
-  release_end_date: string | null;
-  url: string;
-}
-
 export interface Link {
   /** 見出しに直接出すリンク */
   primary?: boolean;
@@ -55,10 +45,9 @@ export interface Link {
 }
 
 export interface Backlog {
-  kind: 'product' | 'sprint' | 'release';
+  kind: 'product' | 'sprint';
   id: number | null;
   sprint?: Sprint;
-  release?: Release;
   stories: Item[];
   accepts_stories: boolean;
   can_add_story: boolean;
@@ -77,7 +66,7 @@ export interface Status {
 
 export interface BacklogData {
   project: { id: number; identifier: string; name: string; tracker_ids: number[] };
-  backlogs: { sprints: Backlog[]; releases: Backlog[]; product: Backlog };
+  backlogs: { sprints: Backlog[]; product: Backlog };
   trackers: { id: number; name: string }[];
   statuses: Status[];
   story_points: number[];

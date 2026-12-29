@@ -1,47 +1,35 @@
 class RbStory < Issue
   acts_as_list_with_gaps
-  RELEASE_RELATIONSHIP = %w(auto initial continued added).freeze
 
   # プロジェクトのバックログ 1 つ分のストーリー。
-  # sprint を指定するとそのスプリント、release を指定するとそのリリース (スプリント未定のもの)、
-  # どちらもなければプロダクトバックログ (未完了のもの)
+  # sprint を指定するとそのスプリント、なければプロダクトバックログ (未完了のもの)
   scope :backlog_scope, lambda { |options|
     stories = where(:project_id => options[:project], :tracker_id => trackers)
 
     if options[:sprint]
       stories.where(:fixed_version_id => options[:sprint]).includes(:project, :fixed_version)
-    elsif options[:release]
-      stories.where(:fixed_version_id => nil, :release_id => options[:release]).includes(:project, :release)
     else
-      stories.where(:fixed_version_id => nil, :release_id => nil,
+      stories.where(:fixed_version_id => nil,
                     :status_id => IssueStatus.where(:is_closed => false)).includes(:project, :status)
     end
   }
 
-  def self.backlog(project_id, sprint_id, release_id)
+  def self.backlog(project_id, sprint_id)
     visible.order("#{table_name}.position").
-      backlog_scope(:project => project_id, :sprint => sprint_id, :release => release_id)
+      backlog_scope(:project => project_id, :sprint => sprint_id)
   end
 
   def self.product_backlog(project)
-    backlog(project.id, nil, nil)
+    backlog(project.id, nil)
   end
 
   def self.sprint_backlog(sprint)
-    backlog(sprint.project.id, sprint.id, nil)
+    backlog(sprint.project.id, sprint.id)
   end
 
-  def self.release_backlog(release)
-    backlog(release.project.id, nil, release.id)
-  end
-
-  # 前後のストーリーを正しく扱うため、スプリントやリリースごとに問い合わせる
+  # 前後のストーリーを正しく扱うため、スプリントごとに問い合わせる
   def self.backlogs_by_sprint(project, sprints)
-    sprints.map { |sprint| { :sprint => sprint, :stories => backlog(project.id, sprint.id, nil) } }
-  end
-
-  def self.backlogs_by_release(project, releases)
-    releases.map { |release| { :release => release, :stories => backlog(project.id, nil, release.id) } }
+    sprints.map { |sprint| { :sprint => sprint, :stories => backlog(project.id, sprint.id) } }
   end
 
   def self.save_and_position(story, params)
@@ -75,7 +63,7 @@ class RbStory < Issue
   end
 
   def list_with_gaps_options
-    { :project => project_id, :sprint => fixed_version_id, :release => release_id }
+    { :project => project_id, :sprint => fixed_version_id }
   end
 
   def tasks

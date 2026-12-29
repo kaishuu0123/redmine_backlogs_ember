@@ -3,7 +3,7 @@ class RbStoriesController < RbApplicationController
 
   # 画面から変更を受け付ける属性
   ATTRIBUTES = %w(subject description tracker_id status_id priority_id assigned_to_id
-                  story_points fixed_version_id release_id).freeze
+                  story_points fixed_version_id).freeze
 
   # チケット番号にマウスを乗せたときの詳細
   def tooltip
@@ -36,8 +36,6 @@ class RbStoriesController < RbApplicationController
     story.status = story.tracker.default_status
     attribs.delete('status_id')
     story.attributes = attribs
-    return unless release_allowed?(story)
-
     if RbStory.save_and_position(story, position_params)
       render :json => { :item => rb_issue_json(story) }
     else
@@ -56,7 +54,6 @@ class RbStoriesController < RbApplicationController
     if attribs.key?('tracker_id') && !story_tracker?(story, attribs['tracker_id'])
       return rb_error(l(:error_rb_invalid_tracker))
     end
-    return unless release_allowed?(story, attribs['release_id'])
 
     if story.update_and_position(attribs.merge(position_params))
       render :json => { :item => rb_issue_json(story.reload) }
@@ -84,11 +81,4 @@ class RbStoriesController < RbApplicationController
     RbStory.trackers_include?(tracker_id) && story.project.trackers.map(&:id).include?(tracker_id.to_i)
   end
 
-  def release_allowed?(story, release_id = story.release_id)
-    return true if release_id.blank? || release_id.to_i == story.release_id_was.to_i && !story.new_record?
-    return true if story.project.releases.any? { |r| r.id == release_id.to_i }
-
-    rb_error(l(:error_rb_invalid_release))
-    false
-  end
 end

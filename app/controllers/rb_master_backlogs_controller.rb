@@ -8,18 +8,6 @@ class RbMasterBacklogsController < RbApplicationController
     sprints = RbStory.backlogs_by_sprint(@project, @project.open_sprints).map { |b|
       sprint_backlog_json(b)
     }
-    releases = RbStory.backlogs_by_release(@project, @project.open_releases_by_date).map { |b|
-      release = b[:release]
-      stories = rb_preload(b[:stories].to_a)
-      {
-        :kind => 'release', :id => release.id, :release => rb_release_json(release),
-        :stories => stories.map { |s| rb_issue_json(s, :list => true) },
-        :accepts_stories => true,
-        :can_add_story => true,
-        :editable => User.current.allowed_to?(:modify_releases, release.project),
-        :links => [link(:label_release, rbx_path('release', release.id))]
-      }
-    }
     product = {
       :kind => 'product', :id => nil,
       :stories => rb_preload(RbStory.product_backlog(@project).to_a).map { |s| rb_issue_json(s, :list => true) },
@@ -32,7 +20,7 @@ class RbMasterBacklogsController < RbApplicationController
     render :json => {
       :project => { :id => @project.id, :identifier => @project.identifier, :name => @project.name,
                     :tracker_ids => (story_trackers & @project.trackers.to_a).map(&:id) },
-      :backlogs => { :sprints => sprints, :releases => releases, :product => product },
+      :backlogs => { :sprints => sprints, :product => product },
       :trackers => story_trackers.map { |t| { :id => t.id, :name => t.name } },
       :statuses => rb_statuses_json(story_trackers),
       :default_tracker_id => Backlogs.setting[:default_story_tracker].to_i,

@@ -1,9 +1,0 @@
-<p>
-  <label for="issue_release_id"><%= l(:field_release) %></label>
-  <%= select_tag('issue[release_id]', content_tag('option', l(:label_no_change_option), :value => '') +
-                 content_tag('option', l(:label_none), :value => 'none') + release_options) %>
-</p>
-<p>
-  <label for="issue_release_relationship"><%= l(:field_release_relationship) %></label>
-  <%= select_tag('issue[release_relationship]', options_for_select([[l(:label_no_change_option), '']] + relationship_options)) %>
-</p>

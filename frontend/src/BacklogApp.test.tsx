@@ -6,7 +6,7 @@ import { BacklogApp } from './BacklogApp';
 const data = {
   project: { id: 1, identifier: 'p', name: 'P', tracker_ids: [2] },
   backlogs: {
-    sprints: [], releases: [],
+    sprints: [],
     product: { kind: 'product', id: null, accepts_stories: true, can_add_story: true, links: [], stories: [] },
   },
   trackers: [{ id: 2, name: 'Story' }],

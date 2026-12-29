@@ -88,7 +88,7 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
   end
 
   test 'move story to a sprint and back' do
-    put "/rb/story/update/#{@first.id}", :params => { :project_id => @project.id, :fixed_version_id => @sprint.id, :release_id => '' }
+    put "/rb/story/update/#{@first.id}", :params => { :project_id => @project.id, :fixed_version_id => @sprint.id }
     assert_response :success
     assert_equal @sprint.id, @first.reload.fixed_version_id
     put "/rb/story/update/#{@first.id}", :params => { :project_id => @project.id, :fixed_version_id => '' }
@@ -156,32 +156,6 @@ class RbMasterBacklogTest < Redmine::IntegrationTest
     get "/rb/master_backlog/#{@project.identifier}/closed_sprints", :params => { :limit => 20 }
     assert_empty ids - json['sprints'].map { |b| b['id'] }
     assert_not json['more']
-  end
-
-  test 'the release page shows the velocity of past sprints' do
-    past = create_sprint(:name => 'Past', :start => Date.today - 20, :finish => Date.today - 10)
-    closed = IssueStatus.where(:is_closed => true).first
-    create_story(:sprint => past, :points => 5, :status => closed)
-    create_story(:sprint => past, :points => 8, :subject => 'unfinished')
-    release = RbRelease.create!(:project => @project, :name => 'R1', :release_start_date => Date.today,
-                                :release_end_date => Date.today + 30)
-    get "/rb/release/#{release.id}"
-    assert_response :success
-    assert_select '.rb-actual-velocity', :text => /5\.0/
-    assert_select 'th', :text => 'Subject'
-    assert_select 'h3', :text => 'Release backlog'
-    assert_no_match(/translation[_ ]missing/i, response.body)
-  end
-
-  test 'release backlog, inline release update and story release' do
-    release = RbRelease.create!(:project => @project, :name => 'R1', :release_start_date => Date.today,
-                                :release_end_date => Date.today + 30)
-    put "/rb/story/update/#{@first.id}", :params => { :project_id => @project.id, :release_id => release.id }
-    assert_response :success
-    assert_equal [@first.id], data['backlogs']['releases'][0]['stories'].map { |s| s['id'] }
-    put "/rb/release/#{release.id}/update", :params => { :name => 'R1b' }
-    assert_response :success
-    assert_equal 'R1b', release.reload.name
   end
 
   test 'every label the screens use is provided' do

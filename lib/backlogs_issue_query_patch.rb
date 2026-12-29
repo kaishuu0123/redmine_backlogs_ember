@@ -1,17 +1,5 @@
 module BacklogsIssueQueryPatch
 
-    def joins_for_order_statement(order_options)
-      joins = super
-      if order_options
-        if order_options.include?("#{RbRelease.table_name}")
-          joins = "" if joins.nil?
-          joins += " LEFT OUTER JOIN #{RbRelease.table_name} ON #{RbRelease.table_name}.id = #{queried_table_name}.release_id"
-        end
-      end
-
-      joins
-    end
-
     def initialize_available_filters
       super
       return unless show_backlogs_issue_items?(project)
@@ -31,15 +19,6 @@ module BacklogsIssueQueryPatch
                            }
       end
 
-      if project
-        backlogs_filters["release_id"] = {
-          :type => :list_optional,
-          :name => l(:field_release),
-          :values => RbRelease.where(project_id: project).order('name ASC').collect { |d| [d.name, d.id.to_s]},
-          :order => 21
-        }
-      end
-    
       backlogs_filters.each do |field, options|
         add_available_filter(field, options)
       end
@@ -54,7 +33,6 @@ module BacklogsIssueQueryPatch
       @available_columns << QueryColumn.new(:story_points, :sortable => "#{Issue.table_name}.story_points")
       @available_columns << QueryColumn.new(:position, :sortable => "#{Issue.table_name}.position")
       @available_columns << QueryColumn.new(:remaining_hours, :sortable => "#{Issue.table_name}.remaining_hours")
-      @available_columns << QueryColumn.new(:release, :sortable => "#{RbRelease.table_name}.name", :groupable => true)
       @available_columns << QueryColumn.new(:backlogs_issue_type)
     end
 

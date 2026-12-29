@@ -42,7 +42,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   const [editing, setEditing] = useState<Editing | null>(null);
   const [hidden, setHidden] = useState<string[] | null>(null);
   const drag = useDragPreview((story, key) => {
-    const target = data && [...data.backlogs.sprints, ...data.backlogs.releases, data.backlogs.product, ...(closed ?? [])].find((x) => backlogKey(x) === key);
+    const target = data && [...data.backlogs.sprints, data.backlogs.product, ...(closed ?? [])].find((x) => backlogKey(x) === key);
     return !!target && target.accepts_stories;
   });
   const dragging = drag.dragging;
@@ -75,7 +75,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
 
   if (!data) return <p className={error ? 'rbx-error' : 'rbx-loading'}>{error ?? '...'}</p>;
   const { labels, can } = data;
-  const open = [...data.backlogs.sprints, ...data.backlogs.releases, data.backlogs.product];
+  const open = [...data.backlogs.sprints, data.backlogs.product];
   const all = [...open, ...(closed ?? [])];
   const lists: Lists = Object.fromEntries(all.map((b) => [backlogKey(b), b.stories]));
   const byKey = new Map(all.map((b) => [backlogKey(b), b]));
@@ -97,7 +97,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
     }
     setHidden(next);
   }
-  const nameOf = (b: Backlog) => b.sprint?.name ?? b.release?.name ?? labels.product_backlog;
+  const nameOf = (b: Backlog) => b.sprint?.name ?? labels.product_backlog;
   const close = () => setEditing(null);
 
   async function loadClosed(limit = closedLimit) {
@@ -123,7 +123,6 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
       ...data,
       backlogs: {
         sprints: data.backlogs.sprints.map(apply),
-        releases: data.backlogs.releases.map(apply),
         product: apply(data.backlogs.product),
       },
     });
@@ -165,7 +164,6 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
                 ...values,
                 project_id: data!.project.id,
                 fixed_version_id: backlog.kind === 'sprint' ? backlog.id : undefined,
-                release_id: backlog.kind === 'release' ? backlog.id : undefined,
               }),
             )
           }
@@ -215,15 +213,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   }
 
   function headerForm(backlog: Backlog, field: string | null) {
-    const { sprint, release } = backlog;
-    const fields: Field[] = release
-      ? [
-          { name: 'name', label: labels.name, type: 'text', value: release.name, required: true },
-          { name: 'release_start_date', label: labels.release_start_date, type: 'date', value: release.release_start_date ?? '', required: true },
-          { name: 'release_end_date', label: labels.release_end_date, type: 'date', value: release.release_end_date ?? '', required: true },
-        ]
-      : sprintFields(sprint);
-    const path = release ? `release/${release.id}` : `sprint/${backlog.id}`;
+    const fields = sprintFields(backlog.sprint);
     return (
       <InlineForm
         className="rbx-inline-header"
@@ -231,7 +221,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
         focus={field ?? 'name'}
         labels={labels}
         onClose={close}
-        onSave={(changed) => mutate(() => send('PUT', `${base}/${path}/update`, changed))}
+        onSave={(changed) => mutate(() => send('PUT', `${base}/sprint/${backlog.id}/update`, changed))}
       />
     );
   }
@@ -249,15 +239,11 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   function renderBacklog(backlog: Backlog) {
     const key = backlogKey(backlog);
     const name = nameOf(backlog);
-    const canEditHeader = backlog.kind === 'sprint' ? can.update_sprints : backlog.kind === 'release' && !!backlog.editable;
+    const canEditHeader = backlog.kind === 'sprint' && can.update_sprints;
     const editHeader = (field: string | null) => canEditHeader && setEditing({ type: 'header', key, field });
     const editingHeader = editing?.type === 'header' && editing.key === key ? editing : null;
     const newStoryHere = editing?.type === 'new-story' && editing.key === key;
-    const dates = backlog.sprint
-      ? [backlog.sprint.sprint_start_date, backlog.sprint.effective_date]
-      : backlog.release
-        ? [backlog.release.release_start_date, backlog.release.release_end_date]
-        : null;
+    const dates = backlog.sprint ? [backlog.sprint.sprint_start_date, backlog.sprint.effective_date] : null;
     const dragged = items.find((i) => i.id === dragging);
     const refused =
       !!dragged && findContainer(lists, dragged.id) !== key && !backlog.accepts_stories;
@@ -278,14 +264,13 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
                     name
                   )}
                 </span>
-                {backlog.release && <small className="rbx-kind">{labels.release}</small>}
                 {backlog.sprint && <PhaseTag sprint={backlog.sprint} labels={labels} />}
               </h3>
               {dates && (
                 <span className="rbx-dates">
-                  <span onClick={() => editHeader(backlog.release ? 'release_start_date' : 'sprint_start_date')}>{dates[0] ?? ''}</span>
+                  <span onClick={() => editHeader('sprint_start_date')}>{dates[0] ?? ''}</span>
                   {' - '}
-                  <span onClick={() => editHeader(backlog.release ? 'release_end_date' : 'effective_date')}>{dates[1] ?? ''}</span>
+                  <span onClick={() => editHeader('effective_date')}>{dates[1] ?? ''}</span>
                 </span>
               )}
             </>
@@ -365,7 +350,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
     );
   }
 
-  const leftAll = [...data.backlogs.sprints, ...data.backlogs.releases];
+  const leftAll = data.backlogs.sprints;
   const left = leftAll.filter(shown);
   const newSprint = editing?.type === 'new-sprint';
   const showLeft = newSprint || left.length > 0 || leftAll.length === 0;
@@ -408,7 +393,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
           onToggle={toggleShown}
           groups={[
             { label: labels.sprints, items: data.backlogs.sprints.map(option) },
-            { label: labels.backlogs, items: [...data.backlogs.releases, data.backlogs.product].map(option) },
+            { label: labels.backlogs, items: [data.backlogs.product].map(option) },
           ]}
         />
       </Toolbar>

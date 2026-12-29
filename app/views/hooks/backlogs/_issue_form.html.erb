@@ -6,14 +6,6 @@
       <%= form.select(:story_points, options_for_select(Backlogs.setting[:story_points].split(',').map(&:to_f), issue.story_points&.to_f&.to_s), :include_blank => true) %>
     <% end %>
   </p>
-  <% if release_options %>
-    <div class="splitcontentleft"><p>
-      <%= form.select(:release_id, release_options, :include_blank => true) %>
-    </p></div>
-    <div class="splitcontentright"><p>
-      <%= form.select(:release_relationship, relationship_options) %>
-    </p></div>
-  <% end %>
   <% if copy_from %>
     <p><label for="link_to_original"><%= l(:rb_label_link_to_original) %></label><%= check_box_tag('link_to_original', copy_from, true) %></p>
     <p><label><%= l(:rb_label_copy_tasks) %></label>

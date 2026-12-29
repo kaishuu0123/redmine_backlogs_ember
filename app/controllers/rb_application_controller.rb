@@ -2,7 +2,7 @@
 class RbApplicationController < ApplicationController
   include RbJsonHelper
 
-  helper :rb_json, :rb_common, :rb_form, :projects, :custom_fields
+  helper :rb_json, :rb_common, :projects, :custom_fields
 
   before_action :load_project, :authorize, :check_if_plugin_is_configured
 
@@ -14,12 +14,6 @@ class RbApplicationController < ApplicationController
     @project = if params[:sprint_id]
                  load_sprint
                  @sprint.project
-               elsif params[:release_id].present?
-                 load_release
-                 @release.project
-               elsif params[:release_multiview_id].present?
-                 load_release_multiview
-                 @release_multiview.project
                elsif params[:project_id]
                  Project.find(params[:project_id])
                else
@@ -71,11 +65,4 @@ class RbApplicationController < ApplicationController
     @sprint = RbSprint.find(params[:sprint_id])
   end
 
-  def load_release
-    @release = RbRelease.find(params[:release_id])
-  end
-
-  def load_release_multiview
-    @release_multiview = RbReleaseMultiview.find(params[:release_multiview_id])
-  end
 end

@@ -11,11 +11,8 @@ class RbPermissionsTest < Redmine::IntegrationTest
     @sprint = create_sprint
     @story = create_story(:sprint => @sprint)
     @task = create_task(@story)
-    @release = RbRelease.create!(:project => @project, :name => 'R1', :release_start_date => Date.today, :release_end_date => Date.today + 30)
-    @story.reload.update!(:release_id => @release.id)
-    @multiview = RbReleaseMultiview.create!(:project => @project, :name => 'M', :release_ids => [@release.id])
 
-    member('viewer', [:view_issues, :view_master_backlog, :view_taskboards, :view_releases])
+    member('viewer', [:view_issues, :view_master_backlog, :view_taskboards])
     member('plain', [:view_issues, :add_issues, :edit_issues, :log_time])
     create_user('outsider')
   end
@@ -39,8 +36,6 @@ class RbPermissionsTest < Redmine::IntegrationTest
     [
       "/rb/master_backlog/#{p}", "/rb/master_backlog/#{p}/data", "/rb/master_backlog/#{p}/closed_sprints",
       "/rb/taskboards/#{@sprint.id}", "/rb/taskboards/#{@sprint.id}/data", "/rb/projects/#{p}/taskboard",
-      "/rb/releases/#{p}", "/rb/release/#{@release.id}", "/rb/release/#{p}/new", "/rb/release/#{@release.id}/edit",
-      "/rb/releases_multiview/#{p}/new", "/rb/releases_multiview/#{@multiview.id}", "/rb/releases_multiview/#{@multiview.id}/edit",
       "/rb/story/tooltip/#{@story.id}?project_id=#{p}", "/rb/story/statuses/#{@story.id}?project_id=#{p}",
       '/my/page', '/my/account', "/projects/#{p}/roadmap", "/versions/#{@sprint.id}", "/projects/#{p}/issues",
       "/issues/#{@story.id}", "/issues/#{@task.id}", "/issues/#{@story.id}/edit", "/issues/#{@task.id}/edit",
@@ -86,16 +81,10 @@ class RbPermissionsTest < Redmine::IntegrationTest
       [:post, '/rb/sprint/create', { :project_id => p, :name => 'x' }],
       [:put, "/rb/sprint/#{@sprint.id}/update", { :name => 'changed' }],
       [:put, "/rb/sprint/#{@sprint.id}/close", {}],
-      [:put, "/rb/sprints/#{p}/close_completed", {}],
-      [:post, "/rb/release/#{p}/new", { :release => { :name => 'x' } }],
-      [:put, "/rb/release/#{@release.id}/update", { :name => 'changed' }],
-      [:post, "/rb/releases_multiview/#{p}/new", { :release_multiview => { :name => 'x' } }],
-      [:delete, "/rb/release/#{@release.id}", {}],
-      [:delete, "/rb/releases_multiview/#{@multiview.id}", {}]
+      [:put, "/rb/sprints/#{p}/close_completed", {}]
     ]
     state = lambda do
-      [Issue.order(:id).pluck(:subject, :status_id), Version.order(:id).pluck(:name, :status),
-       RbRelease.order(:id).pluck(:name), RbReleaseMultiview.count]
+      [Issue.order(:id).pluck(:subject, :status_id), Version.order(:id).pluck(:name, :status)]
     end
 
     [nil, 'outsider', 'plain', 'viewer'].each do |login|

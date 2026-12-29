@@ -2,7 +2,7 @@
 module RbJsonHelper
   # 画面で使う文言。キーは JS 側のキー、値は翻訳キー。
   LABELS = {
-    :product_backlog => :backlogs_product_backlog, :sprint => :label_rb_sprint, :release => :label_release,
+    :product_backlog => :backlogs_product_backlog, :sprint => :label_rb_sprint,
     :phase_upcoming => :label_rb_phase_upcoming, :phase_current => :label_rb_phase_current,
     :phase_overdue => :label_rb_phase_overdue, :phase_closed => :label_rb_phase_closed,
     :new_story => :label_new_story, :new_sprint => :label_new_sprint, :new_task => :label_new_task,
@@ -16,7 +16,6 @@ module RbJsonHelper
     :project => :field_project, :category => :field_category, :story_points => :field_story_points, :total_points => :label_total_points,
     :remaining_hours => :field_remaining_hours, :name => :field_name,
     :start_date => :field_start_date, :end_date => :field_effective_date,
-    :release_start_date => :field_release_start_date, :release_end_date => :field_release_end_date,
     :time_entry_hours => :field_hours, :time_entry_comments => :field_comments,
     :time_entry_spent_on => :label_rb_work_date, :log_time => :button_log_time, :time_entry_user => :field_user,
     :save => :button_save, :cancel => :button_cancel, :create => :button_create,
@@ -61,7 +60,7 @@ module RbJsonHelper
       :color => rb_color(issue.assigned_to),
       :category => issue.category&.name,
       :project_id => issue.project_id, :project => issue.project.name,
-      :release_id => issue.release_id, :fixed_version_id => issue.fixed_version_id,
+      :fixed_version_id => issue.fixed_version_id,
       :parent_id => issue.parent_id, :remaining_hours => issue.remaining_hours,
       :estimated_hours => issue.estimated_hours, :position => issue.position,
       :editable => editable, :url => issue_path(issue)
@@ -83,16 +82,6 @@ module RbJsonHelper
       :id => sprint.id, :name => sprint.name, :description => sprint.description.to_s,
       :sprint_start_date => sprint.sprint_start_date, :effective_date => sprint.effective_date,
       :status => sprint.status, :project_id => sprint.project_id
-    }
-  end
-
-  def rb_release_json(release)
-    {
-      :id => release.id, :name => release.name, :description => release.description.to_s,
-      :release_start_date => release.release_start_date&.to_date,
-      :release_end_date => release.release_end_date&.to_date,
-      :status => release.status, :project_id => release.project_id,
-      :url => rbx_path('release', release.id)
     }
   end
 

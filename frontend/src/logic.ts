@@ -43,8 +43,7 @@ export function storyMoveParams(target: Backlog, list: Item[], itemId: number, c
   const params = positionParams(list, itemId);
   if (!changedContainer) return params;
   if (target.kind === 'sprint') return { ...params, fixed_version_id: target.id };
-  if (target.kind === 'release') return { ...params, fixed_version_id: null, release_id: target.id };
-  return { ...params, fixed_version_id: null, release_id: null };
+  return { ...params, fixed_version_id: null };
 }
 
 export function sumPoints(items: Item[]): number {

@@ -2,19 +2,6 @@
 # JSON 側は URL に .json を付けない: Redmine は format=json を API リクエストとみなし、
 # セッション認証を使わないため。
 scope '/rb', :as => 'rb' do
-  get    'releases/:project_id',          :to => 'rb_releases#index'
-  match  'release/:project_id/new',       :to => 'rb_releases#new',    :via => :get
-  post   'release/:project_id/new',       :to => 'rb_releases#create'
-  get    'release/:release_id',           :to => 'rb_releases#show'
-  delete 'release/:release_id',           :to => 'rb_releases#destroy'
-  match  'release/:release_id/edit',      :to => 'rb_releases#edit',   :via => [:get, :post]
-  put    'release/:release_id/update',    :to => 'rb_releases#update'
-
-  match  'releases_multiview/:project_id/new',             :to => 'rb_releases_multiview#new',     :via => [:get, :post]
-  get    'releases_multiview/:release_multiview_id',       :to => 'rb_releases_multiview#show'
-  delete 'releases_multiview/:release_multiview_id',       :to => 'rb_releases_multiview#destroy'
-  match  'releases_multiview/:release_multiview_id/edit',  :to => 'rb_releases_multiview#edit',    :via => [:get, :post]
-
   get 'issues/backlog/product/:project_id',      :to => 'rb_queries#show'
   get 'issues/backlog/sprint/:sprint_id',        :to => 'rb_queries#show'
 

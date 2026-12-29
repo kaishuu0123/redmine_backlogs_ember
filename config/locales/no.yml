@@ -24,7 +24,6 @@
   backlogs_task: Task
   backlogs_task_tracker: "Task tracker"
   comma_delimited_numbers: "Kommaseparerte tall"
-  error_release_end_after_start: "Sluttdato for utgivelse må være etter startdato"
   error_sprint_end_before_start: "Sprint cannot end before it starts"
   event_sprint_summary: "%{project}: %{summary}"
   field_assigned_to: "Assigned To"
@@ -36,9 +35,6 @@
   field_priority: Priority
   field_project_id: "Project Id"
   field_release: Release
-  field_release_end_date: "Utgivelse sluttdato"
-  field_release_relationship: "Release relationship"
-  field_release_start_date: "Utgivelse startdato"
   field_remaining_hours: "Remaining (hours)"
   field_story_points: Storypoeng
   field_subject: Emne
@@ -52,20 +48,11 @@
   label_backlogs: Backlogs
   label_backlogs_unconfigured: "Ingen backlogs er konfigurert ennå. Vennligst gå til %{administration} > %{plugins}, klikk så %{configure} - lenken for dette innstikket. Så snart feltene er satt kan dette verktøyet tas i bruk."
   label_close_completed_sprints: "Close completed Sprints"
-  label_closed_releases: "Closed releases"
   label_column_width: "Column width"
   label_filter_tasks: "Filter by user"
   label_my_tasks: "My tasks"
   label_new_sprint: "New Sprint"
   label_new_story: "New Story"
-  label_release: Utgivelse
-  label_release_new: "Ny utgivelse"
-  label_release_planning: "Planlegging av utgivelse"
-  label_release_plural: Utgivelser
-  label_release_relationship_added: Added
-  label_release_relationship_auto: Auto
-  label_release_relationship_continued: Continued
-  label_release_relationship_initial: Initial
   label_show_completed_sprints: "Show Completed Sprints"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Stories

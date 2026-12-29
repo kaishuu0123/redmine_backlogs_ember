@@ -48,10 +48,9 @@ describe('story parameters', () => {
     expect(positionParams(list, 3)).toEqual({ prev_id: 2 });
     expect(positionParams([item(1)], 1)).toEqual({});
   });
-  it('sets the version and release for the destination', () => {
+  it('sets the version for the destination', () => {
     expect(storyMoveParams(backlog('sprint', 7), list, 1, true)).toEqual({ next_id: 2, fixed_version_id: 7 });
-    expect(storyMoveParams(backlog('release', 5), list, 1, true)).toEqual({ next_id: 2, fixed_version_id: null, release_id: 5 });
-    expect(storyMoveParams(backlog('product', null), list, 1, true)).toEqual({ next_id: 2, fixed_version_id: null, release_id: null });
+    expect(storyMoveParams(backlog('product', null), list, 1, true)).toEqual({ next_id: 2, fixed_version_id: null });
     expect(storyMoveParams(backlog('sprint', 7), list, 1, false)).toEqual({ next_id: 2 });
   });
   it('encodes null as a blank value and skips undefined', () => {

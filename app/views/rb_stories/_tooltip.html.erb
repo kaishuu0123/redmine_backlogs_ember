@@ -10,8 +10,7 @@
       [:story_remaining_hours, remaining_hours_or_empty(tooltip)],
       [:field_category, tooltip.category],
       [:story_spent_time, tooltip.total_spent_hours.round(2)],
-      [:field_project, project_name_or_empty(tooltip)],
-      [:field_release, release_or_empty(tooltip)]].each do |label, value| %>
+      [:field_project, project_name_or_empty(tooltip)]].each do |label, value| %>
     <div><b><%= I18n.t label %></b>: <%= value.to_s.presence || '-' %></div>
   <% end %>
   <%= custom_fields_or_empty(tooltip) %>

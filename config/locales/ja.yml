@@ -42,7 +42,6 @@ ja:
   label_rb_version_points: "ストーリーポイント: 達成 %{done} / 全 %{total}"
   backlogs_task_tracker: タスクとして扱うトラッカー
   comma_delimited_numbers: "選択肢にする数字をカンマで区切って入力します（例: 1,2,3,5,8,13）。"
-  error_release_end_after_start: "リリース終了日は開始日より後に設定してください"
   error_sprint_end_before_start: 終了日は開始日より後にしてください
   event_sprint_summary: "%{project}: %{summary}"
   field_assigned_to: 担当者
@@ -54,10 +53,6 @@ ja:
   field_priority: 優先度
   field_project_id: プロジェクトID
   field_release: リリース
-  field_release_ids: リリース
-  field_release_end_date: リリース終了日
-  field_release_relationship: リリース関係
-  field_release_start_date: リリース開始日
   field_remaining_hours: 残り時間
   field_story_points: ストーリーポイント
   field_subject: 題名
@@ -72,9 +67,7 @@ ja:
   text_rb_take_over_required: "旧 redmine_backlogs の記録がまだ引き継がれていません。DB をバックアップしてから、サーバーで次のコマンドを実行してください。"
   label_backlogs_unconfigured: "バックログが設定されていません。%{administration} > %{plugins} から %{configure} をクリックして設定してください。フィールドを設定後、このページへ戻りツールを利用してください。"
   label_rb_confirm_close_completed: "終了日を過ぎていて、未完了のチケットがないスプリントをすべてクローズします。よろしいですか？"
-  label_rb_release_backlog: "リリースバックログ"
   label_rb_closed_sprints: "終了したスプリント"
-  label_rb_release_count: "進行中のリリース: %{count}件"
   label_rb_sprints_group: "スプリント"
   label_rb_show_empty_stories: "タスクのないストーリーを表示"
   label_rb_actual_velocity: "実績ベロシティ (直近スプリントの平均)"
@@ -90,23 +83,12 @@ ja:
   label_rb_phase_closed: "クローズ済み"
   label_rb_confirm_discard: "変更を破棄して閉じますか？"
   label_close_completed_sprints: 完了したスプリントをクローズ
-  label_closed_releases: クローズされたリリース
   label_column_width: 列の幅
   label_filter_tasks: フィルタ
   label_my_tasks: 自分のタスク
   label_new_sprint: 新しいスプリント
   label_new_story: 新しいストーリー
   label_total_points: 合計ポイント
-  label_release: リリース
-  label_release_multiview: "リリースマルチビュー"
-  label_release_multiview_new: "新しいリリースマルチビュー"
-  label_release_new: 新しいリリース
-  label_release_planning: リリース計画
-  label_release_plural: リリース
-  label_release_relationship_added: 追加
-  label_release_relationship_auto: 自動
-  label_release_relationship_continued: 継続
-  label_release_relationship_initial: 初期
   label_show_completed_sprints: 完了したスプリントを表示
   label_sprint_name: "スプリント: %{name}"
   label_stories: ストーリー
@@ -141,6 +123,5 @@ ja:
   label_rb_error: "エラー"
   error_rb_status_not_allowed: "ワークフローで許可されていないステータス変更です"
   error_rb_invalid_tracker: "トラッカーが不正です"
-  error_rb_invalid_release: "リリースが不正です"
   error_rb_parent_required: "参照できる親チケットを指定してください"
   label_new_task: "新しいタスク"

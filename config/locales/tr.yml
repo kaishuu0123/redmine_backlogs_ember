@@ -23,7 +23,6 @@ tr:
   backlogs_task: Görev
   backlogs_task_tracker: "Görev türü"
   comma_delimited_numbers: "Virgül ile ayrılmış numaralar"
-  error_release_end_after_start: "Sürüm tarihi başlangıç tarihinden sonra olmalı."
   error_sprint_end_before_start: "Sprint başlamadan bitemez"
   event_sprint_summary: "%{project}: %{summary}"
   field_assigned_to: "Atanan"
@@ -35,10 +34,6 @@ tr:
   field_priority: Öncelik
   field_project_id: "Proje ID'si"
   field_release: Sürüm
-  field_release_ids: Sürümler
-  field_release_end_date: "Sürüm sonu tarihi"
-  field_release_relationship: "Sürüm ilişkisi"
-  field_release_start_date: "Sürüm başı tarihi"
   field_remaining_hours: "Kalan (saat)"
   field_story_points: "Öykü puanı"
   field_subject: Konu
@@ -52,22 +47,11 @@ tr:
   label_backlogs: Birikmiş işler
   label_backlogs_unconfigured: "Birikmiş işler henüzz yapılandırılmamış. Lütfen %{administration} > %{plugins} yolunu takip ederek bu eklenti için %{configure} bağlantısına tıklayın. Alanları belirledikten sonra aracı kullanmak için bu sayfaya geri dönün."
   label_close_completed_sprints: "Tamamlanan Sprintler'i kapat"
-  label_closed_releases: "Sürümleri kapat"
   label_column_width: "Sütun genişliği"
   label_filter_tasks: "Kullanıcı filitresi"
   label_my_tasks: "Görevlerim"
   label_new_sprint: "Yeni sprint"
   label_new_story: "Yeni Öykü"
-  label_release: Sürüm
-  label_release_multiview: "Çoklu görüntü sürümü"
-  label_release_multiview_new: "Yeni çoklu görüntü sürümü"
-  label_release_new: "Yeni sürüm"
-  label_release_planning: "Sürüm Planlama"
-  label_release_plural: Sürümler
-  label_release_relationship_added: Ekli
-  label_release_relationship_auto: Otomatik
-  label_release_relationship_continued: Devam eden
-  label_release_relationship_initial: İlk
   label_show_completed_sprints: "Tamamlanan Sprintleri Göster"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Öyküler

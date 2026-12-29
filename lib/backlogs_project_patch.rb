@@ -2,8 +2,6 @@ module BacklogsProjectPatch
   extend ActiveSupport::Concern
 
   included do
-    has_many :releases, -> { order "#{RbRelease.table_name}.release_start_date DESC, #{RbRelease.table_name}.name DESC" }, :class_name => 'RbRelease', :inverse_of => :project, :dependent => :destroy
-    has_many :releases_multiview, :class_name => 'RbReleaseMultiview', :dependent => :destroy
     include Backlogs::ActiveRecord::Attributes
   end
 
@@ -47,17 +45,6 @@ module BacklogsProjectPatch
       sort_by { |s| [s.sprint_start_date || Date.new(9999), s.id] }
   end
 
-  def open_releases_by_date
-    order = Backlogs.setting[:sprint_sort_order] == 'desc' ? 'DESC' : 'ASC'
-    releases.visible.open.
-      order("#{RbRelease.table_name}.release_end_date #{order}, #{RbRelease.table_name}.release_start_date #{order}")
-  end
-
-  def closed_releases_by_date
-    order = Backlogs.setting[:sprint_sort_order] == 'desc' ? 'DESC' : 'ASC'
-    releases.visible.closed.
-      order("#{RbRelease.table_name}.release_end_date #{order}, #{RbRelease.table_name}.release_start_date #{order}")
-  end
 end
 
 Project.include(BacklogsProjectPatch)

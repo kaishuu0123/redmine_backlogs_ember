@@ -29,19 +29,9 @@ Redmine::Plugin.register :redmine_backlogs_ember do
                                         :rb_queries         => :show
                                       }
 
-    permission :view_releases,        {
-                                        :rb_releases => [:index, :show]
-                                      }
-
     permission :view_taskboards,      {
                                         :rb_taskboards => [:current, :show, :data],
                                         :rb_stories    => :tooltip
-                                      }
-
-    # Release permissions
-    permission :modify_releases,      {
-                                        :rb_releases => [:new, :create, :edit, :update, :destroy],
-                                        :rb_releases_multiview => [:new, :show, :edit, :destroy]
                                       }
 
     # Sprint permissions
@@ -69,7 +59,6 @@ Redmine::Plugin.register :redmine_backlogs_ember do
   menu :project_menu, :rb_master_backlogs, { controller: :rb_master_backlogs, action: :show }, caption: :label_backlogs, after: :roadmap, param: :project_id, if: Proc.new { Backlogs.configured? }
   menu :project_menu, :rb_taskboards, { controller: :rb_taskboards, action: :current }, caption: Proc.new {|project| BacklogsBoardMenu.caption(project) }, after: :rb_master_backlogs, param: :project_id, if: Proc.new {|project| Backlogs.configured? && project&.board_sprint },
     children: Proc.new {|project| BacklogsBoardMenu.items(project) }
-  menu :project_menu, :rb_releases, { controller: :rb_releases, action: :index }, caption: :label_release_plural, after: :rb_taskboards, param: :project_id, if: Proc.new { Backlogs.configured? }
 
 end
 
@@ -88,7 +77,6 @@ end
   'BacklogsUserPatch',
   'BacklogsCustomFieldPatch',
   'BacklogsIssueQueryPatch',
-  'BacklogsTimeReportPatch',
   'BacklogsMyControllerPatch',
   'BacklogsIssuesControllerPatch',
   'BacklogsHooks'

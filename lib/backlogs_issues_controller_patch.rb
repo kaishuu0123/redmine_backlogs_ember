@@ -24,7 +24,6 @@ module BacklogsIssuesControllerPatch
 
       story = RbStory.find(node.at('.//id').text)
       node << body.create_element('story_points', story.story_points.to_s)
-      node << body.create_element('release', :id => story.release_id.to_s, :name => story.release.to_s) if story.release
     end
 
     response.body = body.to_xml
@@ -42,7 +41,6 @@ module BacklogsIssuesControllerPatch
 
       story = RbStory.find(issue['id'])
       issue['story_points'] = story.story_points
-      issue['release'] = { :release => { :id => story.release_id, :name => story.release.name } } if story.release
     end
 
     response.body = wrapped ? "#{callback}(#{body.to_json})" : body.to_json
