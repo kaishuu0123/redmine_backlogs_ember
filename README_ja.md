@@ -6,6 +6,17 @@
 バックログとかんばんの画面は React + TypeScript で作り直しています（ソースは `frontend/`、ビルド結果は `assets/`）。
 2.4 系からの移行手順は [UPGRADE_ja.md](UPGRADE_ja.md) を参照してください。
 
+## 作者
+
+Redmine Backlogs Ember は kaishuu0123 が開発しています。
+質問や不具合の報告は、このリポジトリにお願いします。元の Redmine Backlogs の作者は Ember に関わっていないので、
+Ember の件で問い合わせないでください。
+
+元になった [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs) の作者は、
+friflaj (Emiliano Heyns), Mark Maglana, John Yani, mikoto20000, Frank Blendinger, Bo Hansen, stevel, Patrick Atamaniuk と、
+多くの貢献者の皆さんです ([CREDITS.txt](CREDITS.txt))。
+ライセンスは GPL v2 です ([LICENSE.txt](LICENSE.txt))。
+
 ## 検証したバージョン
 
 2026-12-28 時点。Ruby 3.4.13 を使っています (Rails は Redmine 6.1 が 7.2.4、ほかは 8.1.4.1)。

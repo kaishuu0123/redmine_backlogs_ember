@@ -1,6 +1,21 @@
+Redmine Backlogs Ember is developed by kaishuu0123. The people listed below are not
+involved in Ember; please do not contact them about it.
+
+It is based on Redmine Backlogs (https://github.com/backlogs/redmine_backlogs).
+Its authors:
+
+* friflaj (Emiliano Heyns)
+* Mark Maglana
+* John Yani
+* mikoto20000
+* Frank Blendinger
+* Bo Hansen
+* stevel
+* Patrick Atamaniuk
+
 Thanks to the following people for their help:
 
-* The awesome contributors of Backlogs: https://github.com/backlogs/redmine_backlogs/graphs/contributors
+* The awesome contributors of Backlogs
 * Emiliano Heyns - Project maintainer
 * Mark Maglana (relaxdiego) - Some guy who used to contribute code
 * Guy Naor - Project sponsorship

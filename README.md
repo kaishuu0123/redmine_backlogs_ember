@@ -65,12 +65,20 @@ SCREENSHOTS
 
 ![Release](screenshots/release.png)
 
+AUTHORS
+-------
+Redmine Backlogs Ember is developed by kaishuu0123.
+Please send questions and bug reports to this repository. The authors of the original Redmine Backlogs
+are not involved in Ember, so please do not contact them about it.
+
+It is based on [Redmine Backlogs](https://github.com/backlogs/redmine_backlogs), written by
+friflaj (Emiliano Heyns), Mark Maglana, John Yani, mikoto20000, Frank Blendinger, Bo Hansen, stevel, Patrick Atamaniuk and many other contributors.
+See [CREDITS.txt](CREDITS.txt).
+
 LICENSE
 -------
 This plugin is released under the GPL v2 license. See
 LICENSE.txt for more information.
-
-Due to time restraints I can only support the latest release, PLEASE take this into consideration before posting issues. Upgrade first.
 
 
 日本語の説明と、作り直した画面で落ちている機能の一覧は [README_ja.md](README_ja.md) にあります。
