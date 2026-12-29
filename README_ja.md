@@ -7,21 +7,32 @@ Redmine でアジャイル開発をするためのプラグインです。Redmin
 
 English: [README.md](README.md)
 
-## できること
+## 主な機能
 
 - バックログ: ドラッグ＆ドロップでの並び替え、スプリントの計画、その場での編集
 - かんばん: タスクの追加、ステータス間の移動、作業時間の記録
 - ストーリーポイントと、ロードマップでのベロシティ表示
 
-![バックログ](screenshots/backlogs.png)
+## スクリーンショット
 
-![かんばん](screenshots/taskboard.png)
+### バックログ
+
+![バックログ](screenshots/ja/backlogs.png)
+
+### かんばん
+
+![かんばん](screenshots/ja/taskboard.png)
 
 ## 動作環境
 
-- Redmine 6.1 または 7.0、RedMica 4.2 (Redmine 6.0 以前には対応していません)
+- Redmine 6.1 以降
+  - 6.1
+  - 7.0
+- RedMica 4.2
 - Ruby 3.2 以降
-- MySQL、MariaDB、PostgreSQL、SQLite ([検証したバージョン](docs/development_ja.md#検証したバージョン))
+- MySQL、MariaDB、PostgreSQL、SQLite
+
+検証したバージョンと組み合わせは [検証したバージョン](docs/development_ja.md#検証したバージョン) を参照してください。
 
 ビルド済みの JavaScript と CSS をリポジトリに含めているため、動かすのに Node.js は不要です。
 
@@ -38,9 +49,9 @@ English: [README.md](README.md)
 
 実行したら Redmine を再起動します。
 
-### 初期設定
+### インストール後の初期設定
 
-使い始める前に次の設定をします。足りないと、バックログのメニューが出なかったり、チケットを作れなかったりします。
+Redmine を再起動したら、使い始める前に次の設定をします。足りないと、バックログのメニューが出なかったり、チケットを作れなかったりします。
 
 1. 管理 > 選択肢の値: チケットの優先度のどれかを「デフォルト値」にします。
 2. 管理 > トラッカー: ストーリー用とタスク用のトラッカー (例: ストーリー、タスク) を用意し、

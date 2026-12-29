@@ -13,15 +13,26 @@ The name comes from the embers still glowing in a backlog, the large log at the 
 - Task board: add tasks, move them between statuses, log time
 - Story points, and velocity on the roadmap
 
+## Screenshots
+
+### Backlog
+
 ![Backlog](screenshots/backlogs.png)
+
+### Task board
 
 ![Task board](screenshots/taskboard.png)
 
 ## Requirements
 
-- Redmine 6.1 or 7.0, or RedMica 4.2 (Redmine 6.0 and earlier are not supported)
+- Redmine 6.1 or later
+  - 6.1
+  - 7.0
+- RedMica 4.2
 - Ruby 3.2 or later
-- MySQL, MariaDB, PostgreSQL or SQLite (see [tested versions](docs/development.md#tested-versions))
+- MySQL, MariaDB, PostgreSQL or SQLite
+
+See [tested versions](docs/development.md#tested-versions) for the versions and combinations that have been tested.
 
 Node.js is not needed to run it: the built JavaScript and CSS are in the repository.
 
@@ -38,9 +49,9 @@ The directory name must be `redmine_backlogs_ember`. Run in the Redmine root:
 
 Restart Redmine.
 
-### Setup
+### Setup after installation
 
-Do these before you start using it. Without them the Backlogs menu does not appear or items cannot be created.
+After restarting Redmine, do these before you start using it. Without them the Backlogs menu does not appear or items cannot be created.
 
 1. Administration > Enumerations: make sure one issue priority is the default.
 2. Administration > Trackers: create the trackers for stories and tasks (for example Story and Task),
