@@ -1,23 +1,15 @@
 ---
 ? "no"
 :
-  backlogs_active: aktiv
   backlogs_any: noen
-  backlogs_burndown_print_height: "Burndown print height"
-  backlogs_burndown_print_width: "Burndown print width"
-  backlogs_burndown_settings: "Burndown settings"
   backlogs_default_story_tracker: "Default story tracker"
   backlogs_general_settings: "General settings"
-  backlogs_impediment: Impedimenter
   backlogs_new_story_position: "Newly created stories go to the"
   backlogs_new_story_position_bottom: "bottom (requires restart)"
   backlogs_new_story_position_top: top
-  backlogs_not_all_themes_are_supported: "Not all themes are supported."
   backlogs_pblpage_settings: "Product backlog page settings"
-  backlogs_points_burn_direction: "Poeng burn opp/ned"
   backlogs_product_backlog: "Produkt backlog"
   backlogs_show_priority: "Show task priority on taskboard"
-  backlogs_show_redmine_std_header: "Show redmine header in backlogs"
   backlogs_sprint_sort_order: "Sort Sprints by start date"
   backlogs_sprint_sort_order_asc: ascending
   backlogs_sprint_sort_order_desc: descending
@@ -32,23 +24,12 @@
   backlogs_task: Task
   backlogs_task_tracker: "Task tracker"
   comma_delimited_numbers: "Kommaseparerte tall"
-  current_open_story_points: "Gjeldende åpen story sine poeng:"
-  error_blank: "kan ikke være blank"
-  error_greater_than_start_date: "kan ikke være før Startdato"
-  error_inclusion: "er ikke inkludert i listen"
-  error_intro_plural: "Følgende feil oppsto:"
-  error_intro_singular: "Følgende feil oppsto:"
-  error_must_have_comma_delimited_list: "krever en kommaseparert liste med story eller task IDer"
-  error_no_workflow_for_task_tracker: "Du har ikke tilgang til tasktrackeren. Dersom du mener dette er en feil, så vennligst ta kontakt med administrator for å få tilgang."
-  error_outro: "Vennligst rett feilene over før du forsøker igjen."
   error_release_end_after_start: "Sluttdato for utgivelse må være etter startdato"
   error_sprint_end_before_start: "Sprint cannot end before it starts"
-  error_taken: "er allerede i bruk"
   event_sprint_summary: "%{project}: %{summary}"
   field_assigned_to: "Assigned To"
   field_backlogs_issue_type: "Backlog type"
   field_base: ""
-  field_blocks: Blokker
   field_name: Navn
   field_planned_velocity: "Planned velocity"
   field_position: Posisjon
@@ -68,59 +49,25 @@
   field_time_entry_user_id: "Time Entry User Id"
   field_tracker_id: "Tracker ID"
   label_all_tasks: "All tasks"
-  label_back_to_project: "Tilbake til prosjektsiden"
   label_backlogs: Backlogs
   label_backlogs_unconfigured: "Ingen backlogs er konfigurert ennå. Vennligst gå til %{administration} > %{plugins}, klikk så %{configure} - lenken for dette innstikket. Så snart feltene er satt kan dette verktøyet tas i bruk."
-  label_burndown: Burndown
-  label_chart_options: "Valg for Charts"
   label_close_completed_sprints: "Close completed Sprints"
   label_closed_releases: "Closed releases"
   label_column_width: "Column width"
-  label_download_sprint: Download
   label_filter_tasks: "Filter by user"
-  label_filter_tasks_my_tasks: "Filter by user - my tasks"
-  label_hide_completed_sprints: "Hide Completed Sprints"
-  label_hours: timer
-  label_hours_remaining: "gjenværende timer"
-  label_hours_required_burn_rate: "påkrevet burn rate (timer)"
-  label_ideal: ideal
-  label_impediments: Hindringer
-  label_master_backlog: "Master Backlog"
   label_my_tasks: "My tasks"
   label_new_sprint: "New Sprint"
   label_new_story: "New Story"
-  label_no_data_to_show: "No data to show"
-  label_no_end: "no end"
-  label_no_start: "no start"
-  label_points: poeng
-  label_points_accepted: "aksepterte poeng"
-  label_points_added: "points added"
-  label_points_backlog: "points backlog"
-  label_points_burn_down: Ned
-  label_points_burn_up: Opp
-  label_points_committed: "låste poenger"
-  label_points_required_burn_rate: "påkrevet burn rate (poeng)"
-  label_points_resolved: "løste poeng"
-  label_points_to_accept: "ikke antatte poeng"
-  label_points_to_resolve: "uløste poeng"
-  label_product_backlog: "produkt backlog"
   label_release: Utgivelse
-  label_release_end_date: "Utgivelse sluttdato"
   label_release_new: "Ny utgivelse"
-  label_release_planned_velocity_end_date: "Planned velocity estimated end date"
   label_release_planning: "Planlegging av utgivelse"
   label_release_plural: Utgivelser
   label_release_relationship_added: Added
   label_release_relationship_auto: Auto
   label_release_relationship_continued: Continued
   label_release_relationship_initial: Initial
-  label_release_start_date: "Utgivelse startdato"
-  label_release_trend_end_date: "Trend estimated end date"
   label_reset: Reset
-  label_select_all: "Velg alle"
   label_show_completed_sprints: "Show Completed Sprints"
-  label_sprint_backlog: sprint-backlog
-  label_sprint_impediments: "Sprint Hindringer"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Stories
   label_stories_tasks: Stories/Tasks
@@ -133,19 +80,12 @@
   rb_label_copy_tasks_none: Ingen
   rb_label_copy_tasks_open: Åpne
   rb_label_link_to_original: "Inkluder lenke til orginal story"
-  rb_label_timelog_disable: Deaktiver
-  rb_label_timelog_enable: Aktiver
-  rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
-  rb_show_burndown_in_sidebar: "Show burndown chart in issues sidebar"
   rb_timelog_from_taskboard: "Tidslog fra taskboard"
   remaining_story_points: "gjenværende storypoeng"
-  story_description: Beskrivelse
-  story_estimation_hours: "Estimert (timer)"
   story_points: Poeng
   story_remaining_hours: "Gjenværene (timer)"
   story_spent_time: "Brukt tid"
   story_status: Status
-  today_not_in_release_warning: "Advarsel: Gjeldende dato er ikke innenfor tidsperioden for utgivelsen."
   todo_issue_summary: "%{type}: %{summary}"
   use_free_text_if_empty: "Bruk tekstfelt i steden for nedtrekksmeny om denne er tom"
   warning_reset_sprint: |-

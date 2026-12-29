@@ -1,22 +1,14 @@
 ---
 de:
-  backlogs_active: aktiv
   backlogs_any: beliebig
-  backlogs_burndown_print_height: "Burndown Druck Höhe"
-  backlogs_burndown_print_width: "Burndown Druck Breite"
-  backlogs_burndown_settings: Burndown
   backlogs_default_story_tracker: "Standard Story Tracker"
   backlogs_general_settings: "Allgemeine Einstellungen"
-  backlogs_impediment: Hindernis
   backlogs_new_story_position: "Neue Stories gehen nach"
   backlogs_new_story_position_bottom: "unten (neustart erforderlich)"
   backlogs_new_story_position_top: oben
-  backlogs_not_all_themes_are_supported: "Nicht alle Stile (themes) sind unterstützt."
   backlogs_pblpage_settings: "Product Backlog Ansicht"
-  backlogs_points_burn_direction: "Burnup/-down Punkte"
   backlogs_product_backlog: "Produkt Backlog"
   backlogs_show_priority: "Show task priority on taskboard"
-  backlogs_show_redmine_std_header: "Zeige den regulären Header an"
   backlogs_sprint_sort_order: "Sortiere Sprints"
   backlogs_sprint_sort_order_asc: aufsteigend
   backlogs_sprint_sort_order_desc: absteigend
@@ -31,23 +23,12 @@ de:
   backlogs_task: Aufgabe
   backlogs_task_tracker: "Aufgaben Tracker"
   comma_delimited_numbers: "Mittels Komma getrennte Zahlenwerte"
-  current_open_story_points: "Aktuell noch nicht erledigte bzw. offene Story Points:"
-  error_blank: "muss belegt werden"
-  error_greater_than_start_date: "darf nicht vor dem Beginndatum liegen"
-  error_inclusion: "ist in der Liste nicht enthalten"
-  error_intro_plural: "Die folgenden Fehler sind aufgetreten:"
-  error_intro_singular: "Der folgende Fehler ist aufgetreten:"
-  error_must_have_comma_delimited_list: "muss eine durch Komma getrennte Liste mit Story- oder Aufgaben-IDs enthalten"
-  error_no_workflow_for_task_tracker: "Sie haben keine Berechtigung für diesen Tracker. Falls sie dies als Fehler empfinden, so kontaktieren Sie den Administrator"
-  error_outro: "Bitte beheben Sie die obigen Fehler bevor Sie erneut abschicken."
   error_release_end_after_start: "das Release Abgabedatum muss nach dem Beginndatum liegen"
   error_sprint_end_before_start: "Sprint kann nicht vor seinem Startdatum enden."
-  error_taken: "ist bereits in Bearbeitung"
   event_sprint_summary: "%{project}: %{summary}"
   field_assigned_to: "Zugeordnet zu"
   field_backlogs_issue_type: "Backlog Typ"
   field_base: ""
-  field_blocks: blockiert
   field_name: Name
   field_planned_velocity: "Planned velocity"
   field_position: Position
@@ -67,59 +48,25 @@ de:
   field_time_entry_user_id: "Zeiterfassung Benutzer-Id"
   field_tracker_id: "Tracker ID"
   label_all_tasks: "Alle Aufgaben"
-  label_back_to_project: "Zurück zur Projektseite"
   label_backlogs: Backlogs
   label_backlogs_unconfigured: "Sie haben noch keine Backlogs konfiguriert. Bitte gehen Sie auf %{administration} > %{plugins}, klicken Sie dann auf den %{configure} Link für dieses Plugin. Kommen Sie hierher zurück, sobald sie die Felder konfiguriert haben."
-  label_burndown: Burndown
-  label_chart_options: Chart-Optionen
   label_close_completed_sprints: "Schließe abgeschlossene Sprints"
   label_closed_releases: "Abgeschlossene Releases"
   label_column_width: Spaltenbreite
-  label_download_sprint: Download
   label_filter_tasks: "Filter nach Benutzer"
-  label_filter_tasks_my_tasks: "Filter nach Benutzer - meine Aufgaben"
-  label_hide_completed_sprints: "Verstecke abgeschlossene Sprints"
-  label_hours: Stunden
-  label_hours_remaining: "restliche Stunden"
-  label_hours_required_burn_rate: "Notwendiger Durchsatz (Stunden)"
-  label_ideal: ideal
-  label_impediments: Hindernisse
-  label_master_backlog: "Master Backlog"
   label_my_tasks: "Meine Aufgaben"
   label_new_sprint: "Neuer Sprint"
   label_new_story: "Neue Story"
-  label_no_data_to_show: "Keine Daten anzuzeigen"
-  label_no_end: "Kein Ende"
-  label_no_start: "Kein Start"
-  label_points: Punkte
-  label_points_accepted: "Punkte akzeptiert"
-  label_points_added: "Punkte hinzugefügt"
-  label_points_backlog: "Backlog Punkte"
-  label_points_burn_down: Runter
-  label_points_burn_up: Hoch
-  label_points_committed: "Punkte vereinbart"
-  label_points_required_burn_rate: "Notwendiger Durchsatz (Punkte)"
-  label_points_resolved: "Punkte erfüllt"
-  label_points_to_accept: "Punkte nicht akzeptiert"
-  label_points_to_resolve: "Punkte nicht erfüllt"
-  label_product_backlog: "Produkt Backlog"
   label_release: Release
-  label_release_end_date: "Release Abgabedatum"
   label_release_new: "Neues Release"
-  label_release_planned_velocity_end_date: "Planned velocity estimated end date"
   label_release_planning: Release-Planung
   label_release_plural: Releases
   label_release_relationship_added: Added
   label_release_relationship_auto: Auto
   label_release_relationship_continued: Continued
   label_release_relationship_initial: Initial
-  label_release_start_date: "Release Anfangsdatum"
-  label_release_trend_end_date: "Trend estimated end date"
   label_reset: Reset
-  label_select_all: "Alle auswählen"
   label_show_completed_sprints: "Zeige abgeschlossene Sprints"
-  label_sprint_backlog: "Sprint Backlog"
-  label_sprint_impediments: "Sprint Blockaden"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Stories
   label_stories_tasks: Stories/Aufgaben
@@ -132,19 +79,12 @@ de:
   rb_label_copy_tasks_none: Keine
   rb_label_copy_tasks_open: Offene
   rb_label_link_to_original: "Verlinkung zur Original Story herstellen"
-  rb_label_timelog_disable: Deaktivieren
-  rb_label_timelog_enable: Aktivieren
-  rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
-  rb_show_burndown_in_sidebar: "Zeige Burndown Diagramm in Tickets-Seitenleiste"
   rb_timelog_from_taskboard: "Zeiterfassung im Taskboard"
   remaining_story_points: "Verbleibende Storypunkte"
-  story_description: Beschreibung
-  story_estimation_hours: "Schätzung (Stunden)"
   story_points: Punkte
   story_remaining_hours: "Restzeit (Stunden)"
   story_spent_time: "Investierte Zeit"
   story_status: Status
-  today_not_in_release_warning: "Warnung: Das gewählte Datum liegt nicht innerhalb der Releasegrenze."
   todo_issue_summary: "%{type}: {summary}"
   use_free_text_if_empty: "Textfeld falls Dropdown Box is leer"
   warning_reset_sprint: "|- SIE SIND DABEI DEN SPRINT ZURÜCKZUSETZEN! Sind sie sicher? Das Zurücksetzen des Sprint hat folgende Auswirkungen auf die Stories und Tasks: * Erfassungsdatum wird auf das Startdatum des Sprint gesetzt * Alle Anpassungen an Stories und Tasks (ausgenommen der Notizen) werden GELÖSCHT * Alle aktuellen Werte der Stories/Tasks werden auf die  initialen Werte zurückgesetzt * Der Status wird auf den Standardwert zurückgesetzt"

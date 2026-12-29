@@ -17,7 +17,7 @@ As of 2026-12-28, with Ruby 3.4.13 (Rails 7.2.4 on Redmine 6.1, Rails 8.1.4.1 on
 | Redmine 6.1.7 | tests, upgrade check, browser tests | tests, upgrade check | tests, upgrade check |
 | RedMica 4.2.2 | tests, upgrade check, browser tests | tests, upgrade check | tests, upgrade check |
 
-- tests: Ruby functional tests (53)
+- tests: Ruby functional tests (54)
 - upgrade check: upgrading test data in the old redmine_backlogs schema (migration 049)
 - real data upgrade: a copy of a real Redmine 2.6.10 database (MariaDB 10.5.12)
 - browser tests: Playwright (2 scenarios, Chromium)

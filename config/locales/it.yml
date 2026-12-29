@@ -1,22 +1,14 @@
 ---
 it:
-  backlogs_active: attivo
   backlogs_any: qualsiasi
-  backlogs_burndown_print_height: "Altezza stampa Burndown"
-  backlogs_burndown_print_width: "Larghezza stampa Burndown"
-  backlogs_burndown_settings: "Impostazioni Burndown"
   backlogs_default_story_tracker: "Tracker predefinito per le storie"
   backlogs_general_settings: "Impostazioni generali"
-  backlogs_impediment: Impedimento
   backlogs_new_story_position: "Le storie appena create vanno"
   backlogs_new_story_position_bottom: "alla fine (richiede riavvio)"
   backlogs_new_story_position_top: "all'inizio"
-  backlogs_not_all_themes_are_supported: "Non tutti i temi sono supportati."
   backlogs_pblpage_settings: "Impostazioni pagina Product Backlog"
-  backlogs_points_burn_direction: "Points burn up/down"
   backlogs_product_backlog: "Product backlog"
   backlogs_show_priority: "Visualizza la priorità del task nella taskboard"
-  backlogs_show_redmine_std_header: "Visualizza intestazione redmine nelle pagine backlogs"
   backlogs_sprint_sort_order: "Ordina gli Sprint per data di inizio"
   backlogs_sprint_sort_order_asc: ascendente
   backlogs_sprint_sort_order_desc: discendente
@@ -31,23 +23,12 @@ it:
   backlogs_task: Task
   backlogs_task_tracker: "Tracker per i Task"
   comma_delimited_numbers: "numeri separati da virgola"
-  current_open_story_points: "Punti storia attualmente aperti:"
-  error_blank: "non può essere vuoto"
-  error_greater_than_start_date: "non può essere prima della data di inizio"
-  error_inclusion: "non è incluso nella lista"
-  error_intro_plural: "Sono stati riscontrati i seguenti errori:"
-  error_intro_singular: "è stato riscontrato il seguente errore:"
-  error_must_have_comma_delimited_list: "deve avere una lista separata da virgola di id di storie o task"
-  error_no_workflow_for_task_tracker: "Non hai accesso al tracked dei task. Se credi che sia un errore, richiedi all'amministratore di aggiornare il workflow."
-  error_outro: "Cortesemente correggi gli errori segnalati sopra prima di procedere."
   error_release_end_after_start: "La data di fine di una Release dev'essere successiva alla data di inizio"
   error_sprint_end_before_start: "Lo Sprint non può terminare prima di iniziare"
-  error_taken: "è già in uso"
   event_sprint_summary: "%{project}: %{summary}"
   field_assigned_to: "Assegnato a"
   field_backlogs_issue_type: "Tipo Backlog"
   field_base: ""
-  field_blocks: Blocca
   field_name: Nome
   field_planned_velocity: "Velocità pianificata"
   field_position: Posizione
@@ -68,61 +49,27 @@ it:
   field_time_entry_user_id: "Id utente registro tempo"
   field_tracker_id: "Id Tracker"
   label_all_tasks: "Tutti i task"
-  label_back_to_project: "Indietro alla pagina del progetto"
   label_backlogs: Backlogs
   label_backlogs_unconfigured: "Non hai ancora configurato Backlogs. Vai su %{administration} > %{plugins}, quindi clicca sul link %{configure} per questo plugin. Una volta impostati i campi ritorna su questa pagina per iniziare ad usarlo."
-  label_burndown: Burndown
-  label_chart_options: "Opzioni grafico"
   label_close_completed_sprints: "Chiudi gli sprint completati"
   label_closed_releases: "Release chiuse"
   label_column_width: "Larghezza colonna"
-  label_download_sprint: Scarica
   label_filter_tasks: "Filtra per utente"
-  label_filter_tasks_my_tasks: "Filtra per utente - i miei task"
-  label_hide_completed_sprints: "Nascondi gli sprint completati"
-  label_hours: ore
-  label_hours_remaining: "ore rimanenti"
-  label_hours_required_burn_rate: "required burn rate (hours)"
-  label_ideal: ideale
-  label_impediments: Impedimenti
-  label_master_backlog: "Master Backlog"
   label_my_tasks: "I miei task"
   label_new_sprint: "Nuovo Sprint"
   label_new_story: "Nuova Storia"
-  label_no_data_to_show: "Nessun dato da visualizzare"
-  label_no_end: "nessuna fine"
-  label_no_start: "nessun inizio"
-  label_points: punti
-  label_points_accepted: "points accettati"
-  label_points_added: "points aggiunti"
-  label_points_backlog: "points backlog"
-  label_points_burn_down: Giu
-  label_points_burn_up: Su
-  label_points_committed: "punti presi in carico"
-  label_points_required_burn_rate: "required burn rate (points)"
-  label_points_resolved: "punti risolti"
-  label_points_to_accept: "punti non accettati"
-  label_points_to_resolve: "punti non risolti"
-  label_product_backlog: "product backlog"
   label_release: Release
-  label_release_end_date: "Data fine release"
   label_release_multiview: "Vista multipla release"
   label_release_multiview_new: "Nuova vista multipla release"
   label_release_new: "Nuova release"
-  label_release_planned_velocity_end_date: "Data stimata data la velocità pianificata"
   label_release_planning: "Pianificazione Release"
   label_release_plural: Releases
   label_release_relationship_added: Aggiunta
   label_release_relationship_auto: Auto
   label_release_relationship_continued: Continuata
   label_release_relationship_initial: Iniziale
-  label_release_start_date: "Data inizio release"
-  label_release_trend_end_date: "Trend estimated end date"
   label_reset: Reset
-  label_select_all: "Seleziona tutto"
   label_show_completed_sprints: "Mostra gli sprint completati"
-  label_sprint_backlog: "sprint backlog"
-  label_sprint_impediments: "Impedimenti Sprint"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Stories
   label_stories_tasks: Stories/Tasks
@@ -135,19 +82,12 @@ it:
   rb_label_copy_tasks_none: Nessuno
   rb_label_copy_tasks_open: Aperti
   rb_label_link_to_original: "Includi collegamento a storia originale"
-  rb_label_timelog_disable: Disable
-  rb_label_timelog_enable: Enable
-  rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
-  rb_show_burndown_in_sidebar: "Visualizza il grafico burndown nella sidebar"
   rb_timelog_from_taskboard: "Registro del tempo dalla taskboard"
   remaining_story_points: "Punti storia rimanenti"
-  story_description: Descrizione
-  story_estimation_hours: "Stima (ore)"
   story_points: Punti
   story_remaining_hours: "Rimanenti (ore)"
   story_spent_time: "Tempo impiegato"
   story_status: Stato
-  today_not_in_release_warning: "Attenzione: la data corrente non rientra nell'intervallo della release."
   todo_issue_summary: "%{type}: %{summary}"
   use_free_text_if_empty: "Usa campo di testo invece del menu a tendina se vuoto"
   warning_reset_sprint: |

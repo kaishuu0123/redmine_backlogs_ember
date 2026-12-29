@@ -1,22 +1,14 @@
 ---
 ru:
-  backlogs_active: активный
   backlogs_any: любой
-  backlogs_burndown_print_height: "Высота графика выполнения"
-  backlogs_burndown_print_width: "Ширина графика выполнения"
-  backlogs_burndown_settings: "Настройки графика выполнения"
   backlogs_default_story_tracker: "Default story tracker"
   backlogs_general_settings: "Общие настройки"
-  backlogs_impediment: Задержка
   backlogs_new_story_position: "Вновь создаемые истории попадают"
   backlogs_new_story_position_bottom: "вниз (требует перезапуска)"
   backlogs_new_story_position_top: вверх
-  backlogs_not_all_themes_are_supported: "Не все темы поддерживаются"
   backlogs_pblpage_settings: "Настройка страницы бэклога продукта"
-  backlogs_points_burn_direction: "Баллов выполнено/осталось"
   backlogs_product_backlog: "Бэклог продукта"
   backlogs_show_priority: "Show task priority on taskboard"
-  backlogs_show_redmine_std_header: "Показывать заголовок трекера в бэклогах"
   backlogs_sprint_sort_order: "Сортировать спринты по дате начала"
   backlogs_sprint_sort_order_asc: "по возрастанию"
   backlogs_sprint_sort_order_desc: "по убыванию"
@@ -31,23 +23,12 @@ ru:
   backlogs_task: Задача
   backlogs_task_tracker: "Трекер задач"
   comma_delimited_numbers: "Числа, разделенные запятыми"
-  current_open_story_points: "Баллы текущей открытой истории:"
-  error_blank: "не может быть пустым"
-  error_greater_than_start_date: "не может быть раньше, чем дата начала"
-  error_inclusion: "не включен в список"
-  error_intro_plural: "Произошли ошибки:"
-  error_intro_singular: "Произошла ошибка:"
-  error_must_have_comma_delimited_list: "должен быть список из идентификаторов историй или задач, разделенный запятыми"
-  error_no_workflow_for_task_tracker: "У вас нет доступа к трекеру задач. Если вы считаете, что это ошибка, свяжитесь с администратором."
-  error_outro: "Пожалуйста, исправьте перечисленные выше ошибки перед тем, как вносить изменения снова."
   error_release_end_after_start: "Дата окончания релиза должна быть позже, чем дата начала"
   error_sprint_end_before_start: "Спринт не может заканчиваться до того, как начинается"
-  error_taken: "уже используется"
   event_sprint_summary: "%{project}: %{summary}"
   field_assigned_to: Назначена
   field_backlogs_issue_type: "Тип бэклога"
   field_base: ""
-  field_blocks: Блокировки
   field_name: Название
   field_planned_velocity: "Planned velocity"
   field_position: Положение
@@ -67,59 +48,25 @@ ru:
   field_time_entry_user_id: "Time Entry User Id"
   field_tracker_id: "Идентификатор трекера"
   label_all_tasks: "Все задачи"
-  label_back_to_project: "Назад на страницу проекта"
   label_backlogs: Бэклоги
   label_backlogs_unconfigured: "Вы еще не настроили модуль Бэклогов. Пожалуйста, передите в %{administration} > %{plugins}, затем кликните по ссылке %{configure} для этого плагина. Как только вы все настроите, возвращайтесь на эту страницу, чтобы начать использовать инструменты."
-  label_burndown: "График выполнения"
-  label_chart_options: "Настройки графика"
   label_close_completed_sprints: "Закрыть выполненные спринты"
   label_closed_releases: "Закрытые релизы"
   label_column_width: "Ширина колонки"
-  label_download_sprint: Скачать
   label_filter_tasks: "Фильтровать по пользователю"
-  label_filter_tasks_my_tasks: "Фильтровать по пользователю - мои задачи"
-  label_hide_completed_sprints: "Спрятать выполненные спринты"
-  label_hours: часы
-  label_hours_remaining: "осталось часов"
-  label_hours_required_burn_rate: "требуемая скорость выполнения (часов в день)"
-  label_ideal: "идеальное выполнение"
-  label_impediments: Задержки
-  label_master_backlog: Бэклоги
   label_my_tasks: "Мои задачи"
   label_new_sprint: "Новый спринт"
   label_new_story: "Новая история"
-  label_no_data_to_show: "Нет информации"
-  label_no_end: "нет окончания"
-  label_no_start: "нет начала"
-  label_points: баллы
-  label_points_accepted: "баллов принято"
-  label_points_added: "баллов добавлено"
-  label_points_backlog: "баллов в бэклоге"
-  label_points_burn_down: "Осталось выполнить"
-  label_points_burn_up: Выполнено
-  label_points_committed: "баллов запланировано"
-  label_points_required_burn_rate: "требуемая скорость выполнения (в баллах)"
-  label_points_resolved: "баллов решено"
-  label_points_to_accept: "баллов не принято"
-  label_points_to_resolve: "баллов не решено"
-  label_product_backlog: "Бэклог продукта"
   label_release: Релиз
-  label_release_end_date: "Дата окончания релиза"
   label_release_new: "Новый релиз"
-  label_release_planned_velocity_end_date: "Planned velocity estimated end date"
   label_release_planning: "Планирование релиза"
   label_release_plural: Релизы
   label_release_relationship_added: Added
   label_release_relationship_auto: Auto
   label_release_relationship_continued: Continued
   label_release_relationship_initial: Initial
-  label_release_start_date: "Дата начала релиза"
-  label_release_trend_end_date: "Trend estimated end date"
   label_reset: Сбросить
-  label_select_all: "Выбрать все"
   label_show_completed_sprints: "Показать выполненные спринты"
-  label_sprint_backlog: "бэклог спринта"
-  label_sprint_impediments: "Задержки спринта"
   label_sprint_name: "Спринт %{name}"
   label_stories: Истории
   label_stories_tasks: Истории/Задачи
@@ -132,19 +79,12 @@ ru:
   rb_label_copy_tasks_none: Никакие
   rb_label_copy_tasks_open: Открытые
   rb_label_link_to_original: "Включить ссылку на исходную историю"
-  rb_label_timelog_disable: Запретить
-  rb_label_timelog_enable: Разрешить
-  rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
-  rb_show_burndown_in_sidebar: "Показывать график выполнения в боковой колонке задач"
   rb_timelog_from_taskboard: "Записывать время с доски задач"
   remaining_story_points: "Оставшиеся баллы истории"
-  story_description: Описание
-  story_estimation_hours: "Оценка (часов)"
   story_points: Баллы
   story_remaining_hours: "Осталось (часов)"
   story_spent_time: "Потрачено времени"
   story_status: Статус
-  today_not_in_release_warning: "Предупреждение: текущая дата вне периода текущего релиза."
   todo_issue_summary: "%{type}: %{summary}"
   use_free_text_if_empty: "Если список пуст, будет использовано текстовое поле"
   warning_reset_sprint: |-

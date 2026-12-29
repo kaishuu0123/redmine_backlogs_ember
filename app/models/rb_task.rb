@@ -8,17 +8,6 @@ class RbTask < Issue
     return Integer(task_tracker)
   end
 
-  def self.class_default_status
-    begin
-      t = Tracker.find(self.tracker)
-      return t.default_status
-    rescue => e
-      Rails.logger.error("Task has no trackers configured #{e}")
-      puts("Task has no trackers configured #{e}")
-      nil
-    end
-  end
-
   def self.tracker?(tracker_id)
     self.tracker == tracker_id.to_i
   end
@@ -62,24 +51,12 @@ class RbTask < Issue
     return attribs
   end
 
-  def self.create_with_relationships(params, user_id, project_id, is_impediment = false)
+  def self.create_with_relationships(params, user_id, project_id)
     attribs = rb_safe_attributes(params, project_id)
 
     attribs['author_id'] = user_id
     attribs['tracker_id'] = RbTask.tracker
     attribs['project_id'] = project_id
-
-    blocks = params.delete('blocks')
-
-#if we are an impediment and have blocks, set our project_id.
-#if we have multiple blocked tasks, cross-project relations must be enabled, otherwise save-validation will fail. TODO: make this more user friendly by pre-validating here and suggesting to enable cross-project relation support in redmine base setup.
-    if is_impediment and blocks and blocks.strip != ''
-      begin
-        first_blocked_id = blocks.split(/\D+/)[0].to_i
-        attribs['project_id'] = Issue.find_by_id(first_blocked_id).project_id if first_blocked_id
-      rescue
-      end
-    end
 
     attribs = attribs.to_enum.to_h
     task = RbTask.new(attribs)
@@ -89,47 +66,19 @@ class RbTask < Issue
     end
     task.save!
 
-    raise "Block list must be comma-separated list of task IDs" if is_impediment && !task.validate_blocks_list(blocks) # could we do that before save and integrate cross-project checks?
-
-    task.move_before params['next'] unless is_impediment # impediments are not hosted under a single parent, so you can't tree-order them
-    task.update_blocked_list blocks.to_s.split(/\D+/) if is_impediment
+    task.move_before params['next']
     task.time_entry_add(params)
 
     return task
   end
 
-  # TODO: there's an assumption here that impediments always have the
-  # task-tracker as their tracker, and are top-level issues.
-  def self.find_all_updated_since(since, project_id, find_impediments = false, sprint_id = nil)
-    #find all updated visible on taskboard - which may span projects. This returns a Relation/scope
-
-    if sprint_id.nil? #FIXME this branch makes no sense, we are on a taskboard which may be sharing across projects
-      Rails.logger.warn("DEPRECATION WARNING: RbTask.find_all_updated_since used without sprint")
-      scope = where(:project_id => project_id)
-    else #this should be the only branch here.
-      scope = where(:fixed_version_id => sprint_id)
-    end
-    scope.where(["updated_on > ?
-                  AND tracker_id in (?)
-                  AND parent_id IS #{ find_impediments ? '' : 'NOT' } NULL",
-                 Time.parse(since), tracker]).
-        order("updated_on ASC")
-  end
-
-  def update_with_relationships(params, is_impediment = false)
+  def update_with_relationships(params)
     time_entry_add(params)
 
     attribs = RbTask.rb_safe_attributes(params, self.project_id)
 
-    valid_relationships = if is_impediment && params[:blocks] #if blocks param was not sent, that means the impediment was just dragged
-                            validate_blocks_list(params[:blocks])
-                          else
-                            true
-                          end
-
-    if valid_relationships && result = self.journalized_update_attributes(attribs)
-      move_before params[:next] if !is_impediment && params.has_key?(:next) # impediments are not hosted under a single parent, so you can't tree-order them
-      update_blocked_list params[:blocks].split(/\D+/) if params[:blocks]
+    if result = self.journalized_update_attributes(attribs)
+      move_before params[:next] if params.has_key?(:next)
 
       if params.has_key?(:remaining_hours)
         begin
@@ -145,33 +94,6 @@ class RbTask < Issue
       result
     else
       false
-    end
-  end
-
-  def update_blocked_list(for_blocking)
-    for_blocking = for_blocking.reject(&:blank?).map(&:to_i)
-    # Existing relationships not in for_blocking should be removed from the 'blocks' list
-    relations_from.where(relation_type: 'blocks').find_each{ |ir|
-      ir.destroy unless for_blocking.include?( ir[:issue_to_id] )
-    }
-
-    already_blocking = relations_from.where(relation_type: 'blocks').map{|ir| ir.issue_to_id}
-
-    # Non-existing relationships that are in for_blocking should be added to the 'blocks' list
-    for_blocking.select{ |id| !already_blocking.include?(id) }.each{ |id|
-      ir = relations_from.new(:relation_type=>'blocks')
-      ir[:issue_to_id] = id
-      ir.save!
-    }
-    reload
-  end
-
-  def validate_blocks_list(list)
-    if list.split(/\D+/).length==0
-      errors.add :blocks, :must_have_comma_delimited_list.to_s
-      false
-    else
-      true
     end
   end
 

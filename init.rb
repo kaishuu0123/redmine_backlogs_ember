@@ -29,7 +29,7 @@ Redmine::Plugin.register :redmine_backlogs_ember do
     permission :view_master_backlog,  {
                                         :rb_master_backlogs => [:show, :data, :closed_sprints],
                                         :rb_stories         => :tooltip,
-                                        :rb_queries         => [:show, :impediments]
+                                        :rb_queries         => :show
                                       }
 
     permission :view_releases,        {
@@ -38,7 +38,6 @@ Redmine::Plugin.register :redmine_backlogs_ember do
 
     permission :view_taskboards,      {
                                         :rb_taskboards => [:current, :show, :data],
-                                        :rb_queries    => :impediments,
                                         :rb_stories    => :tooltip
                                       }
 
@@ -67,11 +66,6 @@ Redmine::Plugin.register :redmine_backlogs_ember do
 
     permission :update_remaining_hours, { :rb_tasks => :update }
 
-    # Impediment permissions
-    # :show_impediments and :list_impediments are implicit in :view_sprints
-    permission :create_impediments,     { :rb_impediments => :create }
-    permission :update_impediments,     { :rb_impediments => :update }
-
     permission :subscribe_to_calendars,  { :rb_calendars  => :ical }
   end
 
@@ -92,7 +86,6 @@ end
   'BacklogsNestedSetPatch',
   'BacklogsIssuePatch',
   'BacklogsIssueStatusPatch',
-  'BacklogsTrackerPatch',
   'BacklogsVersionPatch',
   'BacklogsProjectPatch',
   'BacklogsUserPatch',

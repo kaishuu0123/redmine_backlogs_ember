@@ -23,7 +23,7 @@ module BacklogsIssueQueryPatch
           # mother of *&@&^*@^*#.... order "20" is a magical constant in RM2.2 which means "I'm a custom field". What. The. Fuck.
           "backlogs_issue_type" => { :type => :list,
                                       :name => l(:field_backlogs_issue_type),
-                                      :values => [[l(:backlogs_story), "story"], [l(:backlogs_task), "task"], [l(:backlogs_impediment), "impediment"], [l(:backlogs_any), "any"]],
+                                      :values => [[l(:backlogs_story), "story"], [l(:backlogs_task), "task"], [l(:backlogs_any), "any"]],
                                       :order => 21 },
           "story_points" => { :type => :float,
                               :name => l(:field_story_points),
@@ -69,7 +69,6 @@ module BacklogsIssueQueryPatch
       selected_values = ['story', 'task'] if selected_values.include?('any')
 
       story_trackers = RbStory.trackers(:type=>:string)
-      all_trackers = (RbStory.trackers + [RbTask.tracker]).collect{|val| "#{val}"}.join(",")
 
       selected_values.each { |val|
         case val
@@ -78,18 +77,11 @@ module BacklogsIssueQueryPatch
 
           when "task"
             sql << "(#{db_table}.tracker_id = #{RbTask.tracker})"
-
-          when "impediment"
-            sql << "(#{db_table}.id in (
-                              select issue_from_id
-                              from issue_relations ir
-                              join issues blocked on
-                                blocked.id = ir.issue_to_id
-                                and blocked.tracker_id in (#{all_trackers})
-                              where ir.relation_type = 'blocks'
-                            ))"
         end
       }
+
+      # 廃止した値 (impediment) だけを指定した保存済みクエリは、何にも一致しない
+      sql << "1=0" if sql.empty?
 
       case operator
         when "="

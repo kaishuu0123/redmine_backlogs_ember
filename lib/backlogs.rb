@@ -4,24 +4,11 @@ module Backlogs
   end
   module_function :version
 
-  def development?
-    return !Rails.env.production?
-  end
-  module_function :"development?"
-
   # 対応バージョンは init.rb の requires_redmine で検査する。設定画面の表示用。
   def platform_support(raise_error = false)
     "#{Redmine::VERSION}. You are running backlogs #{version}"
   end
   module_function :platform_support
-
-  def os
-    return :windows if RUBY_PLATFORM =~ /cygwin|windows|mswin|mingw|bccwin|wince|emx/
-    return :unix if RUBY_PLATFORM =~ /darwin|linux/
-    return :java if RUBY_PLATFORM =~ /java/
-    return nil
-  end
-  module_function :os
 
   def gems
     installed = {'nokogiri' => false, 'icalendar' => false}
@@ -40,24 +27,6 @@ module Backlogs
     return {:task => !!Tracker.find_by_id(RbTask.tracker), :story => !RbStory.trackers.empty?, :default_priority => !IssuePriority.default.nil?}
   end
   module_function :trackers
-
-  def task_workflow(project)
-    return false unless RbTask.tracker
-
-    roles = User.current.roles_for_project(@project)
-    tracker = Tracker.find(RbTask.tracker)
-
-    [false, true].each{|creator|
-      [false, true].each{|assignee|
-        tracker.issue_statuses.each {|status|
-          status.new_statuses_allowed_to(roles, tracker, creator, assignee).each{|s|
-            return true
-          }
-        }
-      }
-    }
-  end
-  module_function :task_workflow
 
   def migrated?
     available = Dir[File.join(File.dirname(__FILE__), '../db/migrate/*.rb')].collect{|m| Integer(File.basename(m).split('_')[0].gsub(/^0+/, ''))}.sort
@@ -82,19 +51,6 @@ module Backlogs
     return true
   end
   module_function :configured?
-
-  def platform
-    unless @platform
-      begin
-        ChiliProject::VERSION
-        @platform = :chiliproject
-      rescue NameError
-        @platform = :redmine
-      end
-    end
-    return @platform
-  end
-  module_function :platform
 
   class SettingsProxy
     include Singleton

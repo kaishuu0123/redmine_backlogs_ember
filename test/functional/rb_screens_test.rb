@@ -99,9 +99,13 @@ class RbScreensTest < Redmine::IntegrationTest
     assert_select "tr#issue-#{@story.id}"
   end
 
+  test 'a saved filter for the removed impediment type matches nothing' do
+    assert_page "/projects/#{@project.identifier}/issues?set_filter=1&f[]=backlogs_issue_type&op[backlogs_issue_type]=%3D&v[backlogs_issue_type][]=impediment"
+    assert_select 'tr.issue', 0
+  end
+
   test 'queries redirect to the issue list' do
-    ["/rb/issues/backlog/product/#{@project.identifier}", "/rb/issues/backlog/sprint/#{@sprint.id}",
-     "/rb/issues/impediments/sprint/#{@sprint.id}"].each do |path|
+    ["/rb/issues/backlog/product/#{@project.identifier}", "/rb/issues/backlog/sprint/#{@sprint.id}"].each do |path|
       get path
       assert_response :redirect, path
       follow_redirect!

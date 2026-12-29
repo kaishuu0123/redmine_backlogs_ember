@@ -10,8 +10,6 @@ module BacklogsIssuePatch
 
         acts_as_list_with_gaps
 
-        has_many :rb_release_burnchart_day_cache, :dependent => :delete_all
-
 
         validates_inclusion_of :release_relationship, :in => RbStory::RELEASE_RELATIONSHIP
 
@@ -28,10 +26,6 @@ module BacklogsIssuePatch
     end
 
     module InstanceMethods
-      def release_burnchart_day_caches(release_id)
-        RbReleaseBurnchartDayCache.where(:issue_id => self.id, :release_id => release_id)
-      end
-
       def is_story?
         RbStory.trackers_include?(tracker_id)
       end
@@ -42,7 +36,6 @@ module BacklogsIssuePatch
 
       def backlogs_issue_type
         return "story" if self.is_story?
-        return "impediment" if self.blocks(true).any?
         return "task" if self.is_task?
         ""
       end
@@ -68,24 +61,6 @@ module BacklogsIssuePatch
           end
         end
         return @rb_story
-      end
-
-      def blocks(include_closed = false)
-        # return issues that I block that aren't closed
-        return [] if closed? and !include_closed
-        begin
-          return relations_from.collect {|ir| ir.relation_type == 'blocks' && (!ir.issue_to.closed? || include_closed) ? ir.issue_to : nil }.compact
-        rescue => e
-          # stupid rails and their ignorance of proper relational databases
-          Rails.logger.error "Cannot return the blocks list for #{self.id}: #{e}"
-          return []
-        end
-      end
-
-      def blockers
-        # return issues that block me
-        return [] if closed?
-        relations_to.collect {|ir| ir.relation_type == 'blocks' && !ir.issue_from.closed? ? ir.issue_from : nil}.compact
       end
 
       def backlogs_before_save
@@ -114,16 +89,7 @@ module BacklogsIssuePatch
         return true
       end
 
-      def invalidate_release_burnchart_data
-        RbReleaseBurnchartDayCache.where(["issue_id = ? AND day >= ?",self.id,Date.today]).delete_all
-        #FIXME Missing cleanup of older cache entries which is no longer
-        # valid for any releases. Delete cache entries not related to
-        # current release?
-      end
-
       def backlogs_after_save
-        self.invalidate_release_burnchart_data
-
         [self.parent_id, self.parent_id_was].compact.uniq.each{|pid|
           p = Issue.find(pid)
           r = p.leaves.sum("COALESCE(remaining_hours, 0)").to_f

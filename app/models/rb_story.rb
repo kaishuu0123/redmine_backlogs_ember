@@ -50,15 +50,6 @@ class RbStory < Issue
 
   public
 
-  def self.class_default_status
-    begin
-      RbStory.trackers(:trackers)[0].default_status
-    rescue
-      Rails.logger.error("Story has no trackers configured")
-      nil
-    end
-  end
-
   def self.find_options(options)
     options = options.dup
 
@@ -102,17 +93,6 @@ class RbStory < Issue
       :project => self.project_id,
       :sprint => self.fixed_version_id,
       :release => self.release_id
-    }
-  end
-
-  def self.inject_lower_higher
-    prev = nil
-    all.map {|story|
-      #optimization: set virtual attributes to avoid hundreds of sql queries
-      # this requires that the scope is clean - meaning exactly ONE backlog is queried here.
-      prev.higher_item = story if prev
-      story.lower_item = prev
-      prev = story
     }
   end
 
@@ -170,25 +150,6 @@ class RbStory < Issue
     return result
   end
 
-  scope :updated_since, lambda {|since|
-          where(["#{self.table_name}.updated_on > ?", Time.parse(since)]).
-          order("#{self.table_name}.updated_on ASC")
-        }
-
-  def self.find_all_updated_since(since, project_id)
-    #look in backlog, sprint and releases. look in shared sprints and shared releases
-    project = Project.select("id,lft,rgt,parent_id,name").find(project_id)
-    sprints = project.open_sprints.map{|s|s.id}
-    releases = project.open_releases_by_date.map{|s|s.id}
-    #following will execute 3 queries and join it as array
-    self.backlog_scope( {:project => project_id, :sprint => nil, :release => nil } ).
-          updated_since(since) |
-      self.backlog_scope( {:project => project_id, :sprint => sprints, :release => nil } ).
-          updated_since(since) |
-      self.backlog_scope( {:project => project_id, :sprint => nil, :release => releases } ).
-          updated_since(since)
-  end
-
   def self.trackers(options = {})
     # legacy
     options = {:type => options} if options.is_a?(Symbol)
@@ -224,14 +185,6 @@ class RbStory < Issue
 
   def tasks
     return self.children
-  end
-
-  def set_points(p)
-    return self.journalized_update_attribute(:story_points, nil) if p.blank? || p == '-'
-
-    return self.journalized_update_attribute(:story_points, 0) if p.downcase == 's'
-
-    return self.journalized_update_attribute(:story_points, Float(p)) if Float(p) >= 0
   end
 
   def points_display(notsized='-')

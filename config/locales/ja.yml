@@ -1,22 +1,14 @@
 ---
 ja:
-  backlogs_active: active
   backlogs_any: any
-  backlogs_burndown_print_height: バーンダウンの印刷の高さ
-  backlogs_burndown_print_width: バーンダウンの印刷の幅
-  backlogs_burndown_settings: バーンダウンの設定
   backlogs_default_story_tracker: "ストーリーのデフォルトトラッカー"
   backlogs_general_settings: 一般設定
-  backlogs_impediment: 障害事項
   backlogs_new_story_position: 新しく作成されたストーリーが追加される位置
   backlogs_new_story_position_bottom: "下に"
   backlogs_new_story_position_top: 上に
-  backlogs_not_all_themes_are_supported: 全てテーマがサポートされている訳ではありません
   backlogs_pblpage_settings: プロダクトバックログの画面設定
-  backlogs_points_burn_direction: ポイントのバーンアップ/ダウン
   backlogs_product_backlog: プロダクトバックログ
   backlogs_show_priority: ストーリーとタスクに優先度を表示する
-  backlogs_show_redmine_std_header: バックログにRedmineのヘッダを表示
   backlogs_sprint_sort_order: スプリントを開始日でソート
   backlogs_sprint_sort_order_asc: 昇順
   backlogs_sprint_sort_order_desc: 降順
@@ -50,27 +42,12 @@ ja:
   label_rb_version_points: "ストーリーポイント: 達成 %{done} / 全 %{total}"
   backlogs_task_tracker: タスクとして扱うトラッカー
   comma_delimited_numbers: "選択肢にする数字をカンマで区切って入力します（例: 1,2,3,5,8,13）。"
-  current_open_story_points: "オープン中のストーリーポイント:"
-  error_base: ""
-  error_blank: "空白にすることはできません"
-  error_effective_date: ""
-  error_greater_than_start_date: "開始日より前は指定できません"
-  error_inclusion: はリストに含まれていません
-  error_intro_plural: "下記のエラーが発生しました:"
-  error_intro_singular: "下記のエラーが発生しました:"
-  error_must_have_comma_delimited_list: "ストーリーもしくはタスクのIDはカンマ「,」で区切ってください"
-  error_name: ""
-  error_no_workflow_for_task_tracker: タスクトラッカーのアクセス権がありません。エラーだと思う場合は、管理者にワークフローの更新を依頼してください
-  error_outro: 送信する前に、上記のエラーを訂正してください
   error_release_end_after_start: "リリース終了日は開始日より後に設定してください"
   error_sprint_end_before_start: 終了日は開始日より後にしてください
-  error_subject: ""
-  error_taken: は既に利用されています
   event_sprint_summary: "%{project}: %{summary}"
   field_assigned_to: 担当者
   field_backlogs_issue_type: バックログタイプ
   field_base: ""
-  field_blocks: ブロック
   field_name: 名前
   field_planned_velocity: 計画されたベロシティ
   field_position: 位置
@@ -91,12 +68,9 @@ ja:
   field_time_entry_user_id: 作業者のユーザID
   field_tracker_id: トラッカーID
   label_all_tasks: 全てのタスク
-  label_back_to_project: プロジェクトページへ戻る
   label_backlogs: バックログ
   text_rb_take_over_required: "旧 redmine_backlogs の記録がまだ引き継がれていません。DB をバックアップしてから、サーバーで次のコマンドを実行してください。"
   label_backlogs_unconfigured: "バックログが設定されていません。%{administration} > %{plugins} から %{configure} をクリックして設定してください。フィールドを設定後、このページへ戻りツールを利用してください。"
-  label_burndown: バーンダウン
-  label_chart_options: チャートオプション
   label_rb_confirm_close_completed: "終了日を過ぎていて、未完了のチケットがないスプリントをすべてクローズします。よろしいですか？"
   label_rb_release_backlog: "リリースバックログ"
   label_rb_closed_sprints: "終了したスプリント"
@@ -118,56 +92,24 @@ ja:
   label_close_completed_sprints: 完了したスプリントをクローズ
   label_closed_releases: クローズされたリリース
   label_column_width: 列の幅
-  label_download_sprint: ダウンロード
   label_filter_tasks: フィルタ
-  label_filter_tasks_my_tasks: 自分のタスク
-  label_hide_completed_sprints: 完了したスプリントを隠す
-  label_hours: 時間
-  label_hours_remaining: 残り時間
-  label_hours_required_burn_rate: 必要なバーンレート(時間)
-  label_ideal: 理想時間
-  label_impediments: 障害事項
-  label_master_backlog: マスターバックログ
   label_my_tasks: 自分のタスク
   label_new_sprint: 新しいスプリント
   label_new_story: 新しいストーリー
-  label_no_data_to_show: 表示するデータがありません
-  label_no_end: 終了日未設定
-  label_no_start: 開始日未設定
   label_total_points: 合計ポイント
-  label_points: ポイント
-  label_points_accepted: 進行中のポイント
-  label_points_added: 追加されたポイント
-  label_points_backlog: バックログのポイント
-  label_points_burn_down: ダウン
-  label_points_burn_up: アップ
-  label_points_committed: 承認されたポイント
-  label_points_required_burn_rate: 必要なバーンレート(ポイント)
-  label_points_resolved: 完了したポイント
-  label_points_to_accept: 着手すべきポイント
-  label_points_to_resolve: 解決すべきポイント
-  label_product_backlog: プロダクトバックログ
   label_release: リリース
-  label_release_end_date: リリース日
   label_release_multiview: "リリースマルチビュー"
   label_release_multiview_new: "新しいリリースマルチビュー"
   label_release_new: 新しいリリース
-  label_release_planned_velocity_end_date: 計画されたベロシティから推定したリリース日
   label_release_planning: リリース計画
   label_release_plural: リリース
   label_release_relationship_added: 追加
   label_release_relationship_auto: 自動
   label_release_relationship_continued: 継続
   label_release_relationship_initial: 初期
-  label_release_start_date: リリース開始日
-  label_release_trend_end_date: 傾向から推定したリリース日
   label_reset: リセット
-  label_select_all: 全て選択
   label_show_completed_sprints: 完了したスプリントを表示
-  label_sprint_backlog: スプリントバックログ
-  label_sprint_impediments: スプリント障害事項
   label_sprint_name: "スプリント: %{name}"
-  label_sprint_close: "スプリントを閉じる"
   label_stories: ストーリー
   label_stories_tasks: ストーリー/タスク
   label_task_board: かんばん
@@ -179,19 +121,12 @@ ja:
   rb_label_copy_tasks_none: なし
   rb_label_copy_tasks_open: 開く
   rb_label_link_to_original: 元のストーリーへのリンクを含める
-  rb_label_timelog_disable: 無効
-  rb_label_timelog_enable: 有効
-  rb_release_burnup_enabled: "リリースバーンアップチャート (実験的機能)"
-  rb_show_burndown_in_sidebar: バーンダウンチャートをチケットのサイドバーに表示
   rb_timelog_from_taskboard: "タスクの作業時間を記録できるようにする"
   remaining_story_points: 残りのストーリーポイント
-  story_description: 説明
-  story_estimation_hours: 見積もり(時間)
   story_points: ストーリーポイント
   story_remaining_hours: 残り時間(時間)
   story_spent_time: 消費時間
   story_status: ステータス
-  today_not_in_release_warning: "警告: 今日はリリース日の範囲に入っています"
   todo_issue_summary: "%{type}: %{summary}"
   use_free_text_if_empty: "空の場合は、選択肢の代わりに自由入力の欄になります。"
   warning_reset_sprint: |-
@@ -219,7 +154,5 @@ ja:
   error_rb_invalid_tracker: "トラッカーが不正です"
   error_rb_invalid_release: "リリースが不正です"
   error_rb_parent_required: "参照できる親チケットを指定してください"
-  error_rb_blocks_invalid: "ブロック対象のチケット番号をカンマ区切りで入力してください"
   error_rb_sprint_without_start_date: "開始日のないスプリントはリセットできません"
   label_new_task: "新しいタスク"
-  label_new_impediment: "新しい障害事項"

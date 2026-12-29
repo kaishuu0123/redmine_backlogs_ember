@@ -43,40 +43,15 @@ class RbCalendarsController < RbApplicationController
             and effective_date >= ?
         )
     ]
-    open_issues_and_impediments = %Q[
-      (assigned_to_id is null or assigned_to_id = ?)
-      and
-      (
-        (#{open_issues})
-        or
-        ( #{IssueStatus.table_name}.is_closed = ?
-          and #{Issue.table_name}.id in (
-            select issue_from_id
-            from issue_relations
-            join issues on issues.id = issue_to_id and relation_type = 'blocks'
-            where #{open_issues})
-        )
-      )
+    # me or none の、未完了のストーリーとタスク
+    conditions = [
+      "(assigned_to_id is null or assigned_to_id = ?) and (#{open_issues})",
+      User.current.id,
+      false,
+      RbStory.trackers + [RbTask.tracker],
+      @project.id,
+      Date.today
     ]
-
-    conditions = [open_issues_and_impediments]
-    # me or none
-    conditions << User.current.id
-
-    # open stories/tasks
-    conditions << false
-    conditions << RbStory.trackers + [RbTask.tracker]
-    conditions << @project.id
-    conditions << Date.today
-
-    # open impediments...
-    conditions << false
-
-    # ... for open stories/tasks
-    conditions << false
-    conditions << RbStory.trackers + [RbTask.tracker]
-    conditions << @project.id
-    conditions << Date.today
 
     issues = Issue.where(conditions).joins(:status).includes(:status).find_each {|issue|
       summary_text = l(:todo_issue_summary, { :type => issue.tracker.name, :summary => issue.subject } )

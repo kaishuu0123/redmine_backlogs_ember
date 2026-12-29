@@ -1,22 +1,14 @@
 ---
 zh:
-  backlogs_active: 活跃
   backlogs_any: 所有
-  backlogs_burndown_print_height: 燃尽图打印高度
-  backlogs_burndown_print_width: 燃尽图打印宽度
-  backlogs_burndown_settings: 燃尽图配置
   backlogs_default_story_tracker: "Default story tracker"
   backlogs_general_settings: 通用配置
-  backlogs_impediment: Impediment
   backlogs_new_story_position: 新故事位置
   backlogs_new_story_position_bottom: "新故事底部 (需要重启)"
   backlogs_new_story_position_top: "新故事顶部 (需要重启)"
-  backlogs_not_all_themes_are_supported: 无法支持全部主题
   backlogs_pblpage_settings: 产品条目页配置
-  backlogs_points_burn_direction: 点数消耗
   backlogs_product_backlog: 产品条目
   backlogs_show_priority: "Show task priority on taskboard"
-  backlogs_show_redmine_std_header: "Show redmine header in backlogs"
   backlogs_sprint_sort_order: "Sort Sprints by start date"
   backlogs_sprint_sort_order_asc: ascending
   backlogs_sprint_sort_order_desc: descending
@@ -31,23 +23,12 @@ zh:
   backlogs_task: 任务
   backlogs_task_tracker: 任务跟踪
   comma_delimited_numbers: "Comma delimited numbers"
-  current_open_story_points: "Current open story points:"
-  error_blank: "[[cannot be blank]]"
-  error_greater_than_start_date: "[[cannot be earlier than Start Date]]"
-  error_inclusion: "is not included in the list"
-  error_intro_plural: "遇到了这些错误:"
-  error_intro_singular: "遇到了这个错误:"
-  error_must_have_comma_delimited_list: 多个任务(或故事)的ID间，必须使用逗号进行分隔
-  error_no_workflow_for_task_tracker: "You do not have access to the task tracker. If you believe this is an error, please have your administrator update the workflow."
-  error_outro: 在再次提交之前，请先更正以上的错误。
   error_release_end_after_start: "Release end date has to be after start date"
   error_sprint_end_before_start: "Sprint cannot end before it starts"
-  error_taken: "is already in use"
   event_sprint_summary: "%{project}: %{summary}"
   field_assigned_to: "Assigned To"
   field_backlogs_issue_type: Backlog类型
   field_base: ""
-  field_blocks: "[[Blocks]]"
   field_name: "[[Name]]"
   field_planned_velocity: "Planned velocity"
   field_position: 位置
@@ -67,59 +48,25 @@ zh:
   field_time_entry_user_id: "Time Entry User Id"
   field_tracker_id: "[[Tracker ID]]"
   label_all_tasks: "All tasks"
-  label_back_to_project: 返回项目页
   label_backlogs: Backlogs
   label_backlogs_unconfigured: "您尚未设置Bcaklogs，请到{{administration}} > {{plugins}},然后点击这个插件的{{configure}}设置连接。当您完成设置后，返回此页，开始使用这个工具。"
-  label_burndown: 燃尽
-  label_chart_options: 表单选项
   label_close_completed_sprints: "Close completed Sprints"
   label_closed_releases: "Closed releases"
   label_column_width: "Column width"
-  label_download_sprint: Download
   label_filter_tasks: "Filter by user"
-  label_filter_tasks_my_tasks: "Filter by user - my tasks"
-  label_hide_completed_sprints: "Hide Completed Sprints"
-  label_hours: 小时
-  label_hours_remaining: "remaining hours"
-  label_hours_required_burn_rate: "required burn rate (hours)"
-  label_ideal: ideal
-  label_impediments: Impediments
-  label_master_backlog: Backlog控制板
   label_my_tasks: "My tasks"
   label_new_sprint: "New Sprint"
   label_new_story: "New Story"
-  label_no_data_to_show: "No data to show"
-  label_no_end: "no end"
-  label_no_start: "no start"
-  label_points: 点
-  label_points_accepted: "points accepted"
-  label_points_added: "points added"
-  label_points_backlog: "points backlog"
-  label_points_burn_down: 燃尽
-  label_points_burn_up: 燃起
-  label_points_committed: "points committed"
-  label_points_required_burn_rate: "required burn rate (points)"
-  label_points_resolved: "points resolved"
-  label_points_to_accept: "points not accepted"
-  label_points_to_resolve: "points not resolved"
-  label_product_backlog: "产品 backlog"
   label_release: Release
-  label_release_end_date: "Release end date"
   label_release_new: "New release"
-  label_release_planned_velocity_end_date: "Planned velocity estimated end date"
   label_release_planning: "Release Planning"
   label_release_plural: Releases
   label_release_relationship_added: Added
   label_release_relationship_auto: Auto
   label_release_relationship_continued: Continued
   label_release_relationship_initial: Initial
-  label_release_start_date: "Release start date"
-  label_release_trend_end_date: "Trend estimated end date"
   label_reset: Reset
-  label_select_all: 全选
   label_show_completed_sprints: "Show Completed Sprints"
-  label_sprint_backlog: "冲刺 backlog"
-  label_sprint_impediments: 冲刺障碍
   label_sprint_name: "冲刺 \"{{name}}\""
   label_stories: 任务
   label_stories_tasks: 故事/任务
@@ -132,19 +79,12 @@ zh:
   rb_label_copy_tasks_none: "[[None]]"
   rb_label_copy_tasks_open: "[[Open]]"
   rb_label_link_to_original: "[[Include link to original story]]"
-  rb_label_timelog_disable: Disable
-  rb_label_timelog_enable: Enable
-  rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
-  rb_show_burndown_in_sidebar: "Show burndown chart in issues sidebar"
   rb_timelog_from_taskboard: "Timelog from taskboard"
   remaining_story_points: "Remaining story points"
-  story_description: Description
-  story_estimation_hours: "Estimation (hours)"
   story_points: Points
   story_remaining_hours: "Remaining (hours)"
   story_spent_time: "Spent Time"
   story_status: Status
-  today_not_in_release_warning: "Warning: current date is not within release date range."
   todo_issue_summary: "%{type}: %{summary}"
   use_free_text_if_empty: "Use text field instead of dropdown if empty"
   warning_reset_sprint: |-

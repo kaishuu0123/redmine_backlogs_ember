@@ -1,22 +1,14 @@
 ---
 nl:
-  backlogs_active: lopend
   backlogs_any: alle
-  backlogs_burndown_print_height: "Hoogte voor afdrukken burndown"
-  backlogs_burndown_print_width: "Breedte voor afdrukken burndown"
-  backlogs_burndown_settings: "Burndown settings"
   backlogs_default_story_tracker: "Default story tracker"
   backlogs_general_settings: "General settings"
-  backlogs_impediment: Impediment
   backlogs_new_story_position: "Nieuwe stories verschijnen"
   backlogs_new_story_position_bottom: "onderaan (vereist herstart)"
   backlogs_new_story_position_top: bovenaan
-  backlogs_not_all_themes_are_supported: "Not all themes are supported."
   backlogs_pblpage_settings: "Product backlog page settings"
-  backlogs_points_burn_direction: "Points burn omhoog/omlaag"
   backlogs_product_backlog: "Product backlog"
   backlogs_show_priority: "Show task priority on taskboard"
-  backlogs_show_redmine_std_header: "Show redmine header in backlogs"
   backlogs_sprint_sort_order: "Sort Sprints by start date"
   backlogs_sprint_sort_order_asc: ascending
   backlogs_sprint_sort_order_desc: descending
@@ -31,23 +23,12 @@ nl:
   backlogs_task: Taak
   backlogs_task_tracker: "Taak tracker"
   comma_delimited_numbers: "Komma-gescheiden getallen"
-  current_open_story_points: "Story points open op dit moment"
-  error_blank: "mag niet leeg zijn"
-  error_greater_than_start_date: "mag niet voor Start Datum liggen"
-  error_inclusion: "is geen onderdeel van de lijst"
-  error_intro_plural: "De volgende fouten zijn opgetreden:"
-  error_intro_singular: "De volgende fout is opgetreden:"
-  error_must_have_comma_delimited_list: "moet een komma-gescheiden lijst van story of taak IDs hebben"
-  error_no_workflow_for_task_tracker: "Je hebt geen toegang tot de taak tracker. Indien dit een fout is, neem dan contact op met de beheerder om dit te laten corrigeren."
-  error_outro: "Verbeter a.u.b de eerdergenoemde problemen voordat u nogmaals verzend."
   error_release_end_after_start: "De einddatum van de release moet na de start datum liggen"
   error_sprint_end_before_start: "Sprint cannot end before it starts"
-  error_taken: "is al in gebruik"
   event_sprint_summary: "%{project}: %{summary}"
   field_assigned_to: "Toegekend aan"
   field_backlogs_issue_type: "Backlog type"
   field_base: ""
-  field_blocks: Blokkeert
   field_name: Naam
   field_planned_velocity: "Planned velocity"
   field_position: Positie
@@ -67,59 +48,25 @@ nl:
   field_time_entry_user_id: "Tijd registratie gebruiker"
   field_tracker_id: "Tracker ID"
   label_all_tasks: "All tasks"
-  label_back_to_project: "Terug naar het project"
   label_backlogs: Backlogs
   label_backlogs_unconfigured: "U heeft Backlogs nog niet geconfigureerd. Gaat u alstublieft naar %{administration} > %{plugins}, en klik dan op de %{configure} link voor deze plugin. Nadat u de configuratie hebt opgeslagen kunt u teruggaan naar deze pagina om de plugin in gebruik te nemen."
-  label_burndown: Burndown
-  label_chart_options: "Grafiek Opties"
   label_close_completed_sprints: "Sluit gecompleteerde sprints"
   label_closed_releases: "Closed releases"
   label_column_width: "Kolom breedte"
-  label_download_sprint: Download
   label_filter_tasks: "Filter by user"
-  label_filter_tasks_my_tasks: "Filter by user - my tasks"
-  label_hide_completed_sprints: "Verberg gecompleteerde sprints"
-  label_hours: uren
-  label_hours_remaining: "resterende uren"
-  label_hours_required_burn_rate: "benodigde burn rate (uren)"
-  label_ideal: ideaal
-  label_impediments: Impediments
-  label_master_backlog: "Master Backlog"
   label_my_tasks: "My tasks"
   label_new_sprint: "New Sprint"
   label_new_story: "New Story"
-  label_no_data_to_show: "No data to show"
-  label_no_end: "no end"
-  label_no_start: "no start"
-  label_points: points
-  label_points_accepted: "points geaccepteerd"
-  label_points_added: "points added"
-  label_points_backlog: "points backlog"
-  label_points_burn_down: Omlaag
-  label_points_burn_up: Omhoog
-  label_points_committed: "points toegezegd"
-  label_points_required_burn_rate: "benodigde burn rate (points)"
-  label_points_resolved: "points opgelost"
-  label_points_to_accept: "points niet geaccepteerd"
-  label_points_to_resolve: "points niet opgelost"
-  label_product_backlog: "product backlog"
   label_release: Release
-  label_release_end_date: "Einddatum release"
   label_release_new: "Nieuwe release"
-  label_release_planned_velocity_end_date: "Planned velocity estimated end date"
   label_release_planning: "Release Planning"
   label_release_plural: Releases
   label_release_relationship_added: Added
   label_release_relationship_auto: Auto
   label_release_relationship_continued: Continued
   label_release_relationship_initial: Initial
-  label_release_start_date: "Start datum release"
-  label_release_trend_end_date: "Trend estimated end date"
   label_reset: Reset
-  label_select_all: "Selecteer alles"
   label_show_completed_sprints: "Toon gecompleteerde sprints"
-  label_sprint_backlog: "sprint backlog"
-  label_sprint_impediments: "Sprint Impediments"
   label_sprint_name: "Sprint \"%{name}\""
   label_stories: Stories
   label_stories_tasks: Stories/Taken
@@ -132,19 +79,12 @@ nl:
   rb_label_copy_tasks_none: Geen
   rb_label_copy_tasks_open: Open
   rb_label_link_to_original: "Relateer aan originele story"
-  rb_label_timelog_disable: Uitzetten
-  rb_label_timelog_enable: Aanzetten
-  rb_release_burnup_enabled: "Enable release burnup chart (EXPERIMENTAL)"
-  rb_show_burndown_in_sidebar: "Toon burndown grafiek in de issues zijbalk"
   rb_timelog_from_taskboard: "Tijd-schrijven via taakbord"
   remaining_story_points: "resterende story points"
-  story_description: Omschrijving
-  story_estimation_hours: "Schatting (uren)"
   story_points: Points
   story_remaining_hours: "Resterend (uren)"
   story_spent_time: "Tijd besteed"
   story_status: Status
-  today_not_in_release_warning: "Waarschuwing: huidige datum ligt niet binnen de release."
   todo_issue_summary: "%{type}: %{summary}"
   use_free_text_if_empty: "Gebruik tekst veld in plaats van drop-down lijst indien leeg"
   warning_reset_sprint: |-

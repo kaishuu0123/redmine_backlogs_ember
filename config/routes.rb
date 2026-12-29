@@ -17,14 +17,10 @@ scope '/rb', :as => 'rb' do
 
   get 'issues/backlog/product/:project_id',      :to => 'rb_queries#show'
   get 'issues/backlog/sprint/:sprint_id',        :to => 'rb_queries#show'
-  get 'issues/impediments/sprint/:sprint_id',    :to => 'rb_queries#impediments'
 
   get 'master_backlog/:project_id',                :to => 'rb_master_backlogs#show'
   get 'master_backlog/:project_id/data',           :to => 'rb_master_backlogs#data'
   get 'master_backlog/:project_id/closed_sprints', :to => 'rb_master_backlogs#closed_sprints'
-
-  post  'impediment/create',       :to => 'rb_impediments#create'
-  match 'impediment/update/:id',   :to => 'rb_impediments#update', :via => [:post, :put]
 
   post  'sprint/create',                :to => 'rb_sprints#create'
   match 'sprint/:sprint_id/update',     :to => 'rb_sprints#update', :via => [:post, :put]

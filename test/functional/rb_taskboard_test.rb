@@ -180,21 +180,6 @@ class RbTaskboardTest < Redmine::IntegrationTest
     assert_response :not_found
   end
 
-  test 'create and update impediment' do
-    post '/rb/impediment/create', :params => { :project_id => @project.id, :subject => 'Blocked', :blocks => @task.id.to_s,
-                                               :fixed_version_id => @sprint.id }
-    assert_response :success
-    id = json['item']['id']
-    assert_equal @task.id.to_s, json['item']['blocks']
-
-    put "/rb/impediment/update/#{id}", :params => { :project_id => @project.id, :subject => 'B2', :blocks => "#{@task.id},#{@task2.id}" }
-    assert_response :success
-    assert_equal "#{@task.id},#{@task2.id}", json['item']['blocks'].split(',').sort_by(&:to_i).join(',')
-
-    post '/rb/impediment/create', :params => { :project_id => @project.id, :subject => 'x', :blocks => '' }
-    assert_response :unprocessable_content
-  end
-
   test 'task endpoint cannot edit a story' do
     put "/rb/task/#{@story.id}", :params => { :project_id => @project.id, :subject => 'no' }
     assert_response :not_found

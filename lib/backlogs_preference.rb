@@ -42,10 +42,6 @@ class BacklogsPreference
             self[attr] = value
           end
 
-        when :task_color_light
-          value = self[:task_color].to_s
-          value = Backlogs::Color.new(value).lighten(0.5) unless value == ''
-
         else
           raise "Unsupported attribute '#{attr}'"
       end
