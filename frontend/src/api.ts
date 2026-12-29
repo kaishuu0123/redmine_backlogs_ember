@@ -24,6 +24,12 @@ export async function getJson<T>(url: string): Promise<T> {
   return handle<T>(response);
 }
 
+/** 変えた項目に、編集を始めた時点の値を添える。サーバーは他の人が変更していれば保存しない */
+export function withOriginal(changed: Record<string, string>, initial: Record<string, string>): Params {
+  const original = Object.keys(changed).map((k) => [`original[${k}]`, initial[k]]);
+  return { ...changed, ...Object.fromEntries(original) };
+}
+
 /** undefined の項目は送らない。null は空文字 (値のクリア) として送る。 */
 export function encodeParams(params: Params): URLSearchParams {
   const body = new URLSearchParams();

@@ -10,10 +10,12 @@ scope '/rb', :as => 'rb' do
   get 'master_backlog/:project_id/closed_sprints', :to => 'rb_master_backlogs#closed_sprints'
 
   post  'sprint/create',                :to => 'rb_sprints#create'
+  get   'sprint/:sprint_id',            :to => 'rb_sprints#show'
   match 'sprint/:sprint_id/update',     :to => 'rb_sprints#update', :via => [:post, :put]
   match 'sprint/:sprint_id/close',      :to => 'rb_sprints#close',  :via => [:post, :put]
   put   'sprints/:project_id/close_completed', :to => 'rb_sprints#close_completed'
 
+  get   'story/item/:id',                     :to => 'rb_stories#show'
   get   'story/tooltip/:id',                  :to => 'rb_stories#tooltip'
   get   'story/statuses/:id',                 :to => 'rb_stories#statuses'
   match 'story/create',                       :to => 'rb_stories#create', :via => [:post, :put]

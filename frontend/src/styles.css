@@ -145,6 +145,7 @@
 .rbx .rbx-dialog button.rbx-close { width: 32px; height: 32px; padding: 0; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--muted); }
 .rbx .rbx-dialog button.rbx-close:hover { background: var(--line); }
 .rbx-dialog-body { display: flex; flex-wrap: wrap; }
+.rbx-dialog-error { margin: 0; padding: 10px 20px; background: #fdecec; color: #a40000; border-bottom: 1px solid var(--line); }
 .rbx-dialog-body > div { flex: 1 1 360px; min-width: 0; padding: 16px 20px 6px; }
 .rbx-dialog-body > aside { flex: 0 1 240px; padding: 16px 20px 6px; background: var(--bg); border-left: 1px solid var(--line); }
 .rbx-field { display: block; margin-bottom: 12px; }

@@ -25,20 +25,20 @@ Redmine::Plugin.register :redmine_backlogs_ember do
     # Master backlog permissions
     permission :view_master_backlog,  {
                                         :rb_master_backlogs => [:show, :data, :closed_sprints],
-                                        :rb_stories         => :tooltip,
+                                        :rb_stories         => [:tooltip, :show],
                                         :rb_queries         => :show
                                       }
 
     permission :view_taskboards,      {
                                         :rb_taskboards => [:current, :show, :data],
-                                        :rb_stories    => :tooltip
+                                        :rb_stories    => [:tooltip, :show]
                                       }
 
     # Sprint permissions
     # :show_sprints and :list_sprints are implicit in :view_master_backlog permission
     permission :create_sprints,      { :rb_sprints => :create }
     permission :update_sprints,      {
-                                        :rb_sprints => [:update, :close]
+                                        :rb_sprints => [:update, :close, :show]
                                       }
 
     # Story permissions

@@ -33,6 +33,39 @@ class RbTaskboardTest < Redmine::IntegrationTest
     assert_equal 2, task.estimated_hours
   end
 
+  test 'does not overwrite what someone else changed since the editor was opened' do
+    update = lambda do |params|
+      post "/rb/task/#{@task.id}", :params => params.merge(:project_id => @project.id)
+    end
+    @task.reload.update!(:subject => 'Theirs', :description => "one\r\ntwo")
+
+    update.call(:subject => 'Mine', :original => { :subject => 'T1' })
+    assert_response :conflict
+    assert_includes json['errors'].first, 'Subject'
+    assert_equal 'Theirs', @task.reload.subject
+
+    # the browser sends LF, and a number may be written differently
+    update.call(:description => 'three', :remaining_hours => '4', :original => { :description => "one\ntwo", :remaining_hours => @task.remaining_hours.to_i.to_s })
+    assert_response :success
+    assert_equal 'three', @task.reload.description
+
+    get "/rb/story/item/#{@task.id}", :params => { :project_id => @project.id }
+    assert_equal 'Theirs', json['item']['subject']
+  end
+
+  test 'checks stories and sprints in the same way' do
+    post "/rb/story/update/#{@story.id}", :params => { :project_id => @project.id, :story_points => '5', :original => { :story_points => '8' } }
+    assert_response :conflict
+    assert_equal 3, @story.reload.story_points
+
+    get "/rb/sprint/#{@sprint.id}"
+    assert_equal @sprint.name, json['sprint']['name']
+    put "/rb/sprint/#{@sprint.id}/update", :params => { :name => 'New name', :original => { :name => 'Old name' } }
+    assert_response :conflict
+    put "/rb/sprint/#{@sprint.id}/update", :params => { :name => 'New name', :original => { :name => @sprint.name } }
+    assert_response :success
+  end
+
   test 'page and data' do
     get "/rb/taskboards/#{@sprint.id}"
     assert_response :success

@@ -1,5 +1,5 @@
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
-import type { Params } from './api';
+import { type Params, withOriginal } from './api';
 import type { Field } from './Dialog';
 import type { Labels } from './types';
 
@@ -34,7 +34,7 @@ export function InlineForm(props: {
     setBusy(true);
     const current = Object.fromEntries(fields.map((f) => [f.name, valueOf(f)]));
     const changed = Object.fromEntries(Object.entries(current).filter(([k, v]) => v !== initial[k]));
-    const ok = await props.onSave(changed, current);
+    const ok = await props.onSave(withOriginal(changed, initial), current);
     setBusy(false);
     // 失敗したときは入力内容を残す
     if (ok) props.onClose();

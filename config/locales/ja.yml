@@ -122,6 +122,7 @@ ja:
   label_rb_my_items: "自分の担当"
   label_rb_menu: "メニュー"
   label_rb_error: "エラー"
+  error_rb_conflict: "保存できませんでした。%{fields}は他の人が変更しています。入力内容を控えて、開き直してください。"
   error_rb_status_not_allowed: "ワークフローで許可されていないステータス変更です"
   error_rb_invalid_tracker: "トラッカーが不正です"
   error_rb_parent_required: "参照できる親チケットを指定してください"

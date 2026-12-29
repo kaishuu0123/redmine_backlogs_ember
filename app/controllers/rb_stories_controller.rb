@@ -16,6 +16,15 @@ class RbStoriesController < RbApplicationController
     render :partial => 'tooltip', :object => item
   end
 
+  # 編集を始めるときに読み直す、ストーリーまたはタスクの 1 件
+  def show
+    issue = Issue.visible.find_by(:id => params[:id])
+    return render_404 unless issue
+
+    item = issue.becomes(RbStory.trackers_include?(issue.tracker_id) ? RbStory : RbTask)
+    render :json => { :item => rb_issue_json(item) }
+  end
+
   # 編集中のストーリーで選べるステータス (一覧には含めない)
   def statuses
     story = RbStory.find(params[:id])
@@ -56,6 +65,8 @@ class RbStoriesController < RbApplicationController
     if attribs.key?('tracker_id') && !story_tracker?(story, attribs['tracker_id'])
       return rb_error(l(:error_rb_invalid_tracker))
     end
+
+    return unless unchanged_since_opened?(story)
 
     if story.update_and_position(attribs.merge(position_params))
       render :json => { :item => rb_issue_json(story.reload) }

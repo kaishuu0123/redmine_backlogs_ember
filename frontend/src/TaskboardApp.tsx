@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { DndContext, type DragEndEvent, DragOverlay } from '@dnd-kit/core';
-import { useState } from 'react';
-import { send } from './api';
+import { useRef, useState } from 'react';
+import { getJson, send } from './api';
 import { useViewportWidth } from './useViewportWidth';
 import { CheckMenu } from './CheckMenu';
 import { Dialog, type DialogSpec, type Field } from './Dialog';
@@ -40,11 +40,12 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
   };
   const [dialog, setDialog] = useState<DialogSpec | null>(null);
   const [timeDialog, setTimeDialog] = useState<DialogSpec | null>(null);
+  const opening = useRef(0);
   const drag = useDragPreview((task, key) => canDropTask(task, key, data?.stories ?? []), true);
   const dragging = drag.dragging;
   const [filter, setFilter] = useState<TaskFilter>(showAll);
   const [query, setQuery] = useState('');
-  const { data, setData, error, reload, mutate, auto, toggleAuto, flashed } = useBoard<TaskboardData>(`${url}/data`, dialog !== null || timeDialog !== null || dragging !== null);
+  const { data, setData, error, setError, reload, mutate, auto, toggleAuto, flashed } = useBoard<TaskboardData>(`${url}/data`, dialog !== null || timeDialog !== null || dragging !== null);
   const sensors = useDragSensors();
 
   if (!data) return <p className={error ? 'rbx-error' : 'rbx-loading'}>{error ?? '...'}</p>;
@@ -141,7 +142,18 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
     });
   }
 
-  function editTask(task: Item) {
+  /** 画面が古いまま編集しないように、最新の内容を読み直してから開く */
+  async function editTask(stale: Item) {
+    const request = ++opening.current;
+    let task: Item;
+    try {
+      task = (await getJson<{ item: Item }>(`${base}/story/item/${stale.id}?project_id=${data!.project.id}`)).item;
+    } catch (e) {
+      setError((e as Error).message);
+      return;
+    }
+    // 読み込み中に別のものを開いた場合は、後のほうを優先する
+    if (request !== opening.current) return;
     const full = can.update_tasks && task.editable;
     const fields = commonFields(task).map((f) =>
       !full && f.name !== 'remaining_hours' ? { ...f, disabled: true } : f,
@@ -178,7 +190,7 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
 
   return (
     <>
-      {error && (
+      {error && !dialog && !timeDialog && (
         <div className="flash error rbx-error" role="alert">
           {labels.error}: {error}
         </div>
@@ -315,9 +327,9 @@ export function TaskboardApp({ url, base }: { url: string; base: string }) {
         </div>
         <DragOverlay>{active && <div className="rbx-task rbx-overlay">{card(active)}</div>}</DragOverlay>
       </DndContext>
-      {dialog && <Dialog spec={dialog} labels={labels} onClose={() => setDialog(null)} />}
+      {dialog && <Dialog spec={dialog} labels={labels} error={error} onClose={() => setDialog(null)} />}
       {/* 編集中の内容を残せるように、編集ダイアログの上に重ねる */}
-      {timeDialog && <Dialog spec={timeDialog} labels={labels} onClose={() => setTimeDialog(null)} />}
+      {timeDialog && <Dialog spec={timeDialog} labels={labels} error={error} onClose={() => setTimeDialog(null)} />}
     </>
   );
 }

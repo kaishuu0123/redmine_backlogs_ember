@@ -5,12 +5,20 @@
 class RbSprintsController < RbApplicationController
   include RbCommonHelper
 
+  around_action :serialize_writes, :only => :update
+
+  def show
+    render :json => { :sprint => rb_sprint_json(@sprint) }
+  end
+
   def create
     sprint = RbSprint.new(rb_sprint_params)
     save_and_render(sprint)
   end
 
   def update
+    return unless unchanged_since_opened?(@sprint)
+
     @sprint.assign_attributes(rb_sprint_params)
     save_and_render(@sprint)
   end

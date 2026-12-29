@@ -38,6 +38,8 @@ class RbTasksController < RbApplicationController
       return render_403 unless User.current.allowed_to?(:manage_subtasks, task.project)
     end
 
+    return unless unchanged_since_opened?(task)
+
     if task.update_with_relationships(attribs)
       story = task.reload.story
       story.story_follow_task_state if story

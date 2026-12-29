@@ -27,6 +27,13 @@ module RbJsonHelper
     :error => :label_rb_error, :no_data => :label_no_data
   }.freeze
 
+  # 編集できる属性と、その文言 (LABELS のキー)
+  RB_FIELD_LABELS = {
+    'subject' => :subject, 'description' => :description, 'tracker_id' => :tracker, 'status_id' => :status,
+    'story_points' => :story_points, 'assigned_to_id' => :assignee, 'remaining_hours' => :remaining_hours,
+    'name' => :name, 'sprint_start_date' => :start_date, 'effective_date' => :end_date
+  }.freeze
+
   def rb_labels
     LABELS.transform_values { |key| l(key) }
   end
@@ -103,6 +110,32 @@ module RbJsonHelper
 
   def rb_story_points_options
     Backlogs.setting[:story_points].to_s.split(',').map(&:strip).reject(&:blank?).map(&:to_f)
+  end
+
+  # 画面が編集を始めた時点の値 (original) と、いまの値が違う項目があれば 409 を返す。
+  # 他の人の変更を、気づかずに上書きしないようにする。original を送らない操作 (並べ替えなど) は確認しない
+  def unchanged_since_opened?(record)
+    original = params.to_unsafe_h['original']
+    return true unless original.is_a?(Hash)
+
+    changed = original.reject { |name, value| rb_same_value?(record, name, value) }.keys
+    return true if changed.empty?
+
+    fields = changed.map { |name| l(LABELS.fetch(RB_FIELD_LABELS.fetch(name))) }.join(', ')
+    rb_error(l(:error_rb_conflict, :fields => fields), :conflict)
+    false
+  end
+
+  # 画面の入力欄の値と比べられる形にそろえる
+  def rb_same_value?(record, name, value)
+    return true unless RB_FIELD_LABELS.key?(name) && record.has_attribute?(name)
+
+    current = record[name]
+    case current
+    when Numeric then Float(value.to_s, :exception => false) == current.to_f
+    when Date then current.iso8601 == value
+    else current.to_s.gsub("\r\n", "\n") == value.to_s.gsub("\r\n", "\n")
+    end
   end
 
   def rb_validation_errors(record)

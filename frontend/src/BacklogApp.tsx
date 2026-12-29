@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { DndContext, type DragEndEvent, DragOverlay } from '@dnd-kit/core';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getJson, send } from './api';
 import { CheckMenu } from './CheckMenu';
 import type { Field } from './Dialog';
@@ -25,9 +25,9 @@ const isoDate = (offset = 0) => {
 };
 
 type Editing =
-  | { type: 'story'; id: number; field: string | null }
+  | { type: 'story'; id: number; field: string | null; item: Item }
   | { type: 'new-story'; key: string }
-  | { type: 'header'; key: string; field: string | null }
+  | { type: 'header'; key: string; field: string | null; sprint: Backlog['sprint'] }
   | { type: 'new-sprint' };
 
 const readList = (key: string): string[] => {
@@ -58,6 +58,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   );
   const sensors = useDragSensors();
   const [allowed, setAllowed] = useState<{ id: number; ids: number[] } | null>(null);
+  const opening = useRef(0);
   const editingStory = editing?.type === 'story' ? editing.id : null;
   const projectId = data?.project.id;
   // 選べるステータスは、編集を始めたストーリーの分だけ取得する
@@ -99,6 +100,20 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
   }
   const nameOf = (b: Backlog) => b.sprint?.name ?? labels.product_backlog;
   const close = () => setEditing(null);
+
+  // 画面が古いまま編集しないように、最新の内容を読み直してから編集欄を開く。
+  // 読み込み中に別のものを開いた場合は、後のほうを優先する
+  async function openFresh<T>(path: string, open: (result: T) => Editing) {
+    const request = ++opening.current;
+    try {
+      const result = await getJson<T>(`${base}/${path}`);
+      if (request === opening.current) setEditing(open(result));
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+  const openStory = (id: number, field: string | null) =>
+    openFresh<{ item: Item }>(`story/item/${id}?project_id=${data!.project.id}`, ({ item }) => ({ type: 'story', id, field, item }));
 
   async function loadClosed(limit = closedLimit) {
     try {
@@ -212,8 +227,8 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
     ];
   }
 
-  function headerForm(backlog: Backlog, field: string | null) {
-    const fields = sprintFields(backlog.sprint);
+  function headerForm(backlog: Backlog, field: string | null, sprint: Backlog['sprint']) {
+    const fields = sprintFields(sprint);
     return (
       <InlineForm
         className="rbx-inline-header"
@@ -240,7 +255,9 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
     const key = backlogKey(backlog);
     const name = nameOf(backlog);
     const canEditHeader = backlog.kind === 'sprint' && can.update_sprints;
-    const editHeader = (field: string | null) => canEditHeader && setEditing({ type: 'header', key, field });
+    const editHeader = (field: string | null) =>
+      canEditHeader &&
+      void openFresh<{ sprint: Backlog['sprint'] }>(`sprint/${backlog.id}`, ({ sprint }) => ({ type: 'header', key, field, sprint }));
     const editingHeader = editing?.type === 'header' && editing.key === key ? editing : null;
     const newStoryHere = editing?.type === 'new-story' && editing.key === key;
     const dates = backlog.sprint ? [backlog.sprint.sprint_start_date, backlog.sprint.effective_date] : null;
@@ -251,7 +268,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
       <section key={key} className={`rbx-backlog rbx-${backlog.kind}`} data-backlog={key} aria-label={name}>
         <header className={editingHeader ? 'rbx-editing' : ''}>
           {editingHeader ? (
-            headerForm(backlog, editingHeader.field)
+            headerForm(backlog, editingHeader.field, editingHeader.sprint)
           ) : (
             <>
               <h3>
@@ -313,7 +330,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
             .filter((s) => matches(s, query))
             .map((story) =>
               editing?.type === 'story' && editing.id === story.id ? (
-                storyForm(story, editing.field)
+                storyForm(editing.item, editing.field)
               ) : (
                 <SortableCard
                   key={story.id}
@@ -322,7 +339,7 @@ export function BacklogApp({ url, base }: { url: string; base: string }) {
                   style={trackerStyle(story)}
                   title={story.tracker}
                   disabled={!can.update_stories || !story.editable}
-                  onOpen={(field) => can.update_stories && story.editable && setEditing({ type: 'story', id: story.id, field })}
+                  onOpen={(field) => can.update_stories && story.editable && void openStory(story.id, field)}
                 >
                   {storyBody(story)}
                 </SortableCard>

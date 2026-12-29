@@ -1,5 +1,5 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
-import type { Params } from './api';
+import { type Params, withOriginal } from './api';
 import type { Labels } from './types';
 import { Icon } from './Icon';
 
@@ -26,10 +26,11 @@ export interface DialogSpec {
   submit?: (changed: Params, values: Record<string, string>) => Promise<boolean>;
 }
 
-export function Dialog({ spec, labels, onClose }: { spec: DialogSpec; labels: Labels; onClose: () => void }) {
+export function Dialog({ spec, labels, error, onClose }: { spec: DialogSpec; labels: Labels; error?: string | null; onClose: () => void }) {
   const initial = Object.fromEntries(spec.fields.map((f) => [f.name, f.value]));
   const [values, setValues] = useState<Record<string, string>>(initial);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const form = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -50,9 +51,11 @@ export function Dialog({ spec, labels, onClose }: { spec: DialogSpec; labels: La
     if (!spec.submit || busy) return;
     setBusy(true);
     const changed = Object.fromEntries(Object.entries(values).filter(([k, v]) => v !== initial[k]));
-    await spec.submit(changed, values);
+    const ok = await spec.submit(withOriginal(changed, initial), values);
     setBusy(false);
-    onClose();
+    // 失敗したときは入力内容を残す
+    setFailed(!ok);
+    if (ok) onClose();
   }
 
   function renderField(field: Field) {
@@ -120,6 +123,11 @@ export function Dialog({ spec, labels, onClose }: { spec: DialogSpec; labels: La
             <Icon name="close" size={20} />
           </button>
         </header>
+        {failed && error && (
+          <p className="rbx-dialog-error" role="alert">
+            {error}
+          </p>
+        )}
         <div className="rbx-dialog-body">
           <div>{spec.fields.filter((f) => !f.side).map(renderField)}</div>
           {side.length > 0 && <aside>{side.map(renderField)}</aside>}
