@@ -6,7 +6,7 @@ English: [upgrade.md](upgrade.md)
 
 ## 主な変更点
 
-- 画面 (マスターバックログ・タスクボード) を React + TypeScript で作り直しました。Redmine 本体の JavaScript には依存しません。
+- 画面 (バックログ・かんばん) を React + TypeScript で作り直しました。Redmine 本体の JavaScript には依存しません。
 - バーンダウンチャートと、そのデータの XML / CSV ダウンロードを廃止しました。指標はベロシティのみです。
   - 日ごとの履歴テーブル (`rb_issue_history`, `rb_sprint_burndown`) は migration 052 で削除します。元に戻すには DB のバックアップが必要です。
   - チケットの「残り時間に基づくベロシティ」の表示は廃止しました。
