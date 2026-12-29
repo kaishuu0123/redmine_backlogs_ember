@@ -47,6 +47,21 @@ class RbScreensTest < Redmine::IntegrationTest
     assert_select '#errorExplanation li', :text => message
   end
 
+  test 'logging time updates the remaining hours only with the permission' do
+    entry = { :hours => '1', :activity_id => TimeEntryActivity.first.id }
+    post "/issues/#{@task.id}/time_entries", :params => { :time_entry => entry, :remaining_hours => '1,5' }
+    assert_response :redirect
+    assert_equal 1.5, @task.reload.remaining_hours
+
+    @manager.remove_permission!(:update_remaining_hours)
+    assert_page "/issues/#{@task.id}/time_entries/new"
+    assert_select 'input#remaining_hours', 0
+    assert_difference 'TimeEntry.count' do
+      post "/issues/#{@task.id}/time_entries", :params => { :time_entry => entry, :remaining_hours => '9' }
+    end
+    assert_equal 1.5, @task.reload.remaining_hours
+  end
+
   test 'release multiview screens' do
     assert_page "/rb/releases_multiview/#{@project.identifier}/new"
     post "/rb/releases_multiview/#{@project.identifier}/new", :params => { :release_multiview => { :name => 'M', :release_ids => ['', @release.id.to_s] } }

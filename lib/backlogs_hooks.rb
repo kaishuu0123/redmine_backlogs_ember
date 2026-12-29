@@ -83,7 +83,7 @@ module BacklogsHooks
             end
           end
 
-          if issue.is_task? && User.current.allowed_to?(:update_remaining_hours, project) != nil
+          if issue.is_task?
             snippet += "<tr><th>#{l(:field_remaining_hours)}</th><td>#{issue.remaining_hours}</td></tr>"
           end
 
@@ -362,7 +362,7 @@ module BacklogsHooks
         snippet=''
 
         begin
-          if issue.is_task? && User.current.allowed_to?(:update_remaining_hours, time_entry.project) != nil
+          if issue.is_task? && User.current.allowed_to?(:update_remaining_hours, time_entry.project)
             remaining_hours = issue.remaining_hours
             snippet += "<p><label for='remaining_hours'>#{l(:field_remaining_hours)}</label>"
             snippet += text_field_tag('remaining_hours', remaining_hours, :size => 6)
@@ -386,7 +386,7 @@ module BacklogsHooks
         return unless Backlogs.configured?(issue.project) &&
                       Backlogs.setting[:timelog_from_taskboard]=='enabled'
 
-        if issue.is_task? && User.current.allowed_to?(:update_remaining_hours, time_entry.project) != nil
+        if issue.is_task? && User.current.allowed_to?(:update_remaining_hours, time_entry.project)
           if params.include?("remaining_hours")
             remaining_hours = params[:remaining_hours].gsub(',','.').to_f
             if remaining_hours != issue.remaining_hours
